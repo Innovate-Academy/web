@@ -231,9 +231,6 @@ export default function SobreNosotros() {
             </span>
             Innovate Industries
           </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
-            Mensaje del CEO
-          </h2>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[0.62fr_1.38fr]">
             <aside className="lg:sticky lg:top-24 lg:self-start">
