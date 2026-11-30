@@ -1,3 +1,6 @@
+// Correos con acceso de profesor garantizado, aunque Supabase falle.
+// Además, cualquier correo registrado en la tabla «profesores» de Supabase
+// entra automáticamente como profesor (ver professor-role.ts).
 export const PROFESOR_EMAILS_POR_DEFECTO = [
   "alec.alvarez.lobato@gmail.com",
   "innovatesoporte2026@gmail.com",

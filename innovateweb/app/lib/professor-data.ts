@@ -51,6 +51,26 @@ export async function listarHistorial(
   return resultado.history ?? [];
 }
 
+export async function esProfesorEnSupabase(email: string): Promise<boolean> {
+  const normalizado = String(email ?? "").trim().toLowerCase();
+
+  if (!normalizado) return false;
+
+  const supabase = supabasePublico();
+
+  const { data, error } = await supabase
+    .from("profesores")
+    .select("id")
+    .ilike("email", normalizado)
+    .limit(1);
+
+  if (error) {
+    throw new Error("No se pudo comprobar el acceso de profesor.");
+  }
+
+  return (data ?? []).length > 0;
+}
+
 export async function listarProfesores(): Promise<Profesor[]> {
   const supabase = supabasePublico();
 

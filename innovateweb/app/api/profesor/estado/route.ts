@@ -1,5 +1,5 @@
 import { getSession } from "@/app/lib/session";
-import { isProfesorEmail } from "@/app/lib/professor";
+import { esProfesor } from "@/app/lib/professor-role";
 import { cambiarEstado, mensajeError } from "@/app/lib/professor-data";
 import { GoogleError } from "@/app/lib/google-backend";
 
@@ -17,7 +17,7 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isProfesorEmail(user.email)) {
+  if (!(await esProfesor(user.email))) {
     return Response.json(
       { error: "No tienes permiso para hacer esto.", code: "NO_AUTORIZADO" },
       { status: 403 }

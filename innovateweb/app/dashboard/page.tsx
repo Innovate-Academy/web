@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/app/lib/session";
-import { isProfesorEmail } from "@/app/lib/professor";
+import { esProfesor } from "@/app/lib/professor-role";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export default async function DashboardPage() {
     redirect("/login?next=/dashboard");
   }
 
-  if (isProfesorEmail(user.email)) {
+  if (await esProfesor(user.email)) {
     redirect("/dashboard/profesor");
   }
 
