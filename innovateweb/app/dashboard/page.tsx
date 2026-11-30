@@ -1,12 +1,8 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/app/lib/session";
+import { isProfesorEmail } from "@/app/lib/professor";
 
 export const dynamic = "force-dynamic";
-
-const PROFESOR_EMAILS = (process.env.PROFESOR_EMAILS ?? "")
-  .split(",")
-  .map((email) => email.trim().toLowerCase())
-  .filter(Boolean);
 
 export default async function DashboardPage() {
   const user = await getSession();
@@ -15,7 +11,7 @@ export default async function DashboardPage() {
     redirect("/login?next=/dashboard");
   }
 
-  if (PROFESOR_EMAILS.includes(user.email)) {
+  if (isProfesorEmail(user.email)) {
     redirect("/dashboard/profesor");
   }
 
