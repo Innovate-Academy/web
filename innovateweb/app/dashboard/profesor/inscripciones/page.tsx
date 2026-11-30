@@ -3,9 +3,12 @@ import { getSession } from "@/app/lib/session";
 import type { GoogleEnrollment } from "@/app/lib/google-backend";
 import { ESTADOS_INFO, formatearFecha } from "@/app/lib/professor";
 import {
+  alcanceProfesor,
+  filtrarPorAlcance,
   listarInscripciones,
   mensajeError,
 } from "@/app/lib/professor-data";
+import type { AlcanceProfesor } from "@/app/lib/professor-data";
 import EstadoBadge from "@/app/components/profesor/EstadoBadge";
 import StatusButton from "@/app/components/profesor/StatusButton";
 
@@ -30,21 +33,29 @@ export default async function InscripcionesPage({ searchParams }: PageProps) {
   const busqueda = texto(params.q);
 
   let inscripciones: GoogleEnrollment[] = [];
+  let alcance: AlcanceProfesor = {
+    slugs: [],
+    nombres: [],
+    restringido: false,
+  };
   let error: string | null = null;
 
   try {
-    inscripciones = await listarInscripciones(user.email);
+    [inscripciones, alcance] = await Promise.all([
+      listarInscripciones(user.email),
+      alcanceProfesor(user.email),
+    ]);
   } catch (err) {
     error = mensajeError(err);
   }
 
+  const visibles = filtrarPorAlcance(inscripciones, alcance);
+
   const cursosDisponibles = Array.from(
-    new Map(
-      inscripciones.map((item) => [item.slug, item.curso] as const)
-    ).entries()
+    new Map(visibles.map((item) => [item.slug, item.curso] as const)).entries()
   ).sort((a, b) => a[1].localeCompare(b[1], "es"));
 
-  let filtradas = inscripciones;
+  let filtradas = visibles;
 
   if (estadoFiltro) {
     filtradas = filtradas.filter((item) => item.estado === estadoFiltro);
@@ -80,6 +91,16 @@ export default async function InscripcionesPage({ searchParams }: PageProps) {
     return `/dashboard/profesor/inscripciones${cadena ? `?${cadena}` : ""}`;
   }
 
+  const exportar = new URLSearchParams();
+
+  if (busqueda) exportar.set("q", busqueda);
+  if (cursoFiltro) exportar.set("curso", cursoFiltro);
+  if (estadoFiltro) exportar.set("estado", estadoFiltro);
+
+  const exportHref = `/api/profesor/export${
+    exportar.toString() ? `?${exportar.toString()}` : ""
+  }`;
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -90,16 +111,51 @@ export default async function InscripcionesPage({ searchParams }: PageProps) {
           <p className="mt-1 text-sm text-muted">
             {error
               ? "No se pudieron cargar los datos."
-              : `${filtradas.length} de ${inscripciones.length} inscripciones`}
+              : `${filtradas.length} de ${visibles.length} inscripciones`}
           </p>
         </div>
-        <Link
-          href="/dashboard/profesor/inscripciones"
-          className="text-xs font-semibold text-brand hover:text-brand-hover"
-        >
-          Quitar filtros
-        </Link>
+        <div className="flex items-center gap-4">
+          {!error && (
+            <a
+              href={exportHref}
+              className="text-xs font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              Exportar CSV
+            </a>
+          )}
+          <Link
+            href="/dashboard/profesor/inscripciones"
+            className="text-xs font-semibold text-brand hover:text-brand-hover"
+          >
+            Quitar filtros
+          </Link>
+        </div>
       </div>
+
+      {!error && (
+        <div
+          className={`rounded-lg border p-3 text-[11px] leading-relaxed ${
+            alcance.restringido
+              ? "border-border bg-panel/60 text-muted"
+              : "border-amber-200 bg-amber-50 text-amber-900"
+          }`}
+        >
+          {alcance.restringido ? (
+            <>
+              <span className="font-semibold text-foreground">
+                Solo tus cursos:
+              </span>{" "}
+              {alcance.nombres.join(", ")}
+            </>
+          ) : (
+            <>
+              <span className="font-semibold">Sin cursos asignados:</span> ves
+              las inscripciones de todos los cursos. Pide que asignen tus cursos
+              en Supabase para limitar esta lista.
+            </>
+          )}
+        </div>
+      )}
 
       {error && (
         <div
