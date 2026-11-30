@@ -1,6 +1,8 @@
 export const PROFESOR_EMAILS_POR_DEFECTO = [
   "alec.alvarez.lobato@gmail.com",
   "innovatesoporte2026@gmail.com",
+  // Cuenta de prueba con acceso de profesor. Quitar cuando termine la prueba.
+  "jeanx9022@gmail.com",
 ];
 
 export function getProfesorEmails(): string[] {
