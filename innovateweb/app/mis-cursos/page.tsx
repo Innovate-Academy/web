@@ -7,6 +7,7 @@ import {
 } from "@/app/lib/google-backend";
 import type { GoogleEnrollment } from "@/app/lib/google-backend";
 import RefreshButton from "../components/RefreshButton";
+import DeleteEnrollmentButton from "../components/DeleteEnrollmentButton";
 
 export const dynamic = "force-dynamic";
 
@@ -201,6 +202,9 @@ export default async function MisCursosPage() {
                         >
                           Ver programa
                         </Link>
+                      )}
+                      {item.estado === "Completado" && (
+                        <DeleteEnrollmentButton id={item.id} curso={item.curso} />
                       )}
                     </div>
                   </div>
