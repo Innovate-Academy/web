@@ -277,12 +277,6 @@ export default async function ProfesorResumenPage() {
           <h2 className="text-sm font-bold text-foreground">Mi perfil</h2>
           <div className="flex items-center gap-3">
             <Link
-              href="/dashboard/profesor/perfil"
-              className="text-xs font-semibold text-brand hover:text-brand-hover"
-            >
-              Editar perfil
-            </Link>
-            <Link
               href="/dashboard/profesor/profesores"
               className="text-xs font-semibold text-brand hover:text-brand-hover"
             >

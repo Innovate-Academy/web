@@ -7,7 +7,6 @@ const TABS = [
   { href: "/dashboard/profesor", label: "Resumen", exact: true },
   { href: "/dashboard/profesor/inscripciones", label: "Inscripciones" },
   { href: "/dashboard/profesor/profesores", label: "Profesores" },
-  { href: "/dashboard/profesor/perfil", label: "Mi perfil" },
 ];
 
 export default function ProfessorTabs() {

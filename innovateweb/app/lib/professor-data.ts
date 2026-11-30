@@ -28,28 +28,6 @@ function supabasePublico() {
   });
 }
 
-function supabaseAdmin() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!url || !key) {
-    throw new PanelError(
-      "La edición de perfil necesita la variable SUPABASE_SERVICE_ROLE_KEY en el servidor.",
-      "NO_CONFIGURADO"
-    );
-  }
-
-  return createClient(url, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-}
-
-export function perfilEditableConfigurado(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
-  );
-}
-
 export async function listarInscripciones(
   actor: string
 ): Promise<GoogleEnrollment[]> {
@@ -238,95 +216,6 @@ export async function listarCursos(): Promise<CursoSupabase[]> {
   }
 
   return (data ?? []) as CursoSupabase[];
-}
-
-export async function perfilDelProfesor(
-  email: string
-): Promise<Profesor | null> {
-  const normalizado = String(email ?? "").trim().toLowerCase();
-
-  if (!normalizado) return null;
-
-  const supabase = supabasePublico();
-
-  const { data, error } = await supabase
-    .from("profesores")
-    .select("*")
-    .ilike("email", normalizado)
-    .limit(1);
-
-  if (error) {
-    throw new PanelError("No se pudo cargar tu perfil.", "ERROR");
-  }
-
-  return ((data ?? [])[0] as Profesor | undefined) ?? null;
-}
-
-export interface DatosPerfil {
-  id: string;
-  nombre: string;
-  email: string;
-  bio: string;
-  foto: string;
-}
-
-export async function actualizarPerfil(
-  actor: string,
-  datos: DatosPerfil
-): Promise<void> {
-  const normalizado = String(actor ?? "").trim().toLowerCase();
-
-  if (!normalizado) {
-    throw new PanelError("No has iniciado sesión.", "NO_SESSION");
-  }
-
-  const supabase = supabaseAdmin();
-
-  const { data: fila, error } = await supabase
-    .from("profesores")
-    .select("id, email")
-    .eq("id", datos.id)
-    .maybeSingle();
-
-  if (error) {
-    throw new PanelError("No se pudo leer tu perfil.", "ERROR");
-  }
-
-  if (!fila) {
-    throw new PanelError("No encontramos tu perfil.", "NO_ENCONTRADO");
-  }
-
-  if (String(fila.email ?? "").trim().toLowerCase() !== normalizado) {
-    throw new PanelError("No puedes editar este perfil.", "NO_AUTORIZADO");
-  }
-
-  const { data: repetido } = await supabase
-    .from("profesores")
-    .select("id")
-    .ilike("email", datos.email)
-    .neq("id", datos.id)
-    .limit(1);
-
-  if ((repetido ?? []).length > 0) {
-    throw new PanelError(
-      "Ese correo ya está registrado por otro profesor.",
-      "EMAIL_DUPLICADO"
-    );
-  }
-
-  const { error: errorUpdate } = await supabase
-    .from("profesores")
-    .update({
-      nombre: datos.nombre,
-      email: datos.email,
-      bio: datos.bio || null,
-      foto: datos.foto || null,
-    })
-    .eq("id", datos.id);
-
-  if (errorUpdate) {
-    throw new PanelError("No se pudo guardar tu perfil.", "ERROR");
-  }
 }
 
 export function mensajeError(err: unknown): string {
