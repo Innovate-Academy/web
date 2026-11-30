@@ -107,6 +107,12 @@ function doPost(e) {
         return json_({ ok: true, enrollments: status_(data.email) });
       case "remove":
         return json_(removeEnrollment_(data));
+      case "professorList":
+        return json_(professorList_(data));
+      case "professorSetStatus":
+        return json_(professorSetStatus_(data));
+      case "professorHistory":
+        return json_(professorHistory_(data));
       case "support":
         return json_(support_(data));
       case "apply":
@@ -320,6 +326,216 @@ function removeEnrollment_(data) {
   }
 
   return { ok: false, error: "No encontramos esta inscripción." };
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel del profesor                                                  */
+/* ------------------------------------------------------------------ */
+
+function esStaff_(email) {
+  const buscado = String(email || "").trim().toLowerCase();
+
+  if (!buscado) return false;
+
+  return ADMIN_EMAILS.some(function (admin) {
+    return String(admin).trim().toLowerCase() === buscado;
+  });
+}
+
+function professorList_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const sheet = getSheet_();
+  const values = sheet.getDataRange().getDisplayValues();
+  const salida = [];
+
+  for (let i = 1; i < values.length; i++) {
+    const fila = values[i];
+
+    if (!String(fila[0]).trim()) continue;
+
+    salida.push({
+      id: fila[0],
+      fecha: fila[1],
+      nombre: fila[2],
+      email: fila[3],
+      curso: fila[4],
+      slug: fila[5],
+      estado: String(fila[6]).trim(),
+      actualizado: fila[7],
+    });
+  }
+
+  salida.reverse();
+
+  return { ok: true, enrollments: salida, total: salida.length };
+}
+
+function professorSetStatus_(data) {
+  const actor = String(data.actor || "").trim().toLowerCase();
+  const id = String(data.id || "").trim();
+  const nuevo = String(data.estado || "").trim();
+
+  if (!esStaff_(actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  if (!id) {
+    return { ok: false, error: "Falta la inscripción." };
+  }
+
+  if (nuevo !== ESTADOS.CURSANDO && nuevo !== ESTADOS.COMPLETADO) {
+    return { ok: false, error: "Estado no válido." };
+  }
+
+  const sheet = getSheet_();
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const values = sheet.getDataRange().getDisplayValues();
+
+    for (let i = 1; i < values.length; i++) {
+      const fila = values[i];
+
+      if (String(fila[0]).trim() !== id) continue;
+
+      const anterior = String(fila[6]).trim();
+
+      if (anterior === nuevo) {
+        return { ok: true, sinCambios: true, estado: anterior };
+      }
+
+      const permitida =
+        (anterior === ESTADOS.ESPERA && nuevo === ESTADOS.CURSANDO) ||
+        (anterior === ESTADOS.CURSANDO && nuevo === ESTADOS.COMPLETADO);
+
+      if (!permitida) {
+        return {
+          ok: false,
+          error:
+            "No se puede pasar de «" + anterior + "» a «" + nuevo + "».",
+        };
+      }
+
+      const ahora = new Date().toISOString();
+
+      sheet.getRange(i + 1, 7).setValue(nuevo);
+      sheet.getRange(i + 1, 8).setValue(ahora);
+
+      registrarHistorial_(
+        actor,
+        id,
+        String(fila[2]),
+        String(fila[3]),
+        String(fila[4]),
+        anterior,
+        nuevo
+      );
+
+      const alumno = String(fila[3]);
+      const curso = String(fila[4]);
+
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(alumno)) {
+        try {
+          enviarAvisoEstado_(alumno, curso, nuevo);
+        } catch (err) {
+          console.error("No se pudo avisar al alumno:", err);
+        }
+      }
+
+      return { ok: true, estado: nuevo, anterior: anterior };
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  return { ok: false, error: "No encontramos esta inscripción." };
+}
+
+function professorHistory_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const id = String(data.id || "").trim();
+  const limite = Math.max(1, Math.min(100, Number(data.limit) || 50));
+  const sheet = getHistorialSheet_(false);
+
+  if (!sheet) {
+    return { ok: true, history: [] };
+  }
+
+  const values = sheet.getDataRange().getDisplayValues();
+  const salida = [];
+
+  for (let i = values.length - 1; i >= 1 && salida.length < limite; i--) {
+    const fila = values[i];
+
+    if (id && String(fila[2]).trim() !== id) continue;
+
+    salida.push({
+      fecha: fila[0],
+      actor: fila[1],
+      id: fila[2],
+      alumno: fila[3],
+      email: fila[4],
+      curso: fila[5],
+      anterior: fila[6],
+      nuevo: fila[7],
+    });
+  }
+
+  return { ok: true, history: salida };
+}
+
+function getHistorialSheet_(crear) {
+  const ss = getSheet_().getParent();
+  let sheet = ss.getSheetByName("Historial");
+
+  if (!sheet && crear) {
+    sheet = ss.insertSheet("Historial");
+    sheet.appendRow([
+      "Fecha",
+      "Actor",
+      "ID inscripción",
+      "Alumno",
+      "Correo",
+      "Curso",
+      "Estado anterior",
+      "Estado nuevo",
+    ]);
+    sheet.getRange(1, 1, 1, 8).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.getRange("A:H").setNumberFormat("@");
+  }
+
+  return sheet || null;
+}
+
+function registrarHistorial_(actor, id, alumno, email, curso, anterior, nuevo) {
+  const sheet = getHistorialSheet_(true);
+
+  sheet.appendRow([
+    new Date().toISOString(),
+    actor,
+    id,
+    alumno,
+    email,
+    curso,
+    anterior,
+    nuevo,
+  ]);
 }
 
 /* ------------------------------------------------------------------ */
