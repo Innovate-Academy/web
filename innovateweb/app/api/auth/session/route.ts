@@ -1,5 +1,5 @@
 import { getSession } from "@/app/lib/session";
-import { isProfesorEmail } from "@/app/lib/professor";
+import { esProfesor } from "@/app/lib/professor-role";
 
 export async function GET() {
   const user = await getSession();
@@ -8,7 +8,7 @@ export async function GET() {
     return Response.json({ user: null, role: null });
   }
 
-  const role = isProfesorEmail(user.email) ? "profesor" : "alumno";
+  const role = (await esProfesor(user.email)) ? "profesor" : "alumno";
 
   return Response.json({
     user,

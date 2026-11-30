@@ -15,7 +15,7 @@ export default function ProfessorTabs() {
   return (
     <nav
       aria-label="Secciones del panel"
-      className="mt-6 flex gap-1 overflow-x-auto rounded-xl border border-border bg-white p-1.5"
+      className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-border bg-white p-1.5 sm:flex sm:w-fit"
     >
       {TABS.map((tab) => {
         const activo = tab.exact
@@ -27,7 +27,7 @@ export default function ProfessorTabs() {
             key={tab.href}
             href={tab.href}
             aria-current={activo ? "page" : undefined}
-            className={`whitespace-nowrap rounded-lg px-3.5 py-2.5 text-sm font-semibold transition-colors ${
+            className={`whitespace-nowrap rounded-lg px-3.5 py-2.5 text-center text-sm font-semibold transition-colors ${
               activo
                 ? "bg-brand text-white"
                 : "text-muted hover:bg-panel hover:text-foreground"
