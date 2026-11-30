@@ -10,6 +10,8 @@
 const ADMIN_EMAILS = [
   "alec.alvarez.lobato@gmail.com",
   "innovatesoporte2026@gmail.com",
+  // Cuenta de prueba con acceso al panel. Quitar cuando termine la prueba.
+  "jeanx9022@gmail.com",
 ];
 
 // Debe coincidir con GOOGLE_SCRIPT_KEY del sitio web.
@@ -113,6 +115,10 @@ function doPost(e) {
         return json_(professorSetStatus_(data));
       case "professorHistory":
         return json_(professorHistory_(data));
+      case "professorNoteList":
+        return json_(professorNoteList_(data));
+      case "professorAddNote":
+        return json_(professorAddNote_(data));
       case "support":
         return json_(support_(data));
       case "apply":
@@ -377,6 +383,7 @@ function professorSetStatus_(data) {
   const actor = String(data.actor || "").trim().toLowerCase();
   const id = String(data.id || "").trim();
   const nuevo = String(data.estado || "").trim();
+  const motivo = String(data.motivo || "").trim();
 
   if (!esStaff_(actor)) {
     return { ok: false, error: "No autorizado." };
@@ -386,7 +393,9 @@ function professorSetStatus_(data) {
     return { ok: false, error: "Falta la inscripción." };
   }
 
-  if (nuevo !== ESTADOS.CURSANDO && nuevo !== ESTADOS.COMPLETADO) {
+  const estadosValidos = [ESTADOS.ESPERA, ESTADOS.CURSANDO, ESTADOS.COMPLETADO];
+
+  if (estadosValidos.indexOf(nuevo) === -1) {
     return { ok: false, error: "Estado no válido." };
   }
 
@@ -416,15 +425,30 @@ function professorSetStatus_(data) {
         return { ok: true, sinCambios: true, estado: anterior };
       }
 
-      const permitida =
+      const avance =
         (anterior === ESTADOS.ESPERA && nuevo === ESTADOS.CURSANDO) ||
         (anterior === ESTADOS.CURSANDO && nuevo === ESTADOS.COMPLETADO);
+      const retroceso =
+        (anterior === ESTADOS.CURSANDO && nuevo === ESTADOS.ESPERA) ||
+        (anterior === ESTADOS.COMPLETADO && nuevo === ESTADOS.CURSANDO);
 
-      if (!permitida) {
+      if (!avance && !retroceso) {
         return {
           ok: false,
           error:
             "No se puede pasar de «" + anterior + "» a «" + nuevo + "».",
+        };
+      }
+
+      if (retroceso && motivo.length < 4) {
+        return {
+          ok: false,
+          error:
+            "Para retroceder de «" +
+            anterior +
+            "» a «" +
+            nuevo +
+            "» escribe el motivo (mínimo 4 caracteres).",
         };
       }
 
@@ -440,7 +464,8 @@ function professorSetStatus_(data) {
         String(fila[3]),
         String(fila[4]),
         anterior,
-        nuevo
+        nuevo,
+        retroceso ? motivo : ""
       );
 
       const alumno = String(fila[3]);
@@ -448,13 +473,18 @@ function professorSetStatus_(data) {
 
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(alumno)) {
         try {
-          enviarAvisoEstado_(alumno, curso, nuevo);
+          enviarAvisoEstado_(alumno, curso, nuevo, retroceso ? motivo : "");
         } catch (err) {
           console.error("No se pudo avisar al alumno:", err);
         }
       }
 
-      return { ok: true, estado: nuevo, anterior: anterior };
+      return {
+        ok: true,
+        estado: nuevo,
+        anterior: anterior,
+        retroceso: retroceso,
+      };
     }
   } finally {
     lock.releaseLock();
@@ -493,6 +523,7 @@ function professorHistory_(data) {
       curso: fila[5],
       anterior: fila[6],
       nuevo: fila[7],
+      motivo: fila[8] || "",
     });
   }
 
@@ -514,16 +545,18 @@ function getHistorialSheet_(crear) {
       "Curso",
       "Estado anterior",
       "Estado nuevo",
+      "Motivo",
     ]);
-    sheet.getRange(1, 1, 1, 8).setFontWeight("bold");
+    sheet.getRange(1, 1, 1, 9).setFontWeight("bold");
     sheet.setFrozenRows(1);
-    sheet.getRange("A:H").setNumberFormat("@");
+    sheet.getRange("A:I").setNumberFormat("@");
+    sheet.getRange("I:I").setWrap(true);
   }
 
   return sheet || null;
 }
 
-function registrarHistorial_(actor, id, alumno, email, curso, anterior, nuevo) {
+function registrarHistorial_(actor, id, alumno, email, curso, anterior, nuevo, motivo) {
   const sheet = getHistorialSheet_(true);
 
   sheet.appendRow([
@@ -535,7 +568,129 @@ function registrarHistorial_(actor, id, alumno, email, curso, anterior, nuevo) {
     curso,
     anterior,
     nuevo,
+    motivo || "",
   ]);
+}
+
+/* ------------------------------------------------------------------ */
+/* Notas internas                                                      */
+/* ------------------------------------------------------------------ */
+
+function professorNoteList_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const id = String(data.id || "").trim();
+  const sheet = getNotasSheet_(false);
+
+  if (!sheet) {
+    return { ok: true, notes: [] };
+  }
+
+  const values = sheet.getDataRange().getDisplayValues();
+  const salida = [];
+
+  for (let i = values.length - 1; i >= 1; i--) {
+    const fila = values[i];
+
+    if (id && String(fila[2]).trim() !== id) continue;
+
+    salida.push({
+      fecha: fila[0],
+      actor: fila[1],
+      id: fila[2],
+      alumno: fila[3],
+      curso: fila[4],
+      nota: fila[5],
+    });
+  }
+
+  return { ok: true, notes: salida };
+}
+
+function professorAddNote_(data) {
+  const actor = String(data.actor || "").trim().toLowerCase();
+  const id = String(data.id || "").trim();
+  const nota = String(data.nota || "").trim();
+
+  if (!esStaff_(actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  if (!id) {
+    return { ok: false, error: "Falta la inscripción." };
+  }
+
+  if (nota.length < 3) {
+    return { ok: false, error: "Escribe una nota de al menos 3 caracteres." };
+  }
+
+  if (nota.length > 1000) {
+    return { ok: false, error: "La nota no puede superar los 1000 caracteres." };
+  }
+
+  const sheet = getSheet_();
+  const values = sheet.getDataRange().getDisplayValues();
+  let alumno = "";
+  let curso = "";
+
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][0]).trim() !== id) continue;
+
+    alumno = String(values[i][2]);
+    curso = String(values[i][4]);
+    break;
+  }
+
+  if (!alumno) {
+    return { ok: false, error: "No encontramos esta inscripción." };
+  }
+
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const fecha = new Date().toISOString();
+
+    getNotasSheet_(true).appendRow([fecha, actor, id, alumno, curso, nota]);
+
+    return { ok: true, note: { fecha: fecha, actor: actor, id: id, alumno: alumno, curso: curso, nota: nota } };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getNotasSheet_(crear) {
+  const ss = getSheet_().getParent();
+  let sheet = ss.getSheetByName("Notas");
+
+  if (!sheet && crear) {
+    sheet = ss.insertSheet("Notas");
+    sheet.appendRow([
+      "Fecha",
+      "Actor",
+      "ID inscripción",
+      "Alumno",
+      "Curso",
+      "Nota",
+    ]);
+    sheet.getRange(1, 1, 1, 6).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.getRange("A:F").setNumberFormat("@");
+    sheet.getRange("F:F").setWrap(true);
+    sheet.setColumnWidth(6, 420);
+  }
+
+  return sheet || null;
 }
 
 /* ------------------------------------------------------------------ */
@@ -668,23 +823,40 @@ function enviarAvisoInscripcion_(enrollment) {
   });
 }
 
-function enviarAvisoEstado_(email, curso, estado) {
-  const mensaje =
-    estado === ESTADOS.COMPLETADO
-      ? "¡Felicidades! Tu curso <strong>" +
-        escapar_(curso) +
-        "</strong> quedó marcado como <strong>Completado</strong>."
-      : "Tu inscripción a <strong>" +
-        escapar_(curso) +
-        "</strong> ya está <strong>activa</strong>. ¡Puedes empezar cuando quieras!";
+function enviarAvisoEstado_(email, curso, estado, motivo) {
+  let mensaje;
+  let asunto;
+
+  if (estado === ESTADOS.COMPLETADO) {
+    mensaje =
+      "¡Felicidades! Tu curso <strong>" +
+      escapar_(curso) +
+      "</strong> quedó marcado como <strong>Completado</strong>.";
+    asunto = "Curso completado: " + curso;
+  } else if (estado === ESTADOS.ESPERA) {
+    mensaje =
+      "Tu inscripción a <strong>" +
+      escapar_(curso) +
+      "</strong> vuelve a estar <strong>En espera</strong>." +
+      (motivo ? " Motivo: " + escapar_(motivo) + "." : "") +
+      " Si crees que es un error, responde a este correo.";
+    asunto = "Actualización de tu inscripción: " + curso;
+  } else {
+    mensaje =
+      "Tu inscripción a <strong>" +
+      escapar_(curso) +
+      "</strong> ya está <strong>activa</strong>. ¡Puedes empezar cuando quieras!";
+    asunto = "Tu curso está activo: " + curso;
+  }
 
   MailApp.sendEmail({
     to: email,
-    subject:
-      estado === ESTADOS.COMPLETADO
-        ? "Curso completado: " + curso
-        : "Tu curso está activo: " + curso,
-    htmlBody: template_("Innovate Academy", [["Curso", curso], ["Estado", estado]], "<p>" + mensaje + "</p>"),
+    subject: asunto,
+    htmlBody: template_(
+      "Innovate Academy",
+      [["Curso", curso], ["Estado", estado]],
+      "<p>" + mensaje + "</p>"
+    ),
   });
 }
 

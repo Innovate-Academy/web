@@ -1,3 +1,6 @@
+// Correos con acceso de profesor garantizado, aunque Supabase falle.
+// Además, cualquier correo registrado en la tabla «profesores» de Supabase
+// entra automáticamente como profesor (ver professor-role.ts).
 export const PROFESOR_EMAILS_POR_DEFECTO = [
   "alec.alvarez.lobato@gmail.com",
   "innovatesoporte2026@gmail.com",
@@ -50,6 +53,30 @@ export interface HistorialItem {
   curso: string;
   anterior: string;
   nuevo: string;
+  motivo?: string;
+}
+
+export interface Nota {
+  fecha: string;
+  actor: string;
+  id: string;
+  alumno: string;
+  curso: string;
+  nota: string;
+}
+
+export const ESTADOS_ORDEN = ["En espera", "Cursando", "Completado"] as const;
+
+export function anteriorEstado(estado: string): string | null {
+  if (estado === "Completado") return "Cursando";
+  if (estado === "Cursando") return "En espera";
+  return null;
+}
+
+export function siguienteEstado(estado: string): string | null {
+  if (estado === "En espera") return "Cursando";
+  if (estado === "Cursando") return "Completado";
+  return null;
 }
 
 export const ESTADOS_INFO: Record<

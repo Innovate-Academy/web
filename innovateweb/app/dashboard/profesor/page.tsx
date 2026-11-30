@@ -12,15 +12,24 @@ import {
   resumirInscripciones,
 } from "@/app/lib/professor";
 import {
+  alcanceProfesor,
+  filtrarPorAlcance,
   listarCursos,
   listarHistorial,
   listarInscripciones,
   listarProfesores,
   mensajeError,
 } from "@/app/lib/professor-data";
+import type { AlcanceProfesor } from "@/app/lib/professor-data";
 import EstadoBadge from "@/app/components/profesor/EstadoBadge";
 
 export const dynamic = "force-dynamic";
+
+const ALCANCE_COMPLETO: AlcanceProfesor = {
+  slugs: [],
+  nombres: [],
+  restringido: false,
+};
 
 export default async function ProfesorResumenPage() {
   const user = await getSession();
@@ -31,17 +40,26 @@ export default async function ProfesorResumenPage() {
   let historial: HistorialItem[] = [];
   let profesores: Profesor[] = [];
   let cursos: CursoSupabase[] = [];
+  let alcance: AlcanceProfesor = ALCANCE_COMPLETO;
   let errorBackend: string | null = null;
   let errorSupabase: string | null = null;
 
   try {
-    inscripciones = await listarInscripciones(user.email);
+    [inscripciones, alcance] = await Promise.all([
+      listarInscripciones(user.email),
+      alcanceProfesor(user.email),
+    ]);
   } catch (err) {
     errorBackend = mensajeError(err);
   }
 
+  const visibles = filtrarPorAlcance(inscripciones, alcance);
+  const idsVisibles = new Set(visibles.map((item) => item.id));
+
   try {
-    historial = await listarHistorial(user.email, undefined, 6);
+    historial = (await listarHistorial(user.email, undefined, 12)).filter(
+      (movimiento) => idsVisibles.has(movimiento.id)
+    );
   } catch {
     historial = [];
   }
@@ -55,8 +73,8 @@ export default async function ProfesorResumenPage() {
     errorSupabase = mensajeError(err);
   }
 
-  const resumen = resumirInscripciones(inscripciones);
-  const ultimas = inscripciones.slice(0, 5);
+  const resumen = resumirInscripciones(visibles);
+  const ultimas = visibles.slice(0, 5);
 
   const miProfesor =
     profesores.find(
@@ -98,6 +116,36 @@ export default async function ProfesorResumenPage() {
           {errorSupabase}
         </div>
       )}
+
+      {!errorBackend &&
+        (alcance.restringido ? (
+          <div className="rounded-lg border border-border bg-panel/60 p-4 text-xs leading-relaxed text-muted">
+            <p className="font-semibold text-foreground">Tus cursos</p>
+            <p className="mt-1">
+              Ves solo las inscripciones de los cursos que tienes asignados en
+              Supabase.
+            </p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {alcance.nombres.map((nombre) => (
+                <span
+                  key={nombre}
+                  className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-foreground"
+                >
+                  {nombre}
+                </span>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+            <p className="font-semibold">Sin cursos asignados</p>
+            <p className="mt-1">
+              Tu correo no tiene cursos asignados en la tabla «cursos» de
+              Supabase, así que ves todas las inscripciones. Cuando se te asigne
+              un curso, el panel se limitará a él automáticamente.
+            </p>
+          </div>
+        ))}
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Link
@@ -208,6 +256,11 @@ export default async function ProfesorResumenPage() {
                       {movimiento.anterior} → {movimiento.nuevo} ·{" "}
                       {formatearFechaHora(movimiento.fecha)}
                     </p>
+                    {movimiento.motivo && (
+                      <p className="mt-0.5 text-[11px] text-muted">
+                        Motivo: {movimiento.motivo}
+                      </p>
+                    )}
                     <p className="mt-0.5 truncate text-[11px] text-muted">
                       {movimiento.actor}
                     </p>
@@ -222,12 +275,14 @@ export default async function ProfesorResumenPage() {
       <section className="rounded-xl border border-border bg-white p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-sm font-bold text-foreground">Mi perfil</h2>
-          <Link
-            href="/dashboard/profesor/profesores"
-            className="text-xs font-semibold text-brand hover:text-brand-hover"
-          >
-            Ver todos los profesores
-          </Link>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/dashboard/profesor/profesores"
+              className="text-xs font-semibold text-brand hover:text-brand-hover"
+            >
+              Ver todos
+            </Link>
+          </div>
         </div>
 
         {miProfesor ? (
