@@ -105,6 +105,8 @@ function doPost(e) {
         return json_(enroll_(data));
       case "status":
         return json_({ ok: true, enrollments: status_(data.email) });
+      case "remove":
+        return json_(removeEnrollment_(data));
       case "support":
         return json_(support_(data));
       case "apply":
@@ -283,6 +285,41 @@ function status_(email) {
   salida.reverse();
 
   return salida;
+}
+
+function removeEnrollment_(data) {
+  const id = String(data.id || "").trim();
+  const email = String(data.email || "").trim().toLowerCase();
+
+  if (!id || !email) {
+    return { ok: false, error: "Faltan datos para eliminar el curso." };
+  }
+
+  const sheet = getSheet_();
+  const values = sheet.getDataRange().getDisplayValues();
+
+  for (let i = 1; i < values.length; i++) {
+    const fila = values[i];
+
+    if (String(fila[0]).trim() !== id) continue;
+
+    if (String(fila[3]).trim().toLowerCase() !== email) {
+      return { ok: false, error: "No puedes eliminar esta inscripción." };
+    }
+
+    if (String(fila[6]).trim() !== ESTADOS.COMPLETADO) {
+      return {
+        ok: false,
+        error: "Solo puedes eliminar un curso cuando esté completado.",
+      };
+    }
+
+    sheet.deleteRow(i + 1);
+
+    return { ok: true };
+  }
+
+  return { ok: false, error: "No encontramos esta inscripción." };
 }
 
 /* ------------------------------------------------------------------ */
