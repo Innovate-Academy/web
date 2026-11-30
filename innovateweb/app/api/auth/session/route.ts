@@ -1,9 +1,5 @@
 import { getSession } from "@/app/lib/session";
-
-const PROFESOR_EMAILS = (process.env.PROFESOR_EMAILS ?? "")
-  .split(",")
-  .map((email) => email.trim().toLowerCase())
-  .filter(Boolean);
+import { isProfesorEmail } from "@/app/lib/professor";
 
 export async function GET() {
   const user = await getSession();
@@ -12,7 +8,7 @@ export async function GET() {
     return Response.json({ user: null, role: null });
   }
 
-  const role = PROFESOR_EMAILS.includes(user.email) ? "profesor" : "alumno";
+  const role = isProfesorEmail(user.email) ? "profesor" : "alumno";
 
   return Response.json({
     user,
