@@ -119,6 +119,8 @@ function doPost(e) {
         return json_(professorNoteList_(data));
       case "professorAddNote":
         return json_(professorAddNote_(data));
+      case "professorRemove":
+        return json_(professorRemoveEnrollment_(data));
       case "support":
         return json_(support_(data));
       case "apply":
@@ -485,6 +487,70 @@ function professorSetStatus_(data) {
         anterior: anterior,
         retroceso: retroceso,
       };
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  return { ok: false, error: "No encontramos esta inscripción." };
+}
+
+function professorRemoveEnrollment_(data) {
+  const actor = String(data.actor || "").trim().toLowerCase();
+  const id = String(data.id || "").trim();
+
+  if (!esStaff_(actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  if (!id) {
+    return { ok: false, error: "Falta la inscripción." };
+  }
+
+  const sheet = getSheet_();
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const values = sheet.getDataRange().getDisplayValues();
+
+    for (let i = 1; i < values.length; i++) {
+      const fila = values[i];
+
+      if (String(fila[0]).trim() !== id) continue;
+
+      const estado = String(fila[6]).trim();
+
+      if (estado !== ESTADOS.COMPLETADO) {
+        return {
+          ok: false,
+          error:
+            "Solo puedes eliminar el curso cuando el alumno lo haya completado.",
+        };
+      }
+
+      registrarHistorial_(
+        actor,
+        id,
+        String(fila[2]),
+        String(fila[3]),
+        String(fila[4]),
+        estado,
+        "Eliminado",
+        "Eliminado desde el panel del profesor"
+      );
+
+      sheet.deleteRow(i + 1);
+
+      return { ok: true };
     }
   } finally {
     lock.releaseLock();
