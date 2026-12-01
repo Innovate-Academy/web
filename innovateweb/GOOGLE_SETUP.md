@@ -35,8 +35,10 @@ Solo hay que configurarlo una vez.
 6. Pulsa **Implementar** y copia la **URL de la aplicación web**
    (termina en `/exec`).
 
-> Cada vez que cambies `Codigo.gs` debes crear una **nueva implementación**
-> (o editar la existente) para que los cambios se apliquen.
+> Cada vez que cambies `Codigo.gs` debes publicar una **nueva versión** sobre la
+> implementación que ya usa la web (**Gestionar implementaciones → lápiz →
+> Versión: Nueva versión → Implementar**). No crees una implementación nueva:
+> cambiaría la URL y la web dejaría de funcionar.
 
 ---
 
