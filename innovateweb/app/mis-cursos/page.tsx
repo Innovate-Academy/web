@@ -116,7 +116,7 @@ export default async function MisCursosPage() {
             El sistema de cursos con Google todavía no está conectado. Cuando el
             equipo termine la configuración, tus inscripciones aparecerán aquí.
           </div>
-        )}
+        )>
 
         {enrollments.length === 0 ? (
           <div className="rounded-xl border border-border bg-white p-12 text-center">

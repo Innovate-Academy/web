@@ -5,33 +5,37 @@ import { useState } from "react";
 
 const FAQS = [
   {
-    pregunta: "¿Son clases en vivo o grabadas?",
+    pregunta: "¿Cómo me matriculo y cómo se realiza el pago?",
     respuesta:
-      "Las clases son en vivo con el profesor. Además, cada sesión queda grabada para que puedas repasarla cuando quieras.",
+      "Eliges el curso o pack, entras con tu cuenta web de Google, completas el formulario de matrícula, aceptas las condiciones y realizas un pago único por curso completo a través de Stripe Checkout. Tu plaza queda confirmada al instante cuando Stripe verifica el pago.",
   },
   {
-    pregunta: "¿Puedo cancelar o pedir un reembolso?",
+    pregunta: "¿Puedo desistir del contrato o pedir un reembolso?",
     respuesta:
-      "Sí. Tienes 14 días naturales desde la contratación para desistir sin indicar el motivo. Escríbenos a Soporte y te explicamos cómo hacerlo y cómo se calcula la devolución.",
+      "Sí. Tienes 14 días naturales desde la contratación para desistir sin indicar el motivo desde Mi Curso o la página de desistimiento. Antes del inicio de la cohorte se devuelve el 100 %; si el curso ya comenzó, se abona la parte proporcional a las sesiones restantes.",
     enlace: {
       href: "/desistimiento",
       label: "Ver la política de desistimiento y reembolso",
     },
   },
   {
-    pregunta: "¿Dónde son las clases?",
+    pregunta: "¿Dónde son las clases y qué pasa con el certificado?",
     respuesta:
-      "Las clases se imparten online por videollamada con Google Meet. Solo necesitas un ordenador y conexión a internet.",
+      "Las clases son en directo por Google Meet en grupos reducidos (10 a 15 alumnos). Al finalizar con proyecto final recibirás un certificado propio de Innovate Academy (no es un título oficial).",
   },
   {
     pregunta: "¿Cómo se comunican el profesor y los alumnos?",
     respuesta:
-      "Las sesiones son en vivo por Google Meet y las dudas se atienden por el correo de Soporte y desde tu panel de cursos.",
+      "Las sesiones son en vivo por Google Meet y el seguimiento académico se realiza desde Mi Curso y nuestro canal de mensajería web moderado (sin exponer teléfonos personales de menores) y el correo de Soporte.",
   },
   {
-    pregunta: "¿Puede trabajar o enseñar en la academia?",
+    pregunta: "¿Cómo funciona la matrícula de menores de edad?",
     respuesta:
-      "Sí. Puedes postularte a Administrador, Marketing, Profesor, Staff o Gestor desde la página de Postulaciones.",
+      "Para menores de 18 años, el padre, madre o tutor legal debe completar la matrícula, contratar, pagar y aceptar las condiciones.",
+    enlace: {
+      href: "/familias",
+      label: "Ver información para familias",
+    },
   },
 ];
 
