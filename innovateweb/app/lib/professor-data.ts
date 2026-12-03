@@ -61,6 +61,13 @@ export async function cambiarEstado(
   });
 }
 
+export async function eliminarInscripcion(
+  actor: string,
+  id: string
+): Promise<void> {
+  await googleRequest("professorRemove", { actor, id });
+}
+
 export async function listarHistorial(
   actor: string,
   id?: string,

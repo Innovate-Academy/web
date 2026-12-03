@@ -11,6 +11,7 @@ import {
 import type { AlcanceProfesor } from "@/app/lib/professor-data";
 import EstadoBadge from "@/app/components/profesor/EstadoBadge";
 import StatusButton from "@/app/components/profesor/StatusButton";
+import DeleteCourseButton from "@/app/components/profesor/DeleteCourseButton";
 
 const ESTADOS = ["En espera", "Cursando", "Completado"];
 
@@ -275,13 +276,20 @@ export default async function InscripcionesPage({ searchParams }: PageProps) {
                       {formatearFecha(item.fecha)}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex flex-wrap items-center justify-end gap-2">
                         <StatusButton
                           id={item.id}
                           nombre={item.nombre}
                           curso={item.curso}
                           estado={item.estado}
                         />
+                        {item.estado === "Completado" && (
+                          <DeleteCourseButton
+                            id={item.id}
+                            nombre={item.nombre}
+                            curso={item.curso}
+                          />
+                        )}
                         <Link
                           href={`/dashboard/profesor/inscripciones/${item.id}`}
                           className="whitespace-nowrap rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-panel hover:text-foreground"
@@ -329,6 +337,13 @@ export default async function InscripcionesPage({ searchParams }: PageProps) {
                     curso={item.curso}
                     estado={item.estado}
                   />
+                  {item.estado === "Completado" && (
+                    <DeleteCourseButton
+                      id={item.id}
+                      nombre={item.nombre}
+                      curso={item.curso}
+                    />
+                  )}
                   <Link
                     href={`/dashboard/profesor/inscripciones/${item.id}`}
                     className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-panel hover:text-foreground"

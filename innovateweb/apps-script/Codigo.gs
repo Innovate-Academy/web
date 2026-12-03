@@ -17,6 +17,14 @@ const ADMIN_EMAILS = [
 // Debe coincidir con GOOGLE_SCRIPT_KEY del sitio web.
 const API_KEY = "innovate-academy-google-key";
 
+// Debe coincidir con NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY
+// del sitio web. La clave publicable puede usarse en el cliente, pero solo
+// permite leer lo que las políticas RLS dejan ver.
+const SUPABASE_URL = "https://eorctlkxihvxynooadfg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_TDXWsduFZhO_pEFinzozLg_u5_pqbJc";
+const PROFESORES_CACHE_KEY = "profesores_emails";
+const PROFESORES_CACHE_SEGUNDOS = 60;
+
 const SHEET_TITLE = "Innovate Academy — Inscripciones";
 const SHEET_PROP = "INSCRIPCIONES_SHEET_ID";
 const TAB_NAME = "Inscripciones";
@@ -119,6 +127,8 @@ function doPost(e) {
         return json_(professorNoteList_(data));
       case "professorAddNote":
         return json_(professorAddNote_(data));
+      case "professorRemove":
+        return json_(professorRemoveEnrollment_(data));
       case "support":
         return json_(support_(data));
       case "apply":
@@ -343,9 +353,95 @@ function esStaff_(email) {
 
   if (!buscado) return false;
 
-  return ADMIN_EMAILS.some(function (admin) {
+  const esAdmin = ADMIN_EMAILS.some(function (admin) {
     return String(admin).trim().toLowerCase() === buscado;
   });
+
+  if (esAdmin) return true;
+
+  return esProfesorEnSupabase_(buscado);
+}
+
+/**
+ * Correos registrados en la tabla «profesores» de Supabase, en minúsculas.
+ * Se cachean unos segundos para no consultar en cada acción del panel. Si
+ * Supabase falla, devuelve una lista vacía y se mantiene el acceso de
+ * ADMIN_EMAILS.
+ */
+function correosProfesoresSupabase_() {
+  const cache = CacheService.getScriptCache();
+  const enCache = cache.get(PROFESORES_CACHE_KEY);
+
+  if (enCache) {
+    try {
+      const lista = JSON.parse(enCache);
+
+      if (Array.isArray(lista)) return lista;
+    } catch (err) {
+      // Caché corrupta: se ignora y se vuelve a consultar.
+    }
+  }
+
+  try {
+    const respuesta = UrlFetchApp.fetch(
+      SUPABASE_URL + "/rest/v1/profesores?select=email",
+      {
+        method: "get",
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: "Bearer " + SUPABASE_ANON_KEY,
+          Accept: "application/json",
+        },
+        muteHttpExceptions: true,
+      }
+    );
+
+    if (respuesta.getResponseCode() !== 200) {
+      console.error(
+        "Supabase respondió " +
+          respuesta.getResponseCode() +
+          " al listar profesores."
+      );
+      return [];
+    }
+
+    const filas = JSON.parse(respuesta.getContentText() || "[]");
+    const correos = filas
+      .map(function (fila) {
+        return String((fila && fila.email) || "").trim().toLowerCase();
+      })
+      .filter(function (correo) {
+        return correo.length > 0;
+      });
+
+    cache.put(
+      PROFESORES_CACHE_KEY,
+      JSON.stringify(correos),
+      PROFESORES_CACHE_SEGUNDOS
+    );
+
+    return correos;
+  } catch (err) {
+    console.error("No se pudo consultar profesores en Supabase: " + err);
+    return [];
+  }
+}
+
+function esProfesorEnSupabase_(email) {
+  return correosProfesoresSupabase_().indexOf(email) !== -1;
+}
+
+/**
+ * Ejecuta esta función una vez desde el editor de Apps Script para autorizar
+ * la conexión externa con Supabase. No modifica nada: solo muestra los correos
+ * que el panel reconocerá como profesores.
+ */
+function verificarProfesores() {
+  const correos = correosProfesoresSupabase_();
+
+  console.log("Profesores en Supabase: " + correos.join(", "));
+
+  return correos;
 }
 
 function professorList_(data) {
@@ -485,6 +581,70 @@ function professorSetStatus_(data) {
         anterior: anterior,
         retroceso: retroceso,
       };
+    }
+  } finally {
+    lock.releaseLock();
+  }
+
+  return { ok: false, error: "No encontramos esta inscripción." };
+}
+
+function professorRemoveEnrollment_(data) {
+  const actor = String(data.actor || "").trim().toLowerCase();
+  const id = String(data.id || "").trim();
+
+  if (!esStaff_(actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  if (!id) {
+    return { ok: false, error: "Falta la inscripción." };
+  }
+
+  const sheet = getSheet_();
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const values = sheet.getDataRange().getDisplayValues();
+
+    for (let i = 1; i < values.length; i++) {
+      const fila = values[i];
+
+      if (String(fila[0]).trim() !== id) continue;
+
+      const estado = String(fila[6]).trim();
+
+      if (estado !== ESTADOS.COMPLETADO) {
+        return {
+          ok: false,
+          error:
+            "Solo puedes eliminar el curso cuando el alumno lo haya completado.",
+        };
+      }
+
+      registrarHistorial_(
+        actor,
+        id,
+        String(fila[2]),
+        String(fila[3]),
+        String(fila[4]),
+        estado,
+        "Eliminado",
+        "Eliminado desde el panel del profesor"
+      );
+
+      sheet.deleteRow(i + 1);
+
+      return { ok: true };
     }
   } finally {
     lock.releaseLock();
