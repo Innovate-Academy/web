@@ -16,6 +16,7 @@ import type { AlcanceProfesor } from "@/app/lib/professor-data";
 import EstadoBadge from "@/app/components/profesor/EstadoBadge";
 import NoteForm from "@/app/components/profesor/NoteForm";
 import StatusButton from "@/app/components/profesor/StatusButton";
+import DeleteCourseButton from "@/app/components/profesor/DeleteCourseButton";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -125,12 +126,22 @@ export default async function InscripcionDetallePage({ params }: PageProps) {
           </p>
         </div>
 
-        <StatusButton
-          id={inscripcion.id}
-          nombre={inscripcion.nombre}
-          curso={inscripcion.curso}
-          estado={inscripcion.estado}
-        />
+        <div className="flex flex-wrap items-center gap-2">
+          <StatusButton
+            id={inscripcion.id}
+            nombre={inscripcion.nombre}
+            curso={inscripcion.curso}
+            estado={inscripcion.estado}
+          />
+          {inscripcion.estado === "Completado" && (
+            <DeleteCourseButton
+              id={inscripcion.id}
+              nombre={inscripcion.nombre}
+              curso={inscripcion.curso}
+              redirigir
+            />
+          )}
+        </div>
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">
