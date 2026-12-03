@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-import { Analytics } from "@vercel/analytics/next"
+import Navbar from "./components/Navbar";
+import Chatbot from "./components/Chatbot";
+import "./globals.css";
+
 export const metadata: Metadata = {
-  title: "Innovate Academy",
+  title: {
+    default: "Innovate Academy | Academia de programación en directo",
+    template: "%s | Innovate Academy",
+  },
   description:
-    "Nueve cursos para construir tu camino en programación. Elige un curso completo o explora nuestros packs.",
+    "Nueve cursos de programación y tres packs en directo por Google Meet. Grupos reducidos, proyecto final y matrícula directa online.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.site"
+  ),
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es">
-      <body className="min-h-screen flex flex-col bg-background text-foreground">
+      <body className="flex min-h-screen flex-col bg-background text-foreground">
         <Navbar />
         <div className="flex-1">{children}</div>
         <Footer />
+        <Chatbot />
       </body>
     </html>
   );
