@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd innovateweb && pnpm run build",
+  "devCommand": "cd innovateweb && pnpm run dev",
+  "installCommand": "cd innovateweb && pnpm install",
+  "framework": "nextjs",
+  "rootDirectory": "innovateweb"
+}
