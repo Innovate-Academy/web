@@ -110,15 +110,15 @@ function euro(valor) {
     fail(`No se puede formatear un precio inválido: ${valor}`);
   }
 
-  const conCentimos = Math.round(numero * 100) % 100 !== 0;
-  const texto = new Intl.NumberFormat("es-ES", {
-    style: "currency",
-    currency: "EUR",
-    minimumFractionDigits: conCentimos ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(numero);
+  const negativo = numero < 0;
+  const [entero, decimales] = Math.abs(numero).toFixed(2).split(".");
+  const enteroConMiles = entero.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const texto =
+    decimales === "00"
+      ? `${enteroConMiles} €`
+      : `${enteroConMiles},${decimales} €`;
 
-  return texto.replace(/\u00a0/g, " ");
+  return negativo ? `-${texto}` : texto;
 }
 
 function enumerar(items) {
