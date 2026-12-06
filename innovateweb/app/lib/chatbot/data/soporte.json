@@ -1,0 +1,257 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-05",
+  "entradas": [
+    {
+      "id": "soporte",
+      "categoria": "Soporte",
+      "preguntas": [
+        "¿Cómo contactar con soporte?",
+        "Necesito ayuda con mi cuenta",
+        "¿Cuánto tardan en responder?"
+      ],
+      "respuesta": "Escríbenos desde el formulario de «Soporte» o a innovatesoporte2026@gmail.com. Incluye tu nombre, el Gmail con el que te registraste y el problema o curso. Respondemos por correo; para reclamaciones formales el plazo máximo es de 10 días hábiles.",
+      "palabrasClave": [
+        "soporte",
+        "ayuda",
+        "contactar con soporte",
+        "necesito ayuda",
+        "cuanto tardan",
+        "responder",
+        "problema",
+        "incidencia"
+      ],
+      "enlaces": [
+        { "texto": "Centro de soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "reclamaciones",
+      "categoria": "Soporte",
+      "preguntas": [
+        "¿Cómo pongo una reclamación?",
+        "Quiero presentar una queja"
+      ],
+      "respuesta": "Escríbenos desde el formulario o a innovatesoporte2026@gmail.com con el asunto «Reembolso o cancelación» u «Otro tema», explicando lo ocurrido. Responderemos en un máximo de 10 días hábiles. También puedes solicitar la hoja de reclamaciones de tu comunidad autónoma o acudir a la oficina de consumo.",
+      "palabrasClave": [
+        "reclamacion",
+        "reclamaciones",
+        "queja",
+        "quejas",
+        "hoja de reclamaciones",
+        "consumo",
+        "poner una reclamacion"
+      ],
+      "enlaces": [
+        { "texto": "Formulario de soporte", "href": "/soporte" },
+        { "texto": "Desistimiento y reembolsos", "href": "/desistimiento" }
+      ]
+    },
+    {
+      "id": "privacidad",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Qué hacéis con mis datos?",
+        "¿Cómo ejerzo mis derechos de privacidad?"
+      ],
+      "respuesta": "Usamos tus datos para gestionar la inscripción y el curso, facturación, soporte, candidaturas y, solo si lo autorizas, novedades. Para gestionarlo usamos Google Sheets y Gmail. Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a soporte@innovateacademy.site. No hay delegado de protección de datos.",
+      "palabrasClave": [
+        "privacidad",
+        "datos personales",
+        "mis datos",
+        "rgpd",
+        "derechos",
+        "acceso",
+        "rectificacion",
+        "supresion",
+        "portabilidad",
+        "borrar mis datos"
+      ],
+      "enlaces": [
+        { "texto": "Política de privacidad", "href": "/privacidad" }
+      ]
+    },
+    {
+      "id": "cookies",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Usáis cookies?",
+        "¿Necesito aceptar cookies?"
+      ],
+      "respuesta": "Solo usamos cookies técnicas: la cookie de sesión (30 días, httpOnly, SameSite=Lax) para mantener tu sesión de Google y las cookies propias de Google durante el inicio de sesión. No usamos analítica, publicidad ni píxeles de redes, por eso no hay banner de cookies. Puedes bloquearlas en tu navegador, pero perderás la sesión y el acceso al panel.",
+      "palabrasClave": [
+        "cookies",
+        "cookie",
+        "banner",
+        "analytics",
+        "seguimiento",
+        "aceptar cookies"
+      ],
+      "enlaces": [
+        { "texto": "Política de cookies", "href": "/cookies" }
+      ]
+    },
+    {
+      "id": "terminos",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Dónde están las condiciones de contratación?",
+        "¿Qué acepto al matricularme?"
+      ],
+      "respuesta": "Al matricularte aceptas las Condiciones generales de contratación y la Política de privacidad. El contrato se formaliza en español, el precio incluye los impuestos aplicables y la plaza se confirma cuando se verifica el pago. Puedes leerlas completas en los enlaces.",
+      "palabrasClave": [
+        "terminos",
+        "condiciones",
+        "donde estan las condiciones",
+        "condiciones de contratacion",
+        "condiciones de uso",
+        "contratacion",
+        "contrato",
+        "acepto",
+        "condiciones generales"
+      ],
+      "enlaces": [
+        { "texto": "Condiciones de contratación", "href": "/terminos-servicios" },
+        { "texto": "Política de privacidad", "href": "/privacidad" }
+      ]
+    },
+    {
+      "id": "aviso-legal",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Quién es el titular de la web?",
+        "¿Dónde está el aviso legal?"
+      ],
+      "respuesta": "Los datos del titular, el NIF, el domicilio y la información legal están en la página de «Aviso legal». Si necesitas algún dato para una factura o reclamación, también puedes pedirlo por soporte.",
+      "palabrasClave": [
+        "aviso legal",
+        "titular",
+        "nif",
+        "domicilio",
+        "empresa",
+        "datos legales"
+      ],
+      "enlaces": [
+        { "texto": "Aviso legal", "href": "/aviso-legal" }
+      ]
+    },
+    {
+      "id": "datos-tarjeta",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Guardáis los datos de mi tarjeta?",
+        "¿Es seguro pagar?"
+      ],
+      "respuesta": "No almacenamos números de tarjeta ni datos bancarios. El pago se gestiona por el medio indicado en la ficha y en el correo de confirmación; cuando se use una pasarela, será el proveedor de pagos quien procese esos datos.",
+      "palabrasClave": [
+        "datos de tarjeta",
+        "tarjeta",
+        "datos bancarios",
+        "es seguro",
+        "seguridad del pago",
+        "pasarela"
+      ]
+    },
+    {
+      "id": "newsletter",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Enviáis correos con novedades?",
+        "¿Cómo me doy de baja de los correos?"
+      ],
+      "respuesta": "Solo enviamos novedades si das tu consentimiento, y puedes retirarlo cuando quieras. Para darte de baja, usa el enlace del propio correo o escríbenos a soporte@innovateacademy.site.",
+      "palabrasClave": [
+        "newsletter",
+        "novedades",
+        "correos",
+        "publicidad",
+        "darme de baja",
+        "baja",
+        "spam"
+      ]
+    },
+    {
+      "id": "cambiar-correo",
+      "categoria": "Cuenta",
+      "preguntas": [
+        "¿Puedo cambiar el correo de mi cuenta?",
+        "Me inscribí con otro Gmail"
+      ],
+      "respuesta": "La cuenta está vinculada a tu Gmail de Google. Si te inscribiste con otro correo o necesitas cambiarlo, escríbenos desde soporte indicando el correo antiguo y el nuevo; lo revisamos para no duplicar inscripciones.",
+      "palabrasClave": [
+        "cambiar correo",
+        "cambiar email",
+        "cambio mi correo",
+        "cambiar mi correo",
+        "cambio de correo",
+        "cambiar el correo",
+        "otro gmail",
+        "correo equivocado",
+        "me inscribi con otro"
+      ],
+      "enlaces": [
+        { "texto": "Soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "accesibilidad",
+      "categoria": "Soporte",
+      "preguntas": [
+        "¿Tenéis adaptaciones de accesibilidad?",
+        "Necesito una adaptación para el curso"
+      ],
+      "respuesta": "Si necesitas una adaptación por accesibilidad, escríbenos antes de matricularte y valoramos cómo ajustar el curso o la comunicación. No queremos que nadie se quede fuera por una barrera evitable.",
+      "palabrasClave": [
+        "accesibilidad",
+        "adaptacion",
+        "adaptaciones",
+        "necesito adaptacion",
+        "necesito una adaptacion",
+        "discapacidad",
+        "necesidades especiales",
+        "subtitulos",
+        "barrera"
+      ],
+      "enlaces": [
+        { "texto": "Escribir a soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "ubicacion",
+      "categoria": "General",
+      "preguntas": [
+        "¿Dónde estáis ubicados?",
+        "¿Sois de España?"
+      ],
+      "respuesta": "La academia es online y se imparte en español. El domicilio legal y los datos del titular están en el «Aviso legal»; si necesitas una dirección concreta para una factura o reclamación, pídela por soporte.",
+      "palabrasClave": [
+        "donde estais",
+        "ubicacion",
+        "direccion",
+        "sois de espana",
+        "pais",
+        "domicilio"
+      ],
+      "enlaces": [
+        { "texto": "Aviso legal", "href": "/aviso-legal" }
+      ]
+    },
+    {
+      "id": "panel-profesor",
+      "categoria": "Cuenta",
+      "preguntas": [
+        "¿Cómo entro al panel de profesor?",
+        "Soy profesor y no veo mis cursos"
+      ],
+      "respuesta": "El panel de profesor solo está disponible para correos autorizados por la academia. Si eres parte del equipo y no puedes entrar o no ves tus cursos asignados, escribe a la administración para que revisen tu correo y la asignación de cursos.",
+      "palabrasClave": [
+        "panel de profesor",
+        "soy profesor",
+        "panel profesor",
+        "profesor no veo",
+        "acceso profesor",
+        "staff"
+      ]
+    }
+  ]
+}

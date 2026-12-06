@@ -1,0 +1,352 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-05",
+  "entradas": [
+    {
+      "id": "que-es-innovate-academy",
+      "categoria": "General",
+      "preguntas": [
+        "¿Qué es Innovate Academy?",
+        "¿Quiénes sois?",
+        "¿Qué hace la academia?",
+        "¿De qué va Innovate Academy?"
+      ],
+      "respuesta": "Innovate Academy es la división educativa de Innovate Industries. Enseñamos programación, desarrollo de videojuegos y diseño digital con clases en directo por Google Meet, grupos reducidos de 10 a 15 alumnos, proyecto final y certificado propio.",
+      "palabrasClave": [
+        "que es innovate academy",
+        "quienes sois",
+        "que hace la academia",
+        "innovate academy",
+        "innovate industries",
+        "division educativa",
+        "academia de programacion"
+      ],
+      "enlaces": [
+        { "texto": "Conocer la academia", "href": "/sobre-nosotros" }
+      ]
+    },
+    {
+      "id": "innovate-industries",
+      "categoria": "General",
+      "preguntas": [
+        "¿Qué es Innovate Industries?",
+        "¿Quién está detrás de la academia?",
+        "¿Quién es el CEO?"
+      ],
+      "respuesta": "Innovate Industries es la empresa matriz de Innovate Academy. Su CEO es Daniel Kushnirskiy y agrupa divisiones de Unreal Engine, Roblox, Minecraft e Innovate Academy. Puedes leer la historia completa en «Sobre nosotros».",
+      "palabrasClave": [
+        "innovate industries",
+        "quien esta detras",
+        "quien es el ceo",
+        "daniel kushnirskiy",
+        "empresa matriz",
+        "roblox",
+        "minecraft",
+        "unreal"
+      ],
+      "enlaces": [
+        { "texto": "Sobre nosotros", "href": "/sobre-nosotros" }
+      ]
+    },
+    {
+      "id": "modalidad-clases",
+      "categoria": "General",
+      "preguntas": [
+        "¿Las clases son online o presenciales?",
+        "¿Dónde son las clases?",
+        "¿Cómo se imparten las clases?"
+      ],
+      "respuesta": "Las clases son 100 % online y en directo por Google Meet. No hay clases presenciales. Se imparten dos sesiones por semana en grupos de 10 a 15 alumnos, con seguimiento y proyecto final.",
+      "palabrasClave": [
+        "online",
+        "presencial",
+        "presenciales",
+        "google meet",
+        "donde son las clases",
+        "clases en directo",
+        "como se imparten",
+        "virtual"
+      ]
+    },
+    {
+      "id": "horarios",
+      "categoria": "General",
+      "preguntas": [
+        "¿Qué horario tienen las clases?",
+        "¿Cuándo son las clases?",
+        "¿Hay clases los fines de semana?"
+      ],
+      "respuesta": "El horario habitual es martes y jueves de 18:00 a 19:00 (hora de Madrid), con dos sesiones por semana. El horario exacto depende de tu cohorte y se confirma en la ficha del curso y en el correo de confirmación. No hay clases los fines de semana.",
+      "palabrasClave": [
+        "horario",
+        "horarios",
+        "cuando son las clases",
+        "que dias",
+        "martes",
+        "jueves",
+        "fin de semana",
+        "sabado",
+        "sabados",
+        "domingo",
+        "domingos",
+        "finde",
+        "hora"
+      ]
+    },
+    {
+      "id": "contacto",
+      "categoria": "Soporte",
+      "preguntas": [
+        "¿Cómo os contacto?",
+        "¿Cuál es vuestro correo?",
+        "¿Tenéis teléfono o WhatsApp?"
+      ],
+      "respuesta": "Puedes escribirnos desde el formulario de «Soporte» o a innovatesoporte2026@gmail.com. Para temas de privacidad, el correo es soporte@innovateacademy.site. No publicamos teléfono ni atendemos por WhatsApp: el correo y el formulario son los canales oficiales.",
+      "palabrasClave": [
+        "contacto",
+        "contactar",
+        "correo",
+        "email",
+        "telefono",
+        "numero de telefono",
+        "whatsapp",
+        "usais whatsapp",
+        "tengo whatsapp",
+        "hay whatsapp",
+        "escribir",
+        "canal oficial",
+        "atencion"
+      ],
+      "enlaces": [
+        { "texto": "Formulario de soporte", "href": "/soporte" },
+        { "texto": "Política de privacidad", "href": "/privacidad" }
+      ]
+    },
+    {
+      "id": "redes-sociales",
+      "categoria": "Comunidad",
+      "preguntas": [
+        "¿En qué redes sociales estáis?",
+        "¿Cómo os sigo?",
+        "¿Tenéis Instagram o TikTok?"
+      ],
+      "respuesta": "Estamos en Instagram (@innovateacademy.site), X (@Innovate_acsite), TikTok (@innovateacademy.site), Twitch (innovate_acsite) y Kick (innovate_acsite). Solo publicamos novedades y contenido; para soporte usa el formulario o el correo, no mensajes directos.",
+      "palabrasClave": [
+        "redes sociales",
+        "instagram",
+        "tiktok",
+        "twitch",
+        "kick",
+        "twitter",
+        "red social",
+        "seguir",
+        "comunidad",
+        "mensaje directo"
+      ],
+      "enlaces": [
+        { "texto": "Ver comunidad", "href": "/comunidad" }
+      ]
+    },
+    {
+      "id": "postulaciones",
+      "categoria": "General",
+      "preguntas": [
+        "¿Cómo puedo trabajar con vosotros?",
+        "¿Hay vacantes?",
+        "¿Puedo ser profesor?"
+      ],
+      "respuesta": "Puedes enviar tu postulación desde la página «Postulaciones». Hay áreas de Administrador, Marketing, Profesor, Staff y Gestor. Solo necesitas tu nombre, correo y el área de interés; el equipo revisa las candidaturas.",
+      "palabrasClave": [
+        "trabajar",
+        "trabajo",
+        "empleo",
+        "vacante",
+        "postular",
+        "postulacion",
+        "postulaciones",
+        "ser profesor",
+        "trabajar de profesor",
+        "trabajo de profesor",
+        "plaza de profesor",
+        "profesor",
+        "staff",
+        "marketing",
+        "administrador",
+        "gestor",
+        "cv"
+      ],
+      "enlaces": [
+        { "texto": "Enviar postulación", "href": "/postula" }
+      ]
+    },
+    {
+      "id": "cuenta-google",
+      "categoria": "Cuenta",
+      "preguntas": [
+        "¿Necesito una cuenta de Google?",
+        "¿Puedo entrar con otro correo?",
+        "¿Usáis Discord?"
+      ],
+      "respuesta": "Sí, todo el registro y el acceso al panel se hacen con una cuenta de Google (Gmail). No creamos contraseñas propias y no usamos Discord. Con tu cuenta de Google puedes inscribirte y consultar tus cursos.",
+      "palabrasClave": [
+        "cuenta de google",
+        "cuenta google",
+        "gmail",
+        "google",
+        "iniciar sesion",
+        "login",
+        "entrar",
+        "discord",
+        "contrasena",
+        "registrarme"
+      ],
+      "enlaces": [
+        { "texto": "Iniciar sesión", "href": "/login" }
+      ]
+    },
+    {
+      "id": "problemas-login",
+      "categoria": "Cuenta",
+      "preguntas": [
+        "No puedo iniciar sesión",
+        "¿Qué hago si no me deja entrar?",
+        "He olvidado mi contraseña"
+      ],
+      "respuesta": "Usa el mismo Gmail con el que te inscribiste, permite las cookies del sitio y prueba en una ventana privada. No gestionamos contraseñas de Google: si no recuerdas la tuya, recupérala desde Google. Si el problema continúa, escríbenos por el formulario de soporte.",
+      "palabrasClave": [
+        "no puedo iniciar sesion",
+        "no puedo entrar",
+        "no me deja entrar",
+        "error al iniciar sesion",
+        "contrasena olvidada",
+        "he olvidado",
+        "sesion",
+        "cookie",
+        "acceso"
+      ],
+      "enlaces": [
+        { "texto": "Iniciar sesión", "href": "/login" },
+        { "texto": "Soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "idioma",
+      "categoria": "General",
+      "preguntas": [
+        "¿En qué idioma son las clases?",
+        "¿Hay cursos en inglés?"
+      ],
+      "respuesta": "Los cursos y la atención se imparten en español.",
+      "palabrasClave": [
+        "idioma",
+        "espanol",
+        "ingles",
+        "lengua"
+      ]
+    },
+    {
+      "id": "patrocinador",
+      "categoria": "General",
+      "preguntas": [
+        "¿Quién patrocina la academia?",
+        "¿Qué es SolarCloud?"
+      ],
+      "respuesta": "Innovate Academy cuenta con el patrocinio de SolarCloud, que aparece en la web y en la página «Sobre nosotros».",
+      "palabrasClave": [
+        "solarcloud",
+        "patrocinador",
+        "patrocinio",
+        "patrocina"
+      ]
+    },
+    {
+      "id": "saludo",
+      "categoria": "General",
+      "preguntas": [
+        "Hola",
+        "Buenas"
+      ],
+      "respuesta": "¡Hola! Soy el asistente de Innovate Academy. Puedo ayudarte con cursos, precios, matrícula, horarios, certificados, reembolsos y soporte. ¿Qué necesitas?",
+      "palabrasClave": [
+        "hola",
+        "buenas",
+        "buenos dias",
+        "buenas tardes",
+        "buenas noches",
+        "hey",
+        "que tal"
+      ]
+    },
+    {
+      "id": "gracias",
+      "categoria": "General",
+      "preguntas": [
+        "Gracias",
+        "Muchas gracias"
+      ],
+      "respuesta": "¡De nada! Si te queda cualquier otra duda, aquí estoy. También puedes escribir a soporte si necesitas ayuda más detallada.",
+      "palabrasClave": [
+        "gracias",
+        "muchas gracias",
+        "te lo agradezco"
+      ]
+    },
+    {
+      "id": "despedida",
+      "categoria": "General",
+      "preguntas": [
+        "Adiós",
+        "Hasta luego"
+      ],
+      "respuesta": "¡Hasta luego! Puedes volver a consultarme cuando quieras.",
+      "palabrasClave": [
+        "adios",
+        "hasta luego",
+        "chao",
+        "nos vemos",
+        "bye"
+      ]
+    },
+    {
+      "id": "eres-un-bot",
+      "categoria": "General",
+      "preguntas": [
+        "¿Eres un bot?",
+        "¿Eres una persona?",
+        "¿Usas inteligencia artificial?"
+      ],
+      "respuesta": "Soy el asistente automático de Innovate Academy. No uso IA generativa: busco tu pregunta en una base de conocimiento con las respuestas oficiales de la web. Si no encuentro la respuesta, te derivo a soporte.",
+      "palabrasClave": [
+        "eres un bot",
+        "eres una persona",
+        "inteligencia artificial",
+        "usa ia",
+        "chatgpt",
+        "asistente virtual",
+        "robot"
+      ]
+    },
+    {
+      "id": "hablar-con-persona",
+      "categoria": "Soporte",
+      "preguntas": [
+        "Quiero hablar con una persona",
+        "¿Hay atención humana?",
+        "Pásame con un agente"
+      ],
+      "respuesta": "No hay chat en vivo con una persona, pero el equipo responde por correo. Envía tu consulta desde el formulario de soporte o a innovatesoporte2026@gmail.com e indícale tu nombre, correo y el problema.",
+      "palabrasClave": [
+        "hablar con una persona",
+        "atencion humana",
+        "agente",
+        "humano",
+        "persona real",
+        "operador",
+        "pasame"
+      ],
+      "enlaces": [
+        { "texto": "Formulario de soporte", "href": "/soporte" }
+      ]
+    }
+  ]
+}

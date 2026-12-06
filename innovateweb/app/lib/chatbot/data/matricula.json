@@ -1,0 +1,315 @@
+{
+  "version": "1.0",
+  "actualizado": "2026-12-05",
+  "entradas": [
+    {
+      "id": "como-inscribirse",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Cómo me inscribo?",
+        "¿Cómo me matriculo?",
+        "Quiero apuntarme a un curso"
+      ],
+      "respuesta": "El proceso es:\n1. Elige el curso en «Cursos».\n2. Inicia sesión con tu cuenta de Google.\n3. Envía el formulario de inscripción y acepta las condiciones.\n4. El equipo confirma por correo la disponibilidad de plaza y el medio de pago.\n5. Realizas el pago por el medio indicado.\n6. Recibes la confirmación y tu plaza queda activada.\nEnviar el formulario no te obliga a pagar: la plaza se confirma cuando el equipo valida el pago.",
+      "palabrasClave": [
+        "como me inscribo",
+        "como inscribirse",
+        "como me matriculo",
+        "matricularme",
+        "apuntarme",
+        "inscripcion",
+        "inscribirme",
+        "solicitud",
+        "quiero apuntarme"
+      ],
+      "enlaces": [
+        { "texto": "Ver cursos", "href": "/cursos" }
+      ]
+    },
+    {
+      "id": "estados-inscripcion",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Qué significan los estados de mi curso?",
+        "¿Qué es «En espera», «Cursando» y «Completado»?"
+      ],
+      "respuesta": "Tu inscripción puede estar en tres estados:\n• En espera: recibimos la solicitud y el equipo la está revisando.\n• Cursando: el curso está activo y ya puedes seguir las clases.\n• Completado: has terminado el curso.\nPuedes consultarlo en «Mis cursos» o en tu perfil.",
+      "palabrasClave": [
+        "estado",
+        "estados",
+        "en espera",
+        "cursando",
+        "completado",
+        "significa",
+        "estado de mi curso"
+      ],
+      "enlaces": [
+        { "texto": "Mis cursos", "href": "/mis-cursos" }
+      ]
+    },
+    {
+      "id": "confirmar-plaza",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Cómo sé si mi plaza está confirmada?",
+        "Mi inscripción sigue en espera"
+      ],
+      "respuesta": "La plaza queda confirmada cuando el equipo verifica el pago y recibes el correo de confirmación. En ese momento tu inscripción pasa a «Cursando». Si sigue en «En espera», revisa tu correo (incluida la carpeta de spam) o escríbenos indicando el curso y el Gmail con el que te inscribiste.",
+      "palabrasClave": [
+        "plaza confirmada",
+        "confirmacion",
+        "sigue en espera",
+        "mi inscripcion",
+        "pago realizado",
+        "no me confirman",
+        "correo de confirmacion"
+      ],
+      "enlaces": [
+        { "texto": "Consultar mis cursos", "href": "/mis-cursos" },
+        { "texto": "Soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "panel-alumno",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Dónde veo mis cursos?",
+        "¿Cómo entro a mi panel?",
+        "¿Dónde consulto mi progreso?"
+      ],
+      "respuesta": "Entra con tu cuenta de Google y abre «Mi panel» en el menú, o directamente «Mis cursos». Ahí ves tus inscripciones, el estado de cada una y el acceso al programa del curso. También puedes entrar desde «Tu perfil».",
+      "palabrasClave": [
+        "donde veo mis cursos",
+        "mi panel",
+        "mis cursos",
+        "ver mi curso",
+        "progreso",
+        "panel del alumno",
+        "mi cuenta"
+      ],
+      "enlaces": [
+        { "texto": "Mis cursos", "href": "/mis-cursos" },
+        { "texto": "Mi perfil", "href": "/perfil" }
+      ]
+    },
+    {
+      "id": "eliminar-curso",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Cómo elimino un curso de mi panel?",
+        "¿Puedo borrar una inscripción?"
+      ],
+      "respuesta": "Solo puedes eliminar un curso cuando está «Completado». En «Mis cursos» aparecerá el botón «Eliminar curso»; al confirmarlo se borra la inscripción de tu panel y no se puede deshacer. Si el curso está en espera o cursando, no se puede eliminar: escríbenos y lo revisamos.",
+      "palabrasClave": [
+        "eliminar curso",
+        "borrar curso",
+        "borrar inscripcion",
+        "quitar curso",
+        "eliminar inscripcion",
+        "borrar del panel"
+      ],
+      "enlaces": [
+        { "texto": "Ir a mis cursos", "href": "/mis-cursos" }
+      ]
+    },
+    {
+      "id": "menores",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Pueden matricularse menores de edad?",
+        "¿Cómo funciona la matrícula de un menor?"
+      ],
+      "respuesta": "Sí. Para menores de 18 años, el padre, madre o tutor legal debe completar la matrícula, contratar, pagar y aceptar las condiciones. Para menores de 14 años, el tutor también consiente el tratamiento de sus datos. Antes de empezar hay que enviar por escrito a innovatesoporte2026@gmail.com las autorizaciones obligatorias; las de grabación y publicación son opcionales. Si falta una autorización obligatoria, no se activa la matrícula.",
+      "palabrasClave": [
+        "menor",
+        "menores",
+        "menor de edad",
+        "soy menor",
+        "soy menor de edad",
+        "hijo",
+        "hija",
+        "mi hijo",
+        "mi hija",
+        "tutor",
+        "padre",
+        "madre",
+        "14 anos",
+        "15 anos",
+        "16 anos",
+        "17 anos",
+        "18 anos",
+        "autorizacion"
+      ],
+      "enlaces": [
+        { "texto": "Información para familias", "href": "/familias" }
+      ]
+    },
+    {
+      "id": "desistimiento",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Puedo desistir o pedir un reembolso?",
+        "¿Cómo funciona el derecho de desistimiento?"
+      ],
+      "respuesta": "Tienes 14 días naturales desde la contratación para desistir sin dar motivos. Puedes hacerlo desde la página de desistimiento o por correo. Si desistes antes de que empiece el curso, se devuelve el 100 %. Si ya empezó, se devuelve la parte proporcional: importe pagado × sesiones restantes ÷ sesiones totales. El reembolso se hace en un máximo de 14 días por el mismo medio de pago.",
+      "palabrasClave": [
+        "desistir",
+        "desistimiento",
+        "reembolso",
+        "devolucion",
+        "devolver el dinero",
+        "cancelar el curso",
+        "cancelar mi curso",
+        "pido un reembolso",
+        "pedir un reembolso",
+        "solicitar un reembolso",
+        "quiero un reembolso",
+        "14 dias",
+        "arrepentimiento"
+      ],
+      "enlaces": [
+        { "texto": "Política de desistimiento", "href": "/desistimiento" }
+      ]
+    },
+    {
+      "id": "reembolso-fuera-plazo",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Puedo pedir un reembolso después de los 14 días?",
+        "¿Hay devolución si ya pasó el plazo?"
+      ],
+      "respuesta": "Fuera de los 14 días legales no procede reembolso, salvo cancelación por parte de la academia o causa de fuerza mayor. Podemos valorar un cambio a otra cohorte si hay plaza disponible.",
+      "palabrasClave": [
+        "reembolso fuera de plazo",
+        "despues de 14 dias",
+        "devolucion fuera de plazo",
+        "pasado el plazo",
+        "no procede"
+      ],
+      "enlaces": [
+        { "texto": "Ver política completa", "href": "/desistimiento" }
+      ]
+    },
+    {
+      "id": "cancelacion-academia",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Qué pasa si canceláis el curso?",
+        "¿Y si no se alcanza el mínimo de alumnos?"
+      ],
+      "respuesta": "Si una cohorte no alcanza el mínimo de alumnos o se cancela, puedes elegir entre la devolución íntegra del importe o pasar a otra cohorte.",
+      "palabrasClave": [
+        "cancelacion por la academia",
+        "cancelais el curso",
+        "minimo de alumnos",
+        "no se abre",
+        "cohorte cancelada",
+        "devolucion integra"
+      ]
+    },
+    {
+      "id": "cambio-curso",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Puedo cambiar de curso?",
+        "¿Puedo cambiar a otra cohorte?"
+      ],
+      "respuesta": "Puedes escribirnos dentro de los primeros 14 días y valoramos el cambio según la disponibilidad de la cohorte. El cambio no genera automáticamente un derecho a reembolso.",
+      "palabrasClave": [
+        "cambiar de curso",
+        "cambio de curso",
+        "cambiar cohorte",
+        "otra cohorte",
+        "cambiarme"
+      ],
+      "enlaces": [
+        { "texto": "Escribir a soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "pago-plazos",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Se puede pagar a plazos?",
+        "¿Hay pago mensual?"
+      ],
+      "respuesta": "Sí, HTML / CSS permite pagar en 4 mensualidades de 240 € o 912 € al completo con un 5 % de descuento. Para el resto de cursos, el medio y las condiciones de pago se indican en la ficha y en el correo de confirmación.",
+      "palabrasClave": [
+        "pagar a plazos",
+        "pago a plazos",
+        "pago mensual",
+        "mensualidades",
+        "financiacion",
+        "fraccionar"
+      ],
+      "enlaces": [
+        { "texto": "Ficha de HTML / CSS", "href": "/cursos/html-css/programa" }
+      ]
+    },
+    {
+      "id": "metodos-pago",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Qué métodos de pago aceptáis?",
+        "¿Puedo pagar con tarjeta?"
+      ],
+      "respuesta": "El medio de pago se indica en la ficha del curso y en el correo de confirmación. No almacenamos datos de tarjeta: cuando se use una pasarela de pago, será el proveedor quien procese esos datos. Si tienes una preferencia concreta, consúltala con soporte antes de pagar.",
+      "palabrasClave": [
+        "metodos de pago",
+        "como pagar",
+        "pagar con tarjeta",
+        "transferencia",
+        "paypal",
+        "stripe",
+        "bizum",
+        "datos de tarjeta"
+      ]
+    },
+    {
+      "id": "factura",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Puedo pedir factura?",
+        "Necesito una factura del curso"
+      ],
+      "respuesta": "Sí. Escríbenos desde soporte con el nombre o razón social, NIF/CIF y los datos de facturación, indicando el curso y el correo con el que te matriculaste.",
+      "palabrasClave": [
+        "factura",
+        "facturas",
+        "necesito factura",
+        "necesito una factura",
+        "pedir factura",
+        "datos de facturacion",
+        "nif",
+        "cif",
+        "recibo"
+      ],
+      "enlaces": [
+        { "texto": "Solicitar factura", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "becas-descuentos",
+      "categoria": "Matrícula",
+      "preguntas": [
+        "¿Hay becas o descuentos?",
+        "¿Tenéis algún cupón?"
+      ],
+      "respuesta": "No tenemos becas publicadas. El descuento disponible es el de los packs, un 15 % sobre los cursos incluidos, y el 5 % por pago completo en HTML / CSS. Si quieres consultar un caso concreto, escríbenos.",
+      "palabrasClave": [
+        "becas",
+        "beca",
+        "hay becas",
+        "tienen becas",
+        "descuentos",
+        "cupon",
+        "promocion",
+        "oferta",
+        "gratis"
+      ],
+      "enlaces": [
+        { "texto": "Preguntar por descuentos", "href": "/soporte" }
+      ]
+    }
+  ]
+}
