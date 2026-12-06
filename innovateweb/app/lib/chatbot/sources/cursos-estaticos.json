@@ -1,0 +1,178 @@
+{
+  "version": "2.0",
+  "actualizado": "2026-12-06",
+  "notas": {
+    "html-css": {
+      "preguntas": [
+        "¿Cuánto cuesta HTML / CSS?",
+        "¿Precio del curso de HTML y CSS?"
+      ],
+      "palabrasClave": [
+        "cuanto cuesta html",
+        "precio html",
+        "precio css",
+        "precio html css",
+        "html css precio",
+        "912",
+        "240",
+        "mensualidades"
+      ],
+      "enlaces": [
+        { "texto": "Ficha de HTML / CSS", "href": "/cursos/html-css/programa" }
+      ],
+      "pago": {
+        "mensualidades": 4,
+        "importeMensual": 240,
+        "precioCompleto": 960,
+        "descuentoPct": 5
+      }
+    }
+  },
+  "entradas": [
+    {
+      "id": "packs",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Qué packs tenéis?",
+        "¿Hay descuento por varios cursos?",
+        "¿Cómo funcionan los packs?"
+      ],
+      "respuesta": "Hay tres packs con un 15 % de ahorro sobre los cursos incluidos:\n• Pack Web Starter: HTML / CSS + JavaScript.\n• Pack Backend Starter: Fundamentos de Programación + Python + SQL.\n• Pack Creador de Juegos: Fundamentos de Programación + Lua + C#.\nEn la web aparecen como «Precio por confirmar»; escríbenos si te interesa uno y te confirmamos importe y disponibilidad.",
+      "palabrasClave": [
+        "packs",
+        "pack",
+        "descuento",
+        "descuento por varios cursos",
+        "web starter",
+        "backend starter",
+        "creador de juegos",
+        "ahorro",
+        "varios cursos"
+      ],
+      "enlaces": [
+        { "texto": "Ver packs", "href": "/cursos" }
+      ]
+    },
+    {
+      "id": "niveles-requisitos",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Necesito experiencia previa?",
+        "¿Qué nivel tienen los cursos?",
+        "¿Qué requisitos hay?"
+      ],
+      "respuesta": "No necesitas experiencia para Fundamentos de Programación, Python, HTML / CSS o Lua. JavaScript, Java y C# son de nivel intermedio, y C++ es intermedio/avanzado. Solo necesitas un ordenador, conexión a internet y las herramientas gratuitas que indica cada ficha (VS Code, Git, etc.).",
+      "palabrasClave": [
+        "experiencia previa",
+        "nivel",
+        "requisitos",
+        "necesito saber",
+        "principiante",
+        "desde cero",
+        "avanzado",
+        "ordenador",
+        "internet"
+      ]
+    },
+    {
+      "id": "certificado",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Dan certificado?",
+        "¿El certificado es oficial?",
+        "¿Qué título obtengo?"
+      ],
+      "respuesta": "Al completar el curso y el proyecto final recibirás un certificado digital propio de Innovate Academy. No es un título oficial ni una titulación reglada, pero acredita los contenidos y el proyecto realizado.",
+      "palabrasClave": [
+        "certificado",
+        "certificados",
+        "titulo",
+        "titulacion",
+        "diploma",
+        "oficial",
+        "acreditacion"
+      ]
+    },
+    {
+      "id": "grupos-plazas",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Cuántos alumnos hay por clase?",
+        "¿Las plazas son limitadas?"
+      ],
+      "respuesta": "Los grupos son reducidos, de 10 a 15 alumnos. Cada cohorte necesita un mínimo de 4 alumnos para abrirse; si no se alcanza, se devuelve el importe íntegro o se ofrece pasar a otra cohorte.",
+      "palabrasClave": [
+        "cuantos alumnos",
+        "alumnos por clase",
+        "grupos reducidos",
+        "plazas",
+        "plazas limitadas",
+        "hay plazas",
+        "quedan plazas",
+        "plazas libres",
+        "minimo de alumnos",
+        "aforo"
+      ]
+    },
+    {
+      "id": "profesorado",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Quién imparte las clases?",
+        "¿Quiénes son los profesores?"
+      ],
+      "respuesta": "Las clases las imparte el equipo docente de Innovate Academy. Cuando un curso tiene profesor asignado, su nombre aparece en la ficha. El seguimiento se hace desde el panel y por los canales oficiales de la academia.",
+      "palabrasClave": [
+        "quien imparte",
+        "profesor",
+        "profesores",
+        "docente",
+        "quien ensena",
+        "equipo docente"
+      ]
+    },
+    {
+      "id": "grabaciones",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Las clases se graban?",
+        "¿Qué pasa si falto a clase?"
+      ],
+      "respuesta": "La grabación de las clases no está garantizada. Si necesitas faltar o quieres saber si tu cohorte se graba, consúltalo con soporte antes de matricularte. En el caso de menores, la autorización para grabar es opcional y se pide por escrito.",
+      "palabrasClave": [
+        "se graban",
+        "grabacion",
+        "grabado",
+        "falto a clase",
+        "faltar",
+        "clase perdida",
+        "replay"
+      ],
+      "enlaces": [
+        { "texto": "Preguntar a soporte", "href": "/soporte" }
+      ]
+    },
+    {
+      "id": "que-curso-elegir",
+      "categoria": "Cursos",
+      "preguntas": [
+        "¿Qué curso me recomendáis?",
+        "¿Por dónde empiezo?",
+        "¿Qué ruta de aprendizaje hay?"
+      ],
+      "respuesta": "Depende de tu objetivo:\n• Si empiezas de cero: Fundamentos de Programación o Python.\n• Para desarrollo web: HTML / CSS y después JavaScript.\n• Para datos y backend: SQL y Python.\n• Para videojuegos: Lua y C#.\n• Para sistemas y rendimiento: C++ o Java.\nSi me dices qué te interesa, puedo orientarte mejor; también puedes escribir a soporte.",
+      "palabrasClave": [
+        "que curso me recomendais",
+        "que curso elegir",
+        "por donde empiezo",
+        "ruta de aprendizaje",
+        "que me recomiendas",
+        "cual elijo",
+        "empezar"
+      ],
+      "enlaces": [
+        { "texto": "Explorar cursos", "href": "/cursos" }
+      ]
+    }
+  ]
+}

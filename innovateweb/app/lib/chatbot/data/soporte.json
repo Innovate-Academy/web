@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "actualizado": "2026-12-05",
+  "version": "2.0",
+  "actualizado": "2026-12-06",
   "entradas": [
     {
       "id": "soporte",
@@ -22,7 +22,10 @@
         "incidencia"
       ],
       "enlaces": [
-        { "texto": "Centro de soporte", "href": "/soporte" }
+        {
+          "texto": "Centro de soporte",
+          "href": "/soporte"
+        }
       ]
     },
     {
@@ -43,32 +46,14 @@
         "poner una reclamacion"
       ],
       "enlaces": [
-        { "texto": "Formulario de soporte", "href": "/soporte" },
-        { "texto": "Desistimiento y reembolsos", "href": "/desistimiento" }
-      ]
-    },
-    {
-      "id": "privacidad",
-      "categoria": "Legal",
-      "preguntas": [
-        "¿Qué hacéis con mis datos?",
-        "¿Cómo ejerzo mis derechos de privacidad?"
-      ],
-      "respuesta": "Usamos tus datos para gestionar la inscripción y el curso, facturación, soporte, candidaturas y, solo si lo autorizas, novedades. Para gestionarlo usamos Google Sheets y Gmail. Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a soporte@innovateacademy.site. No hay delegado de protección de datos.",
-      "palabrasClave": [
-        "privacidad",
-        "datos personales",
-        "mis datos",
-        "rgpd",
-        "derechos",
-        "acceso",
-        "rectificacion",
-        "supresion",
-        "portabilidad",
-        "borrar mis datos"
-      ],
-      "enlaces": [
-        { "texto": "Política de privacidad", "href": "/privacidad" }
+        {
+          "texto": "Formulario de soporte",
+          "href": "/soporte"
+        },
+        {
+          "texto": "Desistimiento y reembolsos",
+          "href": "/desistimiento"
+        }
       ]
     },
     {
@@ -88,7 +73,10 @@
         "aceptar cookies"
       ],
       "enlaces": [
-        { "texto": "Política de cookies", "href": "/cookies" }
+        {
+          "texto": "Política de cookies",
+          "href": "/cookies"
+        }
       ]
     },
     {
@@ -111,28 +99,14 @@
         "condiciones generales"
       ],
       "enlaces": [
-        { "texto": "Condiciones de contratación", "href": "/terminos-servicios" },
-        { "texto": "Política de privacidad", "href": "/privacidad" }
-      ]
-    },
-    {
-      "id": "aviso-legal",
-      "categoria": "Legal",
-      "preguntas": [
-        "¿Quién es el titular de la web?",
-        "¿Dónde está el aviso legal?"
-      ],
-      "respuesta": "Los datos del titular, el NIF, el domicilio y la información legal están en la página de «Aviso legal». Si necesitas algún dato para una factura o reclamación, también puedes pedirlo por soporte.",
-      "palabrasClave": [
-        "aviso legal",
-        "titular",
-        "nif",
-        "domicilio",
-        "empresa",
-        "datos legales"
-      ],
-      "enlaces": [
-        { "texto": "Aviso legal", "href": "/aviso-legal" }
+        {
+          "texto": "Condiciones de contratación",
+          "href": "/terminos-servicios"
+        },
+        {
+          "texto": "Política de privacidad",
+          "href": "/privacidad"
+        }
       ]
     },
     {
@@ -150,24 +124,6 @@
         "es seguro",
         "seguridad del pago",
         "pasarela"
-      ]
-    },
-    {
-      "id": "newsletter",
-      "categoria": "Legal",
-      "preguntas": [
-        "¿Enviáis correos con novedades?",
-        "¿Cómo me doy de baja de los correos?"
-      ],
-      "respuesta": "Solo enviamos novedades si das tu consentimiento, y puedes retirarlo cuando quieras. Para darte de baja, usa el enlace del propio correo o escríbenos a soporte@innovateacademy.site.",
-      "palabrasClave": [
-        "newsletter",
-        "novedades",
-        "correos",
-        "publicidad",
-        "darme de baja",
-        "baja",
-        "spam"
       ]
     },
     {
@@ -190,7 +146,10 @@
         "me inscribi con otro"
       ],
       "enlaces": [
-        { "texto": "Soporte", "href": "/soporte" }
+        {
+          "texto": "Soporte",
+          "href": "/soporte"
+        }
       ]
     },
     {
@@ -213,27 +172,10 @@
         "barrera"
       ],
       "enlaces": [
-        { "texto": "Escribir a soporte", "href": "/soporte" }
-      ]
-    },
-    {
-      "id": "ubicacion",
-      "categoria": "General",
-      "preguntas": [
-        "¿Dónde estáis ubicados?",
-        "¿Sois de España?"
-      ],
-      "respuesta": "La academia es online y se imparte en español. El domicilio legal y los datos del titular están en el «Aviso legal»; si necesitas una dirección concreta para una factura o reclamación, pídela por soporte.",
-      "palabrasClave": [
-        "donde estais",
-        "ubicacion",
-        "direccion",
-        "sois de espana",
-        "pais",
-        "domicilio"
-      ],
-      "enlaces": [
-        { "texto": "Aviso legal", "href": "/aviso-legal" }
+        {
+          "texto": "Escribir a soporte",
+          "href": "/soporte"
+        }
       ]
     },
     {

@@ -4,3 +4,7 @@ node_modules/
 out/
 .vercel/
 config.bat
+
+# Conocimiento del chatbot generado en prebuild/predev (no se versiona).
+innovateweb/app/lib/chatbot/data/cursos.json
+innovateweb/app/lib/chatbot/data/legal.json

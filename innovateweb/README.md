@@ -25,6 +25,24 @@ pnpm dev
 
 Abre `http://localhost:3000`.
 
+## Chatbot
+
+El asistente usa una base de conocimiento JSON y un matcher determinista, sin IA. Antes de `dev`, `build` y `lint` se regeneran los datos de cursos y legal:
+
+- `app/lib/chatbot/sources/cursos-estaticos.json`: preguntas fijas de cursos y plan de pago de HTML / CSS.
+- `app/lib/chatbot/sources/legal.json`: preguntas de las páginas legales.
+- `app/lib/legal-info.json`: datos legales compartidos con las páginas de aviso legal, privacidad y reclamaciones.
+- `app/lib/chatbot/data/cursos.json` y `legal.json`: archivos generados, no versionados.
+
+Comandos útiles:
+
+```bash
+pnpm chatbot:build   # regenera desde Supabase y legal-info.json
+pnpm chatbot:check   # comprueba que los JSON generados están al día
+```
+
+El build falla si Supabase no responde, si falta un curso o si el plan de pago de HTML / CSS no coincide con el precio de la base de datos.
+
 ## Despliegue en Vercel
 
 - Root Directory: `innovateweb`
