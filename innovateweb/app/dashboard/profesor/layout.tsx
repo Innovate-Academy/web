@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/app/lib/session";
 import { esProfesor } from "@/app/lib/professor-role";
 import ProfessorTabs from "@/app/components/profesor/ProfessorTabs";
+import ProfessorGreeting from "@/app/components/profesor/ProfessorGreeting";
 
 export const dynamic = "force-dynamic";
 
@@ -29,9 +30,7 @@ export default async function ProfesorLayout({
             <p className="text-xs font-semibold uppercase tracking-widest text-brand">
               Panel de profesor
             </p>
-            <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
-              Hola, {user.name}
-            </h1>
+            <ProfessorGreeting nombre={user.name} />
             <p className="mt-1 truncate text-sm text-muted">{user.email}</p>
           </div>
           <Link

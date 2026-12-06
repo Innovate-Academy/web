@@ -172,7 +172,7 @@ export default function ChatWidget({
                     Asistente de Innovate Academy
                   </p>
                   <p className="text-[11px] text-white/80">
-                    Respuestas rápidas · sin IA
+                    Respuestas claras y rápidas
                   </p>
                 </div>
               </div>
