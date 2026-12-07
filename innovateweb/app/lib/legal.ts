@@ -1,20 +1,40 @@
 import { createHash } from "crypto";
+import legalInfo from "./legal-info.json";
 
 // Datos del titular que aparecen en las páginas legales.
-// Completa los campos vacíos o configúralos en variables de entorno cuando estén disponibles:
-// son obligatorios para el aviso legal (art. 10 LSSI) y para las hojas de reclamaciones.
+// Los valores por defecto viven en `legal-info.json` para que el generador del
+// chatbot use exactamente los mismos datos. Completa los campos vacíos con
+// variables de entorno: son obligatorios para el aviso legal (art. 10 LSSI) y
+// para las hojas de reclamaciones.
+function valorEntorno(valor: string | undefined, defecto: string): string {
+  const limpio = valor?.trim();
+  return limpio ? limpio : defecto;
+}
+
 export const LEGAL_INFO = {
-  nombreComercial: "Innovate Academy",
-  titular: process.env.NEXT_PUBLIC_LEGAL_TITULAR ?? "",
-  nif: process.env.NEXT_PUBLIC_LEGAL_NIF ?? "",
-  domicilio: process.env.NEXT_PUBLIC_LEGAL_DOMICILIO ?? "",
-  comunidad: process.env.NEXT_PUBLIC_LEGAL_COMUNIDAD ?? "",
-  email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "soporte@innovateacademy.site",
-  emailAdmin: process.env.NEXT_PUBLIC_ADMIN_EMAIL ?? "administracion@innovateacademy.site",
-  emailPrivacidad: process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? "soporte@innovateacademy.site",
-  web: process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.site",
-  fecha: "26 de noviembre de 2026",
-  version: "2.0",
+  nombreComercial: legalInfo.nombreComercial,
+  titular: valorEntorno(process.env.NEXT_PUBLIC_LEGAL_TITULAR, legalInfo.titular),
+  nif: valorEntorno(process.env.NEXT_PUBLIC_LEGAL_NIF, legalInfo.nif),
+  domicilio: valorEntorno(
+    process.env.NEXT_PUBLIC_LEGAL_DOMICILIO,
+    legalInfo.domicilio
+  ),
+  comunidad: valorEntorno(
+    process.env.NEXT_PUBLIC_LEGAL_COMUNIDAD,
+    legalInfo.comunidad
+  ),
+  email: valorEntorno(process.env.NEXT_PUBLIC_SUPPORT_EMAIL, legalInfo.email),
+  emailAdmin: valorEntorno(
+    process.env.NEXT_PUBLIC_ADMIN_EMAIL,
+    legalInfo.emailAdmin
+  ),
+  emailPrivacidad: valorEntorno(
+    process.env.NEXT_PUBLIC_PRIVACY_EMAIL,
+    legalInfo.emailPrivacidad
+  ),
+  web: valorEntorno(process.env.NEXT_PUBLIC_APP_URL, legalInfo.web),
+  fecha: legalInfo.fecha,
+  version: legalInfo.version,
 } as const;
 
 export const titularLegal = LEGAL_INFO.titular || LEGAL_INFO.nombreComercial;
