@@ -25,6 +25,7 @@ const SIN_RESPUESTA =
 const ENLACES_SOPORTE: ChatLink[] = [
   { texto: "Formulario de soporte", href: "/soporte" },
   { texto: "innovatesoporte2026@gmail.com", href: "mailto:innovatesoporte2026@gmail.com" },
+  { texto: "alec.alvarez.lobato@gmail.com", href: "mailto:alec.alvarez.lobato@gmail.com" },
 ];
 
 function nuevoId(): string {
