@@ -8,3 +8,6 @@ config.bat
 # Conocimiento del chatbot generado en prebuild/predev (no se versiona).
 innovateweb/app/lib/chatbot/data/cursos.json
 innovateweb/app/lib/chatbot/data/legal.json
+
+# Artefactos temporales de generación de PDF (perfiles de Chrome/Edge)
+innovateweb/tmp/
