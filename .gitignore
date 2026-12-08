@@ -11,3 +11,6 @@ innovateweb/app/lib/chatbot/data/legal.json
 
 # Artefactos temporales de generación de PDF (perfiles de Chrome/Edge)
 innovateweb/tmp/
+
+# Cache de TypeScript
+*.tsbuildinfo

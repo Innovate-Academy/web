@@ -121,12 +121,19 @@ También puedes cambiar el estado escribiendo directamente en la columna
 
 ## Formularios conectados
 
-| Formulario        | Ruta               | Acción en Apps Script |
-| ----------------- | ------------------ | --------------------- |
-| Inscripción       | `/cursos`          | `enroll`              |
-| Soporte           | `/soporte`         | `support`             |
-| Postulaciones     | `/postula`         | `apply`               |
-| Panel del alumno  | `/mis-cursos`      | `status`              |
+| Formulario        | Ruta                        | Acción en Apps Script |
+| ----------------- | --------------------------- | --------------------- |
+| Inscripción       | `/cursos`                   | `enroll`              |
+| Soporte           | `/soporte`                  | `support`             |
+| Postulaciones     | `/postula`                  | `apply`               |
+| Panel del alumno  | `/mis-cursos`               | `status`              |
+| Chat en vivo      | Widget del asistente        | `chatCreate`, `chatVisitorGet`, `chatVisitorSend` |
+| Panel de soporte  | `/dashboard/profesor/soporte` | `chatStaffList`, `chatStaffGet`, `chatStaffSend`, `chatStaffClose` |
+
+El chat en vivo crea las pestañas **Soporte chats** y **Soporte mensajes** dentro
+de la misma hoja de cálculo. Después de actualizar `Codigo.gs` hay que publicar
+una nueva versión del despliegue existente para que las acciones estén
+disponibles.
 
 Todos los correos salen de la cuenta que autorizó el script y llegan a las dos
 cuentas de administración.

@@ -45,6 +45,27 @@ const ESTADOS = {
   COMPLETADO: "Completado",
 };
 
+const CHATS_TAB_NAME = "Soporte chats";
+const MENSAJES_TAB_NAME = "Soporte mensajes";
+const CHAT_ESPERA_SEGUNDOS = 60;
+const CHAT_HEADERS = [
+  "ID",
+  "Fecha",
+  "Nombre",
+  "Correo",
+  "Estado",
+  "Actualizado",
+  "Último mensaje",
+  "Mensajes",
+];
+const CHAT_MENSAJE_HEADERS = [
+  "ID chat",
+  "Fecha",
+  "Autor",
+  "Email autor",
+  "Texto",
+];
+
 /* ------------------------------------------------------------------ */
 /* Instalación                                                         */
 /* ------------------------------------------------------------------ */
@@ -133,6 +154,20 @@ function doPost(e) {
         return json_(support_(data));
       case "apply":
         return json_(apply_(data));
+      case "chatCreate":
+        return json_(chatCreate_(data));
+      case "chatVisitorGet":
+        return json_(chatVisitorGet_(data));
+      case "chatVisitorSend":
+        return json_(chatVisitorSend_(data));
+      case "chatStaffList":
+        return json_(chatStaffList_(data));
+      case "chatStaffGet":
+        return json_(chatStaffGet_(data));
+      case "chatStaffSend":
+        return json_(chatStaffSend_(data));
+      case "chatStaffClose":
+        return json_(chatStaffClose_(data));
       case "ping":
         return json_({ ok: true, mensaje: "Conectado con Google." });
       default:
@@ -851,6 +886,473 @@ function getNotasSheet_(crear) {
   }
 
   return sheet || null;
+}
+
+/* ------------------------------------------------------------------ */
+/* Chat de soporte en vivo                                             */
+/* ------------------------------------------------------------------ */
+
+function chatCreate_(data) {
+  const nombre = String(data.nombre || "").trim();
+  const email = String(data.email || "").trim().toLowerCase();
+  const mensaje = String(data.mensaje || "").trim();
+  let panelUrl = String(data.panelUrl || "").trim();
+
+  if (!nombre || !email || !mensaje) {
+    return { ok: false, error: "Faltan datos para abrir el chat." };
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "El correo no es válido." };
+  }
+
+  if (nombre.length > 80) {
+    return { ok: false, error: "El nombre no puede superar los 80 caracteres." };
+  }
+
+  if (mensaje.length < 5) {
+    return { ok: false, error: "Cuéntanos un poco más (mínimo 5 caracteres)." };
+  }
+
+  if (mensaje.length > 2000) {
+    return { ok: false, error: "El mensaje no puede superar los 2000 caracteres." };
+  }
+
+  if (!/^https:\/\//i.test(panelUrl)) {
+    panelUrl = "https://innovateacademy.site/dashboard/profesor/soporte";
+  }
+
+  const cache = CacheService.getScriptCache();
+  const cacheKey = "chat_cooldown_" + email;
+
+  if (cache.get(cacheKey)) {
+    return {
+      ok: false,
+      error:
+        "Ya has abierto una conversación hace un momento. Espera un minuto antes de abrir otra.",
+    };
+  }
+
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const sheet = getChatsSheet_(true);
+    const id = Utilities.getUuid();
+    const ahora = new Date().toISOString();
+    const resumen = resumirMensajeChat_(mensaje);
+
+    sheet.appendRow([id, ahora, nombre, email, "abierto", ahora, resumen, 1]);
+
+    getMensajesSheet_(true).appendRow([
+      id,
+      ahora,
+      "visitante",
+      email,
+      mensaje,
+    ]);
+
+    cache.put(cacheKey, "1", CHAT_ESPERA_SEGUNDOS);
+
+    const chat = {
+      id: id,
+      fecha: ahora,
+      nombre: nombre,
+      email: email,
+      estado: "abierto",
+      actualizado: ahora,
+      ultimoMensaje: resumen,
+      mensajes: 1,
+    };
+
+    let avisoEnviado = true;
+
+    try {
+      enviarAvisoChat_(chat, mensaje, panelUrl);
+    } catch (err) {
+      avisoEnviado = false;
+      console.error("No se pudo enviar el aviso del chat:", err);
+    }
+
+    return {
+      ok: true,
+      chat: chat,
+      token: firmaChat_(id),
+      avisoEnviado: avisoEnviado,
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function chatVisitorGet_(data) {
+  const id = String(data.id || "").trim();
+  const token = String(data.token || "").trim();
+
+  if (!id || !tokenChatValido_(id, token)) {
+    return { ok: false, error: "Este enlace de chat no es válido." };
+  }
+
+  const encontrado = buscarChat_(id);
+
+  if (!encontrado) {
+    return { ok: false, error: "No encontramos esta conversación." };
+  }
+
+  return {
+    ok: true,
+    chat: chatDesdeFila_(encontrado.fila),
+    messages: mensajesDeChat_(id),
+  };
+}
+
+function chatVisitorSend_(data) {
+  const id = String(data.id || "").trim();
+  const token = String(data.token || "").trim();
+  const texto = String(data.texto || "").trim();
+
+  if (!id || !tokenChatValido_(id, token)) {
+    return { ok: false, error: "Este enlace de chat no es válido." };
+  }
+
+  if (!texto || texto.length > 2000) {
+    return {
+      ok: false,
+      error: "El mensaje debe tener entre 1 y 2000 caracteres.",
+    };
+  }
+
+  return guardarMensajeChat_(id, "visitante", "", texto);
+}
+
+function chatStaffList_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const sheet = getChatsSheet_(false);
+
+  if (!sheet) {
+    return { ok: true, chats: [] };
+  }
+
+  const values = sheet.getDataRange().getDisplayValues();
+  const chats = [];
+
+  for (let i = 1; i < values.length; i++) {
+    const fila = values[i];
+
+    if (!String(fila[0]).trim()) continue;
+
+    chats.push(chatDesdeFila_(fila));
+  }
+
+  chats.sort(function (a, b) {
+    return String(b.actualizado).localeCompare(String(a.actualizado));
+  });
+
+  return { ok: true, chats: chats.slice(0, 200) };
+}
+
+function chatStaffGet_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const id = String(data.id || "").trim();
+
+  if (!id) {
+    return { ok: false, error: "Falta la conversación." };
+  }
+
+  const encontrado = buscarChat_(id);
+
+  if (!encontrado) {
+    return { ok: false, error: "No encontramos esta conversación." };
+  }
+
+  return {
+    ok: true,
+    chat: chatDesdeFila_(encontrado.fila),
+    messages: mensajesDeChat_(id),
+  };
+}
+
+function chatStaffSend_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const id = String(data.id || "").trim();
+  const texto = String(data.texto || "").trim();
+
+  if (!id) {
+    return { ok: false, error: "Falta la conversación." };
+  }
+
+  if (!texto || texto.length > 2000) {
+    return {
+      ok: false,
+      error: "El mensaje debe tener entre 1 y 2000 caracteres.",
+    };
+  }
+
+  return guardarMensajeChat_(id, "staff", String(data.actor || ""), texto);
+}
+
+function chatStaffClose_(data) {
+  if (!esStaff_(data.actor)) {
+    return { ok: false, error: "No autorizado." };
+  }
+
+  const id = String(data.id || "").trim();
+
+  if (!id) {
+    return { ok: false, error: "Falta la conversación." };
+  }
+
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const encontrado = buscarChat_(id);
+
+    if (!encontrado) {
+      return { ok: false, error: "No encontramos esta conversación." };
+    }
+
+    const sheet = getChatsSheet_(true);
+    const ahora = new Date().toISOString();
+
+    sheet.getRange(encontrado.row, 5).setValue("cerrado");
+    sheet.getRange(encontrado.row, 6).setValue(ahora);
+
+    const chat = chatDesdeFila_(encontrado.fila);
+
+    chat.estado = "cerrado";
+    chat.actualizado = ahora;
+
+    return { ok: true, chat: chat };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function guardarMensajeChat_(id, autor, autorEmail, texto) {
+  const lock = LockService.getScriptLock();
+
+  try {
+    lock.waitLock(10000);
+  } catch (err) {
+    return {
+      ok: false,
+      error: "El sistema está ocupado. Inténtalo de nuevo en unos segundos.",
+    };
+  }
+
+  try {
+    const encontrado = buscarChat_(id);
+
+    if (!encontrado) {
+      return { ok: false, error: "No encontramos esta conversación." };
+    }
+
+    const chat = chatDesdeFila_(encontrado.fila);
+
+    if (String(chat.estado) === "cerrado") {
+      return { ok: false, error: "Esta conversación está cerrada." };
+    }
+
+    const ahora = new Date().toISOString();
+    const resumen = resumirMensajeChat_(texto);
+    const total = Number(chat.mensajes) + 1;
+
+    getMensajesSheet_(true).appendRow([id, ahora, autor, autorEmail, texto]);
+
+    const sheet = getChatsSheet_(true);
+
+    sheet.getRange(encontrado.row, 6).setValue(ahora);
+    sheet.getRange(encontrado.row, 7).setValue(resumen);
+    sheet.getRange(encontrado.row, 8).setValue(total);
+
+    return {
+      ok: true,
+      message: {
+        fecha: ahora,
+        autor: autor,
+        autorEmail: autorEmail,
+        texto: texto,
+      },
+      chat: {
+        id: chat.id,
+        fecha: chat.fecha,
+        nombre: chat.nombre,
+        email: chat.email,
+        estado: chat.estado,
+        actualizado: ahora,
+        ultimoMensaje: resumen,
+        mensajes: total,
+      },
+    };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function buscarChat_(id) {
+  const sheet = getChatsSheet_(false);
+
+  if (!sheet) return null;
+
+  const values = sheet.getDataRange().getDisplayValues();
+
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][0]).trim() !== id) continue;
+
+    return { row: i + 1, fila: values[i] };
+  }
+
+  return null;
+}
+
+function mensajesDeChat_(id) {
+  const sheet = getMensajesSheet_(false);
+
+  if (!sheet) return [];
+
+  const values = sheet.getDataRange().getDisplayValues();
+  const salida = [];
+
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][0]).trim() !== id) continue;
+
+    salida.push({
+      fecha: values[i][1],
+      autor: String(values[i][2]).trim(),
+      autorEmail: values[i][3],
+      texto: values[i][4],
+    });
+  }
+
+  return salida;
+}
+
+function chatDesdeFila_(fila) {
+  return {
+    id: fila[0],
+    fecha: fila[1],
+    nombre: fila[2],
+    email: fila[3],
+    estado: String(fila[4]).trim(),
+    actualizado: fila[5],
+    ultimoMensaje: fila[6] || "",
+    mensajes: Number(fila[7]) || 0,
+  };
+}
+
+function resumirMensajeChat_(texto) {
+  const limpio = String(texto || "").trim();
+
+  return limpio.length > 120 ? limpio.slice(0, 117) + "..." : limpio;
+}
+
+function getChatsSheet_(crear) {
+  const ss = getSheet_().getParent();
+  let sheet = ss.getSheetByName(CHATS_TAB_NAME);
+
+  if (!sheet && crear) {
+    sheet = ss.insertSheet(CHATS_TAB_NAME);
+    sheet.appendRow(CHAT_HEADERS);
+    sheet.getRange(1, 1, 1, CHAT_HEADERS.length).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.getRange("A:H").setNumberFormat("@");
+    sheet.getRange("G:G").setWrap(true);
+    sheet.setColumnWidth(7, 420);
+  }
+
+  return sheet || null;
+}
+
+function getMensajesSheet_(crear) {
+  const ss = getSheet_().getParent();
+  let sheet = ss.getSheetByName(MENSAJES_TAB_NAME);
+
+  if (!sheet && crear) {
+    sheet = ss.insertSheet(MENSAJES_TAB_NAME);
+    sheet.appendRow(CHAT_MENSAJE_HEADERS);
+    sheet.getRange(1, 1, 1, CHAT_MENSAJE_HEADERS.length).setFontWeight("bold");
+    sheet.setFrozenRows(1);
+    sheet.getRange("A:E").setNumberFormat("@");
+    sheet.getRange("E:E").setWrap(true);
+    sheet.setColumnWidth(5, 420);
+  }
+
+  return sheet || null;
+}
+
+function firmaChat_(id) {
+  const bytes = Utilities.computeHmacSha256Signature("chat:" + id, API_KEY);
+
+  return bytes
+    .map(function (b) {
+      return ("0" + (b & 0xff).toString(16)).slice(-2);
+    })
+    .join("");
+}
+
+function tokenChatValido_(id, token) {
+  const esperado = firmaChat_(id);
+
+  if (esperado.length !== String(token).length) return false;
+
+  let diferencia = 0;
+
+  for (let i = 0; i < esperado.length; i++) {
+    diferencia |= esperado.charCodeAt(i) ^ String(token).charCodeAt(i);
+  }
+
+  return diferencia === 0;
+}
+
+function enviarAvisoChat_(chat, mensaje, panelUrl) {
+  MailApp.sendEmail({
+    to: ADMIN_EMAILS.join(","),
+    replyTo: chat.email,
+    subject: "Chat en vivo — " + chat.nombre + " necesita ayuda ahora",
+    htmlBody: template_(
+      "Nueva solicitud de chat en vivo",
+      [
+        ["Nombre", chat.nombre],
+        ["Correo", chat.email],
+        ["Fecha", formatearFecha_(new Date())],
+      ],
+      "<p style=\"white-space:pre-wrap\">" +
+        escapar_(mensaje) +
+        "</p>" +
+        '<p style="margin:24px 0">' +
+        '<a href="' +
+        escapar_(panelUrl) +
+        '" style="background:#3b82f6;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block">Abrir el panel de soporte</a>' +
+        "</p>" +
+        '<p style="font-size:12px;color:#6b7280">Responde desde el panel de profesor. El visitante verá tu mensaje en el chat.</p>'
+    ),
+  });
 }
 
 /* ------------------------------------------------------------------ */
