@@ -334,7 +334,7 @@
         "¿Hay atención humana?",
         "Pásame con un agente"
       ],
-      "respuesta": "No hay chat en vivo con una persona, pero el equipo responde por correo. Envía tu consulta desde el formulario de soporte o a innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com o jeanx9022@gmail.com e indícale tu nombre, correo y el problema.",
+      "respuesta": "Sí, puedes hablar con una persona del equipo en el chat en vivo. Pulsa «Abrir chat en vivo», cuéntanos qué necesitas y avisaremos al equipo por correo. También puedes escribirnos a innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com o jeanx9022@gmail.com indicando tu nombre, correo y el problema.",
       "palabrasClave": [
         "hablar con una persona",
         "atencion humana",
@@ -342,7 +342,9 @@
         "humano",
         "persona real",
         "operador",
-        "pasame"
+        "pasame",
+        "chat en vivo",
+        "soporte en vivo"
       ],
       "enlaces": [
         { "texto": "Formulario de soporte", "href": "/soporte" }

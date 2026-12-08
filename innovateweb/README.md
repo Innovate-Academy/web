@@ -43,6 +43,12 @@ pnpm chatbot:check   # comprueba que los JSON generados están al día
 
 El build falla si Supabase no responde, si falta un curso o si el plan de pago de HTML / CSS no coincide con el precio de la base de datos.
 
+### Soporte en vivo
+
+Cuando alguien pide hablar con una persona, el asistente muestra **Abrir chat en vivo**. El visitante deja su nombre, correo y consulta; la web avisa por Gmail a los administradores y guarda la conversación en Google Sheets. El equipo responde desde **Panel de profesor → Soporte**, y el visitante ve las respuestas en el mismo chat (actualización cada pocos segundos).
+
+Las acciones nuevas de Apps Script (`chatCreate`, `chatVisitorGet`, `chatVisitorSend`, `chatStaffList`, `chatStaffGet`, `chatStaffSend`, `chatStaffClose`) crean automáticamente las pestañas **Soporte chats** y **Soporte mensajes**. Hay que publicar una nueva versión del despliegue para que funcionen.
+
 ## Despliegue en Vercel
 
 - Root Directory: `innovateweb`

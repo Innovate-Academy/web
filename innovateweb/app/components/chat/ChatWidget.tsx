@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { buscarRespuesta } from "@/app/lib/chatbot/matcher";
 import type { ChatEntry, ChatLink } from "@/app/lib/chatbot/types";
+import SoporteEnVivo from "./SoporteEnVivo";
+
+const STORAGE_SOPORTE = "innovate_soporte_chat";
 
 interface Mensaje {
   id: string;
   autor: "bot" | "usuario";
   texto: string;
   enlaces?: ChatLink[];
+  accionSoporte?: boolean;
 }
 
 const BIENVENIDA: Mensaje = {
@@ -44,6 +48,8 @@ export default function ChatWidget({
   const [mensajes, setMensajes] = useState<Mensaje[]>([BIENVENIDA]);
   const [texto, setTexto] = useState("");
   const [sugerencias, setSugerencias] = useState<string[]>(sugerenciasIniciales);
+  const [modoSoporte, setModoSoporte] = useState(false);
+  const [tieneSoporte, setTieneSoporte] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const finRef = useRef<HTMLDivElement>(null);
 
@@ -71,6 +77,16 @@ export default function ChatWidget({
     finRef.current?.scrollIntoView({ block: "nearest" });
   }, [mensajes, abierto]);
 
+  function abrir() {
+    try {
+      setTieneSoporte(Boolean(window.localStorage.getItem(STORAGE_SOPORTE)));
+    } catch {
+      setTieneSoporte(false);
+    }
+
+    setAbierto(true);
+  }
+
   function enviar(valor: string) {
     const consulta = valor.trim();
 
@@ -83,12 +99,14 @@ export default function ChatWidget({
           autor: "bot",
           texto: resultado.mejor.respuesta,
           enlaces: resultado.mejor.enlaces,
+          accionSoporte: resultado.mejor.id === "hablar-con-persona",
         }
       : {
           id: nuevoId(),
           autor: "bot",
           texto: SIN_RESPUESTA,
           enlaces: ENLACES_SOPORTE,
+          accionSoporte: true,
         };
 
     setMensajes((previos) => [
@@ -118,7 +136,7 @@ export default function ChatWidget({
       {!abierto && (
         <button
           type="button"
-          onClick={() => setAbierto(true)}
+          onClick={abrir}
           aria-label="Abrir el asistente de Innovate Academy"
           aria-expanded={abierto}
           aria-controls="chatbot-panel"
@@ -150,9 +168,17 @@ export default function ChatWidget({
             id="chatbot-panel"
             role="dialog"
             aria-modal="true"
-            aria-labelledby="chatbot-titulo"
+            aria-labelledby={modoSoporte ? undefined : "chatbot-titulo"}
+            aria-label={modoSoporte ? "Soporte en vivo" : undefined}
             className="flex h-full w-full flex-col overflow-hidden bg-white sm:h-[min(640px,calc(100dvh-2rem))] sm:w-[390px] sm:rounded-2xl sm:border sm:border-border sm:shadow-2xl"
           >
+            {modoSoporte ? (
+              <SoporteEnVivo
+                onVolver={() => setModoSoporte(false)}
+                onCambioChat={setTieneSoporte}
+              />
+            ) : (
+              <>
             <header className="flex items-center justify-between gap-3 bg-brand px-4 py-3 text-white">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15">
@@ -223,6 +249,17 @@ export default function ChatWidget({
               </div>
             </header>
 
+            {tieneSoporte && (
+              <button
+                type="button"
+                onClick={() => setModoSoporte(true)}
+                className="border-b border-brand/15 bg-brand/5 px-4 py-2.5 text-left text-xs font-semibold text-brand transition-colors hover:bg-brand/10"
+              >
+                Tienes una conversación con el equipo abierta. Continuar chat en
+                vivo →
+              </button>
+            )}
+
             <div
               className="flex-1 space-y-3 overflow-y-auto bg-background px-4 py-4"
               aria-live="polite"
@@ -262,6 +299,28 @@ export default function ChatWidget({
                         )
                       )}
                     </div>
+                  )}
+
+                  {mensaje.accionSoporte && (
+                    <button
+                      type="button"
+                      onClick={() => setModoSoporte(true)}
+                      className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover"
+                    >
+                      <svg
+                        className="h-3.5 w-3.5"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.7 8.7 0 0 1-3.4-.7L3 21l1.8-5.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z" />
+                      </svg>
+                      {tieneSoporte ? "Continuar chat en vivo" : "Abrir chat en vivo"}
+                    </button>
                   )}
                 </div>
               ))}
@@ -332,6 +391,8 @@ export default function ChatWidget({
                 formulario de soporte.
               </p>
             </div>
+              </>
+            )}
           </section>
         </div>
       )}
