@@ -285,15 +285,21 @@ async function cargarCursos() {
 
   const filas = await respuesta.json().catch(() => null);
 
-  if (!Array.isArray(filas) || filas.length === 0) {
+  if (!Array.isArray(filas)) {
     fail(
-      "Supabase no devolvió cursos. Revisa la tabla «cursos» y sus permisos de lectura."
+      "Supabase no devolvió una lista de cursos. Revisa la tabla «cursos» y sus permisos de lectura."
+    );
+  }
+
+  if (filas.length === 0) {
+    console.warn(
+      "[chatbot] AVISO: Supabase no tiene cursos; el catálogo del chatbot aparecerá vacío."
     );
   }
 
   const cursos = filas.map(validarCurso).sort((a, b) => a.orden - b.orden);
 
-  for (const campo of ["id", "slug", "nombre"]) {
+  for (const campo of ["id", "slug"]) {
     const valores = new Set();
 
     for (const curso of cursos) {
@@ -305,6 +311,18 @@ async function cargarCursos() {
     }
   }
 
+  const nombresVistos = new Set();
+
+  for (const curso of cursos) {
+    if (nombresVistos.has(curso.nombre)) {
+      console.warn(
+        `[chatbot] AVISO: hay más de un curso llamado «${curso.nombre}»; revisa el catálogo.`
+      );
+    }
+
+    nombresVistos.add(curso.nombre);
+  }
+
   return cursos;
 }
 
@@ -312,9 +330,10 @@ function notaHtmlCss(notas) {
   const nota = notas?.["html-css"];
 
   if (!nota) {
-    fail(
-      "Falta la nota de pago de HTML / CSS en sources/cursos-estaticos.json."
+    console.warn(
+      "[chatbot] AVISO: no hay nota de pago de HTML / CSS; se omite esa entrada."
     );
+    return null;
   }
 
   if (
@@ -329,7 +348,10 @@ function notaHtmlCss(notas) {
     nota.pago.descuentoPct < 0 ||
     nota.pago.descuentoPct > 100
   ) {
-    fail("La nota de pago de HTML / CSS está incompleta o tiene valores inválidos.");
+    console.warn(
+      "[chatbot] AVISO: la nota de pago de HTML / CSS está incompleta; se omite esa entrada."
+    );
+    return null;
   }
 
   if (
@@ -338,7 +360,10 @@ function notaHtmlCss(notas) {
     !Array.isArray(nota.palabrasClave) ||
     nota.palabrasClave.length === 0
   ) {
-    fail("La nota de HTML / CSS necesita preguntas y palabras clave.");
+    console.warn(
+      "[chatbot] AVISO: la nota de HTML / CSS no tiene preguntas o palabras clave; se omite esa entrada."
+    );
+    return null;
   }
 
   return nota;
@@ -350,22 +375,26 @@ function validarPagoHtmlCss(curso, nota) {
     nota.pago.precioCompleto * (1 - nota.pago.descuentoPct / 100);
 
   if (Math.abs(totalMensual - nota.pago.precioCompleto) > 0.01) {
-    fail(
-      `El plan de HTML / CSS no cuadra: ${nota.pago.mensualidades} × ${euro(
+    console.warn(
+      `[chatbot] AVISO: el plan de HTML / CSS no cuadra (${nota.pago.mensualidades} × ${euro(
         nota.pago.importeMensual
-      )} no son ${euro(nota.pago.precioCompleto)}.`
+      )} no son ${euro(nota.pago.precioCompleto)}); se omite la entrada del plan de pago.`
     );
+    return false;
   }
 
   if (Math.abs(precioFinal - curso.precio) > 0.01) {
-    fail(
-      `El precio final de HTML / CSS no coincide con Supabase: el plan calcula ${euro(
-        precioFinal
-      )} y la base de datos tiene ${euro(
+    console.warn(
+      `[chatbot] AVISO: el precio de HTML / CSS en Supabase (${euro(
         curso.precio
-      )}. Actualiza sources/cursos-estaticos.json.`
+      )}) no coincide con el plan estático (${euro(
+        precioFinal
+      )}); se omite la entrada del plan de pago.`
     );
+    return false;
   }
+
+  return true;
 }
 
 function entradaCatalogo(cursos) {
@@ -385,9 +414,12 @@ function entradaCatalogo(cursos) {
       "¿Cuál es el catálogo de cursos?",
       "¿Qué puedo estudiar?",
     ],
-    respuesta: `Tenemos ${cuantos}:\n${lineas.join(
-      "\n"
-    )}\nLa disponibilidad y el precio exacto se muestran en cada ficha de «Cursos».`,
+    respuesta:
+      cursos.length === 0
+        ? "Ahora mismo no hay cursos publicados en el catálogo. Escríbenos a soporte y te avisamos cuando se abran nuevas plazas."
+        : `Tenemos ${cuantos}:\n${lineas.join(
+            "\n"
+          )}\nLa disponibilidad y el precio exacto se muestran en cada ficha de «Cursos».`,
     palabrasClave: [
       "que cursos teneis",
       "catalogo",
@@ -491,13 +523,15 @@ function entradaPreciosPorCurso(cursos, nota) {
   });
   const disponibles = cursos.filter((curso) => curso.dispo).map((curso) => curso.nombre);
   const resumen =
-    disponibles.length === cursos.length
-      ? "Todos los cursos tienen matrícula abierta ahora mismo."
-      : disponibles.length === 0
-        ? "Ahora mismo no hay matrícula abierta."
-        : `Solo ${enumerar(disponibles)} ${
-            disponibles.length === 1 ? "tiene" : "tienen"
-          } matrícula abierta ahora mismo.`;
+    cursos.length === 0
+      ? "Ahora mismo no hay cursos publicados en el catálogo."
+      : disponibles.length === cursos.length
+        ? "Todos los cursos tienen matrícula abierta ahora mismo."
+        : disponibles.length === 0
+          ? "Ahora mismo no hay matrícula abierta."
+          : `Solo ${enumerar(disponibles)} ${
+              disponibles.length === 1 ? "tiene" : "tienen"
+            } matrícula abierta ahora mismo.`;
 
   return {
     id: "precios-por-curso",
@@ -552,14 +586,16 @@ function entradaDuracion(cursos) {
   const lineas = [...grupos.entries()]
     .sort(([a], [b]) => a - b)
     .map(([meses, nombres]) => `• ${meses} meses: ${enumerar(nombres)}.`);
+  const detalle =
+    lineas.length > 0
+      ? lineas.join("\n")
+      : "Ahora mismo no hay cursos publicados en el catálogo.";
 
   return {
     id: "duracion-cursos",
     categoria: "Cursos",
     preguntas: ["¿Cuánto duran los cursos?", "¿Cuántos meses son?"],
-    respuesta: `La duración depende del curso:\n${lineas.join(
-      "\n"
-    )}\nCada curso tiene dos sesiones por semana y termina con un proyecto final.`,
+    respuesta: `La duración depende del curso:\n${detalle}\nCada curso tiene dos sesiones por semana y termina con un proyecto final.`,
     palabrasClave: [
       "cuanto duran",
       "cuanto dura",
@@ -828,22 +864,16 @@ async function main() {
   );
   const nota = notaHtmlCss(fuentesCursos.notas);
   const cursoHtmlCss = cursos.find((curso) => curso.slug === "html-css");
-
-  if (!cursoHtmlCss) {
-    fail(
-      "La nota de pago de HTML / CSS existe, pero ese curso no está en Supabase."
-    );
-  }
+  const notaValida =
+    cursoHtmlCss && nota && validarPagoHtmlCss(cursoHtmlCss, nota) ? nota : null;
 
   for (const slug of Object.keys(fuentesCursos.notas ?? {})) {
     if (!cursos.some((curso) => curso.slug === slug)) {
-      fail(
-        `La nota de «${slug}» no corresponde a ningún curso de Supabase.`
+      console.warn(
+        `[chatbot] AVISO: la nota de «${slug}» no corresponde a ningún curso de Supabase; se ignora.`
       );
     }
   }
-
-  validarPagoHtmlCss(cursoHtmlCss, nota);
 
   const estaticas = new Map();
 
@@ -891,9 +921,11 @@ async function main() {
 
   const entradasCursos = [
     entradaCatalogo(cursos),
-    entradaPreciosGenerales(cursos, nota),
-    entradaPrecioHtmlCss(cursoHtmlCss, nota),
-    entradaPreciosPorCurso(cursos, nota),
+    entradaPreciosGenerales(cursos, notaValida),
+    ...(cursoHtmlCss && notaValida
+      ? [entradaPrecioHtmlCss(cursoHtmlCss, notaValida)]
+      : []),
+    entradaPreciosPorCurso(cursos, notaValida),
     estatica("packs"),
     entradaDuracion(cursos),
     estatica("niveles-requisitos"),
