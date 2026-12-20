@@ -2,6 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import Faq from "./components/Faq";
 import HomeActions from "./components/HomeActions";
+import {
+  BastonCaramelo,
+  BolaNavidad,
+  CharamicoArbol,
+  EstrellaNavidad,
+  RamaAcebo,
+  RegaloNavidad,
+} from "./components/navidad/Ornamentos";
 
 const CURSOS_RECOMENDADOS = [
   {
@@ -32,10 +40,16 @@ const CARD_HOVER =
 
 export default function Home() {
   return (
-    <main>
-      <section className="max-w-6xl mx-auto px-6 pt-16 pb-14">
+    <main className="overflow-x-clip">
+      <section className="max-w-6xl mx-auto px-6 pt-14 pb-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c72c3c]/20 bg-[#fff6ec] px-3 py-1.5 text-[11px] font-semibold text-[#a52232] shadow-[0_6px_18px_-10px_rgba(199,44,60,0.45)]">
+              <RamaAcebo className="h-4 w-7" />
+              <span>Felices Fiestas de parte de Innovate Academy</span>
+              <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
+            </div>
+
             <p className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
               <span
                 className="h-1.5 w-1.5 rounded-full bg-emerald-500"
@@ -75,6 +89,27 @@ export default function Home() {
           </div>
 
           <div className="relative">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 -top-9 z-10 hidden items-start gap-1 sm:flex"
+            >
+              <BolaNavidad
+                tono="rojo"
+                className="navidad-sway h-16 w-auto"
+              />
+              <BolaNavidad
+                tono="turquesa"
+                className="navidad-sway mt-4 h-12 w-auto"
+                style={{ animationDelay: "1.3s" }}
+              />
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-11 -left-9 z-10 hidden items-end gap-1 md:flex"
+            >
+              <CharamicoArbol className="h-24 w-auto" />
+              <RegaloNavidad className="h-14 w-auto" />
+            </div>
             <div
               className="absolute inset-x-10 -bottom-6 h-24 rounded-full bg-brand/15 blur-3xl"
               aria-hidden="true"
@@ -141,9 +176,18 @@ export default function Home() {
             </span>
             Cursos · Información
           </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
-            Cursos Recomendados
-          </h2>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight">
+              Cursos Recomendados
+            </h2>
+            <span
+              aria-hidden="true"
+              className="hidden shrink-0 items-center gap-1 sm:inline-flex"
+            >
+              <EstrellaNavidad className="navidad-twinkle h-4 w-4 text-[#e8a63a]" />
+              <BastonCaramelo className="h-14 w-auto rotate-6" />
+            </span>
+          </div>
           <p className="mt-2 text-sm text-muted">Empieza por el que quieras.</p>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -208,9 +252,14 @@ export default function Home() {
             </span>
             FAQ
           </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
-            Preguntas frecuentes
-          </h2>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight">
+              Preguntas frecuentes
+            </h2>
+            <span aria-hidden="true" className="hidden shrink-0 sm:inline-flex">
+              <RamaAcebo className="h-8 w-14 -scale-x-100" />
+            </span>
+          </div>
           <p className="mt-2 text-sm text-muted">Dudas comunes</p>
 
           <Faq />
