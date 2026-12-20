@@ -9,7 +9,7 @@ import {
   EstrellaNavidad,
   RamaAcebo,
   RegaloNavidad,
-} from "./components/navidad/Ornamentos";
+} from "./components/navidad";
 
 const CURSOS_RECOMENDADOS = [
   {

@@ -5,7 +5,7 @@ import LogoSanta from "./navidad/LogoSanta";
 import {
   EstrellaNavidad,
   RamaAcebo,
-} from "./navidad/Ornamentos";
+} from "./navidad";
 
 const ACADEMIA = [
   { href: "/cursos", label: "Cursos" },
