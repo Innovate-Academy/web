@@ -31,7 +31,7 @@ export default function LogoSanta({
       <svg
         aria-hidden="true"
         viewBox="0 0 72 58"
-        className="pointer-events-none absolute -right-[24%] -top-[46%] h-auto w-[82%] -rotate-[16deg] drop-shadow-[0_2px_2px_rgba(80,20,20,0.22)]"
+        className="pointer-events-none absolute -right-[24%] -top-[46%] h-auto w-[82%] drop-shadow-[0_2px_2px_rgba(80,20,20,0.22)]"
       >
         <path d="M12 43C13 28 22 13 37 8c10-4 21 1 25 10 2 5 1 10-3 13-2 1-4 1-5-1-3-7-9-10-15-10-9 0-14 10-16 23Z" fill={gorro.rojo} />
         <path d="M25 24c3-7 8-12 15-14" fill="none" stroke={gorro.rojoClaro} strokeWidth="2.2" strokeLinecap="round" opacity="0.75" />
