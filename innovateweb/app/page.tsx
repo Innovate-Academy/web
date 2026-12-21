@@ -5,7 +5,6 @@ import HomeActions from "./components/HomeActions";
 import {
   BolaNavidad,
   EstrellaNavidad,
-  RamaAcebo,
 } from "./components/navidad";
 
 const CURSOS_RECOMENDADOS = [
@@ -42,17 +41,8 @@ export default function Home() {
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c72c3c]/20 bg-[#fff6ec] px-3 py-1.5 text-[11px] font-semibold text-[#a52232] shadow-[0_6px_18px_-10px_rgba(199,44,60,0.45)]">
-              <RamaAcebo className="h-4 w-7" />
               <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
             </div>
-
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                aria-hidden="true"
-              />
-              Academia de programación
-            </p>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
               De tu primer <span className="font-mono">print()</span>
@@ -245,7 +235,7 @@ export default function Home() {
               Preguntas frecuentes
             </h2>
             <span aria-hidden="true" className="hidden shrink-0 sm:inline-flex">
-              <RamaAcebo className="h-8 w-14 -scale-x-100" />
+              <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
             </span>
           </div>
           <p className="mt-2 text-sm text-muted">Dudas comunes</p>
