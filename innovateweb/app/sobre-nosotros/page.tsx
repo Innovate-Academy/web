@@ -240,7 +240,6 @@ export default function SobreNosotros() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
                   DK
                 </span>
-                <p className="mt-4 text-sm font-bold">Daniel Kushnirskiy</p>
                 <p className="mt-1 text-xs text-muted">
                   CEO de Innovate Industries
                 </p>
