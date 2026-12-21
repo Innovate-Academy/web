@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Chatbot from "./components/Chatbot";
+import DecoracionNavidad from "./components/navidad/DecoracionNavidad";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <Footer />
         <Chatbot />
+        <DecoracionNavidad />
       </body>
     </html>
   );

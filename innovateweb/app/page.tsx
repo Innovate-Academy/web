@@ -32,17 +32,10 @@ const CARD_HOVER =
 
 export default function Home() {
   return (
-    <main>
-      <section className="max-w-6xl mx-auto px-6 pt-16 pb-14">
+    <main className="overflow-x-clip">
+      <section className="max-w-6xl mx-auto px-6 pt-14 pb-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <p className="inline-flex items-center gap-2 text-xs font-semibold text-brand">
-              <span
-                className="h-1.5 w-1.5 rounded-full bg-emerald-500"
-                aria-hidden="true"
-              />
-              Academia de programación
-            </p>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
               De tu primer <span className="font-mono">print()</span>
@@ -75,10 +68,6 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div
-              className="absolute inset-x-10 -bottom-6 h-24 rounded-full bg-brand/15 blur-3xl"
-              aria-hidden="true"
-            />
             <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#161a20] shadow-[0_30px_70px_-25px_rgba(15,23,42,0.55)]">
               <div className="flex items-center gap-2 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -141,9 +130,11 @@ export default function Home() {
             </span>
             Cursos · Información
           </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
-            Cursos Recomendados
-          </h2>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight">
+              Cursos Recomendados
+            </h2>
+          </div>
           <p className="mt-2 text-sm text-muted">Empieza por el que quieras.</p>
 
           <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -208,9 +199,11 @@ export default function Home() {
             </span>
             FAQ
           </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight">
-            Preguntas frecuentes
-          </h2>
+          <div className="mt-3 flex items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold tracking-tight">
+              Preguntas frecuentes
+            </h2>
+          </div>
           <p className="mt-2 text-sm text-muted">Dudas comunes</p>
 
           <Faq />

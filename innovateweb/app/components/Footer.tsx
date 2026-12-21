@@ -1,7 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LEGAL_INFO, titularLegal } from "../lib/legal";
 import SocialLinks from "./SocialLinks";
+import LogoSanta from "./navidad/LogoSanta";
+import {
+  RamaAcebo,
+} from "./navidad";
 
 const ACADEMIA = [
   { href: "/cursos", label: "Cursos" },
@@ -23,18 +26,15 @@ const LEGAL = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-white">
+    <footer className="relative overflow-hidden border-t border-border bg-white">
       <div className="mx-auto max-w-6xl px-6 py-10">
+        <div className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-border/70 pb-6">
+        </div>
+
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <Image
-                src="/LogoInnovateAcademy.png"
-                alt="Innovate Academy"
-                width={36}
-                height={36}
-                className="rounded-md"
-              />
+              <LogoSanta size={36} />
               <span className="text-base font-semibold">Innovate Academy</span>
             </div>
             <p className="mt-3 text-xs leading-relaxed text-muted">
