@@ -2,10 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Faq from "./components/Faq";
 import HomeActions from "./components/HomeActions";
-import {
-  BolaNavidad,
-  EstrellaNavidad,
-} from "./components/navidad";
 
 const CURSOS_RECOMENDADOS = [
   {
@@ -40,9 +36,6 @@ export default function Home() {
       <section className="max-w-6xl mx-auto px-6 pt-14 pb-14">
         <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c72c3c]/20 bg-[#fff6ec] px-3 py-1.5 text-[11px] font-semibold text-[#a52232] shadow-[0_6px_18px_-10px_rgba(199,44,60,0.45)]">
-              <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
-            </div>
 
             <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
               De tu primer <span className="font-mono">print()</span>
@@ -75,24 +68,6 @@ export default function Home() {
           </div>
 
           <div className="relative">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-4 -top-9 z-10 hidden items-start gap-1 sm:flex"
-            >
-              <BolaNavidad
-                tono="rojo"
-                className="navidad-sway h-16 w-auto"
-              />
-              <BolaNavidad
-                tono="turquesa"
-                className="navidad-sway mt-4 h-12 w-auto"
-                style={{ animationDelay: "1.3s" }}
-              />
-            </div>
-            <div
-              className="absolute inset-x-10 -bottom-6 h-24 rounded-full bg-brand/15 blur-3xl"
-              aria-hidden="true"
-            />
             <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#161a20] shadow-[0_30px_70px_-25px_rgba(15,23,42,0.55)]">
               <div className="flex items-center gap-2 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
@@ -159,12 +134,6 @@ export default function Home() {
             <h2 className="text-2xl font-bold tracking-tight">
               Cursos Recomendados
             </h2>
-            <span
-              aria-hidden="true"
-              className="hidden shrink-0 items-center gap-1 sm:inline-flex"
-            >
-              <EstrellaNavidad className="navidad-twinkle h-4 w-4 text-[#e8a63a]" />
-            </span>
           </div>
           <p className="mt-2 text-sm text-muted">Empieza por el que quieras.</p>
 
@@ -234,9 +203,6 @@ export default function Home() {
             <h2 className="text-2xl font-bold tracking-tight">
               Preguntas frecuentes
             </h2>
-            <span aria-hidden="true" className="hidden shrink-0 sm:inline-flex">
-              <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
-            </span>
           </div>
           <p className="mt-2 text-sm text-muted">Dudas comunes</p>
 

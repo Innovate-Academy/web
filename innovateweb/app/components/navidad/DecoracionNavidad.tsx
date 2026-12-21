@@ -3,7 +3,6 @@
 import { usePathname } from "next/navigation";
 import {
   BolaNavidad,
-  EstrellaNavidad,
   RamaAcebo,
 } from "./index";
 
@@ -28,7 +27,6 @@ export default function DecoracionNavidad() {
             style={{ animationDelay: "1.4s" }}
           />
         </div>
-        <EstrellaNavidad className="navidad-twinkle absolute left-12 top-32 h-4 w-4" style={{ color: "#e8a63a" }} />
       </div>
 
       {/* Derecha: rama con bolas colgando del borde superior */}
@@ -46,7 +44,6 @@ export default function DecoracionNavidad() {
             style={{ animationDelay: "2.1s" }}
           />
         </div>
-        <EstrellaNavidad className="navidad-twinkle absolute right-11 top-28 h-[3.5rem] w-[3.5rem]" style={{ color: "#c72c3c" }} />
       </div>
     </div>
   );

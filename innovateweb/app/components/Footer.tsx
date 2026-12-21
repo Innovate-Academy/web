@@ -3,7 +3,7 @@ import { LEGAL_INFO, titularLegal } from "../lib/legal";
 import SocialLinks from "./SocialLinks";
 import LogoSanta from "./navidad/LogoSanta";
 import {
-  EstrellaNavidad,
+  RamaAcebo,
 } from "./navidad";
 
 const ACADEMIA = [
@@ -29,7 +29,6 @@ export default function Footer() {
     <footer className="relative overflow-hidden border-t border-border bg-white">
       <div className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-border/70 pb-6">
-          <EstrellaNavidad className="navidad-twinkle h-4 w-4 text-[#e8a63a]" />
         </div>
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
