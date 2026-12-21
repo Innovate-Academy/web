@@ -43,7 +43,6 @@ export default function Home() {
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#c72c3c]/20 bg-[#fff6ec] px-3 py-1.5 text-[11px] font-semibold text-[#a52232] shadow-[0_6px_18px_-10px_rgba(199,44,60,0.45)]">
               <RamaAcebo className="h-4 w-7" />
-              <span>Felices Fiestas de parte de Innovate Academy</span>
               <EstrellaNavidad className="navidad-twinkle h-3.5 w-3.5 text-[#e8a63a]" />
             </div>
 

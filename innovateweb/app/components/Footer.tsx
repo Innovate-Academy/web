@@ -31,9 +31,6 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl px-6 py-10">
         <div className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-border/70 pb-6">
           <RamaAcebo className="h-7 w-12 -rotate-12" />
-          <p className="font-serif text-lg font-bold italic tracking-tight text-[#b32636]">
-            Felices Fiestas
-          </p>
           <EstrellaNavidad className="navidad-twinkle h-4 w-4 text-[#e8a63a]" />
           <RamaAcebo className="h-7 w-12 -scale-x-100 rotate-12" />
         </div>
