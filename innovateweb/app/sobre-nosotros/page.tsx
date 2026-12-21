@@ -237,9 +237,6 @@ export default function SobreNosotros() {
               <div
                 className={`rounded-2xl border border-border bg-white p-6 ${CARD_HOVER}`}
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
-                  DK
-                </span>
                 <p className="mt-1 text-xs text-muted">
                   CEO de Innovate Industries
                 </p>
