@@ -319,7 +319,7 @@ export default function SobreNosotros() {
               </div>
 
               <p className="mt-7 border-t border-border pt-5 text-sm font-semibold">
-                Daniel Kushnirskiy
+         
                 <span className="mt-1 block text-xs font-normal text-muted">
                   CEO de Innovate Industries
                 </span>
