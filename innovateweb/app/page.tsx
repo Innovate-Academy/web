@@ -3,12 +3,9 @@ import Link from "next/link";
 import Faq from "./components/Faq";
 import HomeActions from "./components/HomeActions";
 import {
-  BastonCaramelo,
   BolaNavidad,
-  CharamicoArbol,
   EstrellaNavidad,
   RamaAcebo,
-  RegaloNavidad,
 } from "./components/navidad";
 
 const CURSOS_RECOMENDADOS = [
@@ -104,13 +101,6 @@ export default function Home() {
               />
             </div>
             <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-11 -left-9 z-10 hidden items-end gap-1 md:flex"
-            >
-              <CharamicoArbol className="h-24 w-auto" />
-              <RegaloNavidad className="h-14 w-auto" />
-            </div>
-            <div
               className="absolute inset-x-10 -bottom-6 h-24 rounded-full bg-brand/15 blur-3xl"
               aria-hidden="true"
             />
@@ -185,7 +175,6 @@ export default function Home() {
               className="hidden shrink-0 items-center gap-1 sm:inline-flex"
             >
               <EstrellaNavidad className="navidad-twinkle h-4 w-4 text-[#e8a63a]" />
-              <BastonCaramelo className="h-14 w-auto rotate-6" />
             </span>
           </div>
           <p className="mt-2 text-sm text-muted">Empieza por el que quieras.</p>
