@@ -268,12 +268,6 @@ export default function SobreNosotros() {
             </aside>
 
             <article className="rounded-2xl border border-border bg-white p-6 md:p-8">
-              <p className="border-l-2 border-brand pl-4 text-sm font-semibold leading-relaxed">
-                Soy Daniel Kushnirskiy, CEO de Innovate Industries, una empresa
-                dedicada al desarrollo de proyectos digitales, experiencias de
-                entretenimiento y formación tecnológica en diferentes
-                plataformas.
-              </p>
 
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
                 <p>
