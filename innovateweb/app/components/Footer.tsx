@@ -27,11 +27,11 @@ const LEGAL = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-border bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-border/70 pb-6">
+      <div className="mx-auto max-w-6xl container-mobile py-8 sm:py-10">
+        <div className="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 border-b border-border/70 pb-6">
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
               <LogoSanta size={36} />
@@ -40,7 +40,7 @@ export default function Footer() {
             <p className="mt-3 text-xs leading-relaxed text-muted">
               Academia de programación y creación tecnológica en directo por Google Meet.
             </p>
-            <div className="mt-4 space-y-1 text-[11px] text-muted">
+            <div className="mt-3 space-y-1 text-[10px] sm:text-[11px] text-muted">
               <p className="font-semibold text-foreground">{titularLegal}</p>
               {LEGAL_INFO.nif ? <p>NIF/CIF: {LEGAL_INFO.nif}</p> : null}
               {LEGAL_INFO.domicilio ? <p>{LEGAL_INFO.domicilio}</p> : null}

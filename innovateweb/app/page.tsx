@@ -33,16 +33,16 @@ const CARD_HOVER =
 export default function Home() {
   return (
     <main className="overflow-x-clip">
-      <section className="max-w-6xl mx-auto px-6 pt-14 pb-14">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="max-w-6xl mx-auto container-mobile pt-10 pb-10 sm:pt-14 sm:pb-14">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
 
-            <h1 className="mt-6 text-4xl font-bold leading-[1.15] tracking-tight md:text-5xl">
+            <h1 className="mt-4 text-3xl font-bold leading-[1.15] tracking-tight sm:text-4xl md:text-5xl">
               De tu primer <span className="font-mono">print()</span>
               <br />a un stack completo.
             </h1>
 
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted sm:mt-6 sm:text-base">
               Enseñamos a programar desde cero: lógica, Backend y Frontend, con
               clases en vivo, seguimiento cercano y proyectos reales.
             </p>
@@ -67,14 +67,14 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative">
-            <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#161a20] shadow-[0_30px_70px_-25px_rgba(15,23,42,0.55)]">
-              <div className="flex items-center gap-2 px-4 py-3">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-              </div>
-              <pre className="overflow-x-auto px-5 pb-6 font-mono text-[12px] leading-[1.9] text-slate-300 sm:text-[13px]">
+           <div className="relative mt-8 sm:mt-0">
+             <div className="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#161a20] shadow-[0_30px_70px_-25px_rgba(15,23,42,0.55)]">
+               <div className="flex items-center gap-2 px-3 py-2 sm:px-4 sm:py-3">
+                 <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                 <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                 <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+               </div>
+               <pre className="overflow-x-auto px-3 pb-4 font-mono text-[11px] leading-[1.8] text-slate-300 sm:px-5 sm:pb-6 sm:text-[12px]">
                 <code>
                   <span className="block text-slate-500">{"// mes 1"}</span>
                   <span className="block">
@@ -122,8 +122,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <div className="border-t border-border pt-12">
+      <section className="max-w-6xl mx-auto container-mobile pb-12 sm:pb-16">
+        <div className="border-t border-border pt-8 sm:pt-12">
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted">
             <span className="text-amber-500" aria-hidden="true">
               —
@@ -131,13 +131,13 @@ export default function Home() {
             Cursos · Información
           </p>
           <div className="mt-3 flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
               Cursos Recomendados
             </h2>
           </div>
           <p className="mt-2 text-sm text-muted">Empieza por el que quieras.</p>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {CURSOS_RECOMENDADOS.map((curso) => (
               <article
                 key={curso.slug}
@@ -191,8 +191,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-20">
-        <div className="border-t border-border pt-12">
+      <section className="max-w-6xl mx-auto container-mobile pb-16 sm:pb-20">
+        <div className="border-t border-border pt-8 sm:pt-12">
           <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-muted">
             <span className="text-amber-500" aria-hidden="true">
               —
@@ -200,7 +200,7 @@ export default function Home() {
             FAQ
           </p>
           <div className="mt-3 flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold tracking-tight">
+            <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
               Preguntas frecuentes
             </h2>
           </div>

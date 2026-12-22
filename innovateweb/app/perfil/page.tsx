@@ -110,11 +110,11 @@ export default function Perfil() {
   }
 
   return (
-    <main className="min-h-screen bg-background py-8">
-      <div className="max-w-2xl mx-auto px-6">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+    <main className="min-h-screen bg-background py-6 sm:py-8">
+      <div className="max-w-2xl mx-auto container-mobile">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Tu perfil
             </h1>
             <p className="mt-2 text-muted">
@@ -124,7 +124,7 @@ export default function Perfil() {
           <div className="flex items-center gap-3">
             <Link
               href="/cursos"
-              className="rounded-lg bg-border px-4 py-2.5 text-sm font-medium text-muted hover:bg-gray-100 transition-colors"
+              className="rounded-lg bg-border px-4 py-2.5 text-sm font-medium text-muted hover:bg-gray-100 transition-colors touch-target sm:py-2"
             >
               Ver cursos
             </Link>
@@ -133,24 +133,24 @@ export default function Perfil() {
                 await fetch("/api/auth/logout", { method: "POST" });
                 window.location.href = "/";
               }}
-              className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
+              className="rounded-lg bg-red-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-red-700 transition-colors touch-target sm:py-2"
             >
               Cerrar sesión
             </button>
           </div>
         </div>
 
-        <div className="rounded-xl border border-border bg-white p-8 shadow-sm">
-          <div className="flex items-center gap-6">
+        <div className="rounded-xl border border-border bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-6">
             {user.picture ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={user.picture}
                 alt={user.name}
-                className="w-24 h-24 rounded-full object-cover border-4 border-brand"
+                className="w-20 h-20 rounded-full object-cover border-4 border-brand sm:w-24 sm:h-24"
               />
             ) : (
-              <div className="w-24 h-24 rounded-full bg-brand/10 flex items-center justify-center text-brand text-4xl font-bold">
+              <div className="w-20 h-20 rounded-full bg-brand/10 flex items-center justify-center text-brand text-3xl font-bold sm:w-24 sm:h-24 sm:text-4xl">
                 {user.name.charAt(0).toUpperCase()}
               </div>
             )}
@@ -194,18 +194,18 @@ export default function Perfil() {
                 </p>
                 <Link
                   href="/cursos"
-                  className="mt-4 inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
+                  className="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover transition-colors touch-target"
                 >
                   Ver cursos disponibles
                 </Link>
               </div>
-            ) : (
-              <div className="mt-4 grid grid-cols-1 gap-4">
-                {enrollments.map((item) => (
-                  <article
-                    key={item.id}
-                    className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-xl border border-border bg-white p-6"
-                  >
+              ) : (
+                <div className="mt-4 space-y-3">
+                  {enrollments.map((item) => (
+                    <article
+                      key={item.id}
+                      className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 rounded-xl border border-border bg-white p-4 sm:p-6"
+                    >
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="font-bold text-foreground">
@@ -226,7 +226,7 @@ export default function Perfil() {
                     </div>
                     <Link
                       href={item.slug ? `/cursos/${item.slug}/programa` : "/cursos"}
-                      className="rounded-lg bg-border px-4 py-2 text-sm font-medium text-muted hover:bg-gray-100 transition-colors"
+                      className="w-full sm:w-auto rounded-lg bg-border px-4 py-2.5 text-sm font-medium text-muted hover:bg-gray-100 transition-colors text-center touch-target"
                     >
                       Ver programa
                     </Link>

@@ -90,14 +90,14 @@ export default async function MisCursosPage() {
   ).length;
 
   return (
-    <main className="min-h-screen bg-background py-8">
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <main className="min-h-screen bg-background py-6 sm:py-8">
+      <div className="max-w-4xl mx-auto container-mobile">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-brand">
               Mi panel
             </p>
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Mis cursos
             </h1>
             <p className="mt-2 text-sm text-muted">
@@ -119,26 +119,26 @@ export default async function MisCursosPage() {
         )}
 
         {enrollments.length === 0 ? (
-          <div className="rounded-xl border border-border bg-white p-12 text-center">
-            <div className="w-20 h-20 rounded-full bg-brand/10 flex items-center justify-center mx-auto mb-6 text-4xl">
+          <div className="rounded-xl border border-border bg-white p-8 sm:p-12 text-center">
+            <div className="w-16 h-16 rounded-full bg-brand/10 flex items-center justify-center mx-auto mb-4 sm:w-20 sm:h-20">
               📚
             </div>
             <h2 className="text-xl font-bold text-foreground mb-2">
               No tienes cursos aún
             </h2>
-            <p className="text-muted mb-8 max-w-md mx-auto">
+            <p className="text-muted mb-6 max-w-md mx-auto">
               Explora nuestro catálogo, inscríbete con tu cuenta de Google y
               sigue el estado de tu curso desde aquí.
             </p>
             <Link
               href="/cursos"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors"
+              className="inline-flex items-center justify-center gap-2 w-full sm:w-auto rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-white hover:bg-brand-hover transition-colors touch-target"
             >
               Ver cursos disponibles
             </Link>
           </div>
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-3">
             {enrollments.map((item) => {
               const estado = ESTADOS[item.estado] ?? {
                 etiqueta: item.estado,
@@ -150,12 +150,12 @@ export default async function MisCursosPage() {
               return (
                 <article
                   key={item.id}
-                  className="rounded-xl border border-border bg-white p-6 transition-colors hover:border-brand/30 hover:shadow-[0_20px_45px_-20px_rgba(15,23,42,0.25)]"
+                  className="rounded-xl border border-border bg-white p-4 sm:p-6 transition-colors hover:border-brand/30 hover:shadow-[0_20px_45px_-20px_rgba(15,23,42,0.25)]"
                 >
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h2 className="text-lg font-bold text-foreground">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h2 className="text-base font-bold text-foreground sm:text-lg">
                           {item.curso}
                         </h2>
                         <span
@@ -167,10 +167,10 @@ export default async function MisCursosPage() {
                           {estado.etiqueta}
                         </span>
                       </div>
-                      <p className="mt-2 text-sm text-muted">
+                      <p className="mt-1 text-sm text-muted">
                         {estado.descripcion}
                       </p>
-                      <p className="mt-3 text-[11px] text-muted">
+                      <p className="mt-2 text-[11px] text-muted">
                         Inscrito el {formatearFecha(item.fecha)}
                         {item.actualizado && item.actualizado !== item.fecha
                           ? ` · Actualizado el ${formatearFecha(item.actualizado)}`
@@ -178,11 +178,11 @@ export default async function MisCursosPage() {
                       </p>
                     </div>
 
-                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap shrink-0 items-center gap-2 w-full sm:w-auto justify-end">
                       {item.estado === "Cursando" && item.slug && (
                         <Link
                           href={`/cursos/${item.slug}/programa`}
-                          className="rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                          className="w-full sm:w-auto rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover text-center touch-target"
                         >
                           Ir al curso
                         </Link>
@@ -190,7 +190,7 @@ export default async function MisCursosPage() {
                       {item.estado === "Completado" && item.slug && (
                         <Link
                           href={`/cursos/${item.slug}/programa`}
-                          className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-gray-50"
+                          className="w-full sm:w-auto rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-gray-50 text-center touch-target"
                         >
                           Ver programa
                         </Link>
@@ -198,7 +198,7 @@ export default async function MisCursosPage() {
                       {item.estado === "En espera" && item.slug && (
                         <Link
                           href={`/cursos/${item.slug}/programa`}
-                          className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-gray-50"
+                          className="w-full sm:w-auto rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-muted transition-colors hover:bg-gray-50 text-center touch-target"
                         >
                           Ver programa
                         </Link>

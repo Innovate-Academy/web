@@ -91,24 +91,24 @@ export default function Cursos() {
 
   return (
     <main>
-      <section className="max-w-6xl mx-auto px-6 pt-14 pb-10">
+      <section className="max-w-6xl mx-auto container-mobile pt-10 pb-8 sm:pt-14 sm:pb-10">
         <p className="text-xs font-semibold uppercase tracking-widest text-brand">
           Cursos / Aprende a tu ritmo
         </p>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight md:text-5xl">
+        <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
           Tu próximo paso
           <br />
           empieza aquí.
         </h1>
-        <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
+        <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:mt-5 sm:text-base">
           Nueve cursos para construir tu camino en programación. Elige un curso
           completo o explora nuestros packs.
         </p>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-16">
+      <section className="max-w-6xl mx-auto container-mobile pb-12 sm:pb-16">
         <div className="flex items-center justify-between">
-          <h2 className="text-2xl font-bold tracking-tight">Todos los cursos</h2>
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">Todos los cursos</h2>
           <span className="text-xs text-muted">{cursos.length} cursos</span>
         </div>
 
@@ -125,7 +125,7 @@ export default function Cursos() {
         ) : cursos.length === 0 ? (
           <p className="mt-10 text-sm text-muted">No hay cursos disponibles.</p>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {cursos.map((curso) => (
               <article
                 key={curso.id}
@@ -165,13 +165,13 @@ export default function Cursos() {
                         setAcepta(false);
                         setModalOpen(true);
                       }}
-                      className="mt-5 w-full rounded-lg bg-brand py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                      className="mt-5 w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover touch-target"
                     >
                       Inscribirse
                     </button>
                     <Link
                       href={`/cursos/${curso.slug}/programa`}
-                      className="mt-3 self-start text-xs font-semibold text-brand transition-colors hover:text-brand-hover"
+                      className="mt-3 self-start text-xs font-semibold text-brand transition-colors hover:text-brand-hover touch-target-sm"
                     >
                       Ver programa →
                     </Link>
@@ -183,13 +183,13 @@ export default function Cursos() {
         )}
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl font-bold tracking-tight">
+      <section className="max-w-6xl mx-auto container-mobile pb-12 sm:pb-16">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
           Un camino, varias posibilidades.
         </h2>
         <p className="mt-2 text-sm text-muted">Explora los packs</p>
 
-        <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PACKS.map((pack) => (
             <article
               key={pack.tag}
@@ -203,7 +203,7 @@ export default function Cursos() {
               <p className="mt-6 font-semibold text-gray-900">Precio por confirmar</p>
               <button
                 type="button"
-                className="mt-5 w-full rounded-lg bg-brand py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                className="mt-5 w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover touch-target"
               >
                 Elegir pack
               </button>
@@ -212,24 +212,24 @@ export default function Cursos() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-6 pb-20">
-        <h2 className="text-2xl font-bold tracking-tight">
+      <section className="max-w-6xl mx-auto container-mobile pb-16 sm:pb-20">
+        <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
           ¿No sabes por dónde empezar?
         </h2>
-        <p className="mt-2 max-w-xl text-sm text-muted">
+        <p className="mt-2 max-w-xl text-sm text-muted sm:text-base">
           Cuéntanos qué te gustaría aprender y resuelve tus dudas antes de
           inscribirte.
         </p>
         <Link
           href="/soporte"
-          className="mt-4 inline-block text-sm font-semibold text-brand"
+          className="mt-4 inline-block text-sm font-semibold text-brand touch-target-sm"
         >
           Hablar con Soporte →
         </Link>
       </section>
       {modalOpen && selectedCurso && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 sm:p-0">
+          <div className="w-full max-w-md rounded-xl border border-border bg-white p-6 shadow-xl sm:max-h-[90vh] sm:overflow-y-auto modal-mobile">
             {submitted ? (
               <div className="text-center">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-green-100 text-2xl text-green-600">
@@ -306,7 +306,7 @@ export default function Cursos() {
                 </p>
                 <Link
                   href="/login?next=/cursos"
-                  className="mt-6 block w-full rounded-lg bg-brand py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
+                  className="mt-6 block w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover touch-target"
                 >
                   Continuar con Google
                 </Link>
@@ -385,14 +385,14 @@ export default function Cursos() {
                     inscripción y el curso.
                   </p>
 
-                  <label className="flex items-start gap-2 text-[11px] leading-relaxed text-muted">
-                    <input
-                      type="checkbox"
-                      checked={acepta}
-                      onChange={(event) => setAcepta(event.target.checked)}
-                      required
-                      className="mt-0.5 h-3.5 w-3.5 shrink-0 accent-blue-600"
-                    />
+                    <label className="flex items-start gap-2 text-[11px] leading-relaxed text-muted touch-target">
+                      <input
+                        type="checkbox"
+                        checked={acepta}
+                        onChange={(event) => setAcepta(event.target.checked)}
+                        required
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-blue-600 touch-target"
+                      />
                     <span>
                       Declaro que tengo 18 años o soy el padre, madre o tutor
                       legal, y he leído y acepto las{" "}
@@ -420,7 +420,7 @@ export default function Cursos() {
                   <button
                     type="submit"
                     disabled={submitting || !acepta}
-                    className="w-full rounded-lg bg-brand py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
+                    className="w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60 touch-target"
                   >
                     {submitting ? "Enviando..." : "Enviar inscripción"}
                   </button>
