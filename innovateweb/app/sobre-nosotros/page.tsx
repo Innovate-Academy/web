@@ -237,10 +237,6 @@ export default function SobreNosotros() {
               <div
                 className={`rounded-2xl border border-border bg-white p-6 ${CARD_HOVER}`}
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">
-                  DK
-                </span>
-                <p className="mt-4 text-sm font-bold">Daniel Kushnirskiy</p>
                 <p className="mt-1 text-xs text-muted">
                   CEO de Innovate Industries
                 </p>
@@ -268,12 +264,6 @@ export default function SobreNosotros() {
             </aside>
 
             <article className="rounded-2xl border border-border bg-white p-6 md:p-8">
-              <p className="border-l-2 border-brand pl-4 text-sm font-semibold leading-relaxed">
-                Soy Daniel Kushnirskiy, CEO de Innovate Industries, una empresa
-                dedicada al desarrollo de proyectos digitales, experiencias de
-                entretenimiento y formación tecnológica en diferentes
-                plataformas.
-              </p>
 
               <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted">
                 <p>
@@ -325,7 +315,7 @@ export default function SobreNosotros() {
               </div>
 
               <p className="mt-7 border-t border-border pt-5 text-sm font-semibold">
-                Daniel Kushnirskiy
+         
                 <span className="mt-1 block text-xs font-normal text-muted">
                   CEO de Innovate Industries
                 </span>
