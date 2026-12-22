@@ -71,7 +71,8 @@ export default function Navbar() {
   };
 
   return (
-    <header className="relative border-b border-border bg-background">
+    <>
+      <header className="relative border-b border-border bg-background">
       <div
         aria-hidden="true"
         className="h-[3px] w-full bg-[linear-gradient(90deg,#c72c3c_0_25%,#f6e7c9_25%_50%,#17836f_50%_75%,#e8a63a_75%_100%)] bg-[length:112px_3px]"
@@ -127,7 +128,7 @@ export default function Navbar() {
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full bg-gray-100 px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 sm:px-3"
+                className="flex items-center gap-2 rounded-full bg-gray-100 px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 sm:px-3 touch-target"
               >
                 {user.picture ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -147,24 +148,24 @@ export default function Navbar() {
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-48 rounded-lg border border-border bg-white p-2 shadow-lg">
+                <div className="absolute right-0 z-50 mt-2 w-56 rounded-lg border border-border bg-white p-2 shadow-lg">
                   <a
                     href="/dashboard"
                     onClick={() => setUserMenuOpen(false)}
-                    className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="block rounded px-3 py-2.5 text-sm text-gray-700 hover:bg-gray-100 touch-target"
                   >
                     Mi panel
                   </a>
                   <a
                     href="/perfil"
                     onClick={() => setUserMenuOpen(false)}
-                    className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="block rounded px-3 py-2.5 text-sm text-gray-700 hover:bg-gray-100 touch-target"
                   >
                     Ver perfil
                   </a>
                   <button
                     onClick={handleLogout}
-                    className="block w-full rounded px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                    className="block w-full rounded px-3 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 touch-target"
                   >
                     Cerrar sesión
                   </button>
@@ -174,20 +175,20 @@ export default function Navbar() {
           ) : (
             <a
               href="/login"
-              className="whitespace-nowrap rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover sm:px-4 sm:py-2.5 sm:text-sm"
+              className="whitespace-nowrap rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover sm:px-4 sm:py-2.5 sm:text-sm touch-target"
             >
               <span className="sm:hidden">Entrar</span>
               <span className="hidden sm:inline">Iniciar sesión</span>
             </a>
           )}
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-brand transition-colors hover:bg-panel md:hidden"
-          >
+        <button
+          type="button"
+          onClick={() => setMenuOpen((value) => !value)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+          className="flex h-12 w-12 items-center justify-center rounded-lg text-brand transition-colors hover:bg-panel md:hidden touch-target"
+        >
             <svg
               className="h-5 w-5"
               viewBox="0 0 24 24"
@@ -208,14 +209,14 @@ export default function Navbar() {
       </nav>
 
       {menuOpen && (
-        <ul className="flex flex-col gap-1 border-t border-border px-4 py-3 text-sm md:hidden">
+        <ul className="flex flex-col gap-1 border-t border-border px-4 py-3 text-sm md:hidden animate-slide-down">
           {LINKS.map((link) => (
             <li key={link.href}>
               {link.requiresAuth && !user && !loading ? (
                 <a
                   href="/login"
                   onClick={() => setMenuOpen(false)}
-                  className="flex items-center rounded-lg px-3 py-2.5 text-muted hover:bg-panel hover:text-foreground"
+                  className="flex items-center rounded-lg px-3 py-3 text-muted hover:bg-panel hover:text-foreground touch-target"
                 >
                   {link.label}
                   <LockIcon />
@@ -224,11 +225,11 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className={`block rounded-lg px-3 py-2.5 ${
+                  className={`block rounded-lg px-3 py-3 ${
                     pathname === link.href
                       ? "bg-panel font-semibold text-brand"
                       : "text-muted hover:bg-panel hover:text-foreground"
-                  }`}
+                  } touch-target`}
                 >
                   {link.label}
                 </Link>
@@ -239,7 +240,7 @@ export default function Navbar() {
             <Link
               href="/comunidad"
               onClick={() => setMenuOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-muted hover:bg-panel hover:text-foreground"
+              className="block rounded-lg px-3 py-3 text-muted hover:bg-panel hover:text-foreground touch-target"
             >
               Comunidad
             </Link>
@@ -249,7 +250,7 @@ export default function Navbar() {
               <a
                 href="/login"
                 onClick={() => setMenuOpen(false)}
-                className="block rounded-lg bg-brand px-3 py-2.5 text-center font-semibold text-white"
+                className="block rounded-lg bg-brand px-3 py-3.5 text-center font-semibold text-white touch-target"
               >
                 Iniciar sesión con Google
               </a>
@@ -260,7 +261,7 @@ export default function Navbar() {
                 <a
                   href="/dashboard"
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-gray-700 hover:bg-gray-100"
+                  className="block rounded-lg px-3 py-3 text-gray-700 hover:bg-gray-100 touch-target"
                 >
                   Mi panel
                 </a>
@@ -269,7 +270,7 @@ export default function Navbar() {
                 <a
                   href="/perfil"
                   onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-gray-700 hover:bg-gray-100"
+                  className="block rounded-lg px-3 py-3 text-gray-700 hover:bg-gray-100 touch-target"
                 >
                   Ver perfil
                 </a>
@@ -277,7 +278,7 @@ export default function Navbar() {
               <li>
                 <button
                   onClick={handleLogout}
-                  className="block w-full rounded-lg px-3 py-2.5 text-left text-red-600 hover:bg-red-50"
+                  className="block w-full rounded-lg px-3 py-3 text-left text-red-600 hover:bg-red-50 touch-target"
                 >
                   Cerrar sesión
                 </button>
@@ -287,5 +288,21 @@ export default function Navbar() {
         </ul>
       )}
     </header>
-  );
+    <style jsx>{`
+      @keyframes slide-down {
+        from {
+          opacity: 0;
+          transform: translateY(-8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-slide-down {
+        animation: slide-down 0.2s ease-out;
+      }
+    `}</style>
+  </>
+);
 }

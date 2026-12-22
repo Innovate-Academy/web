@@ -111,13 +111,13 @@ export default function Login() {
   }, [scriptReady, handleCredential]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-background">
-      <div className="max-w-md w-full px-6 py-12">
-        <div className="text-center mb-8">
+    <main className="min-h-screen flex items-center justify-center bg-background py-6 sm:py-12">
+      <div className="max-w-md w-full container-mobile py-6 sm:py-12">
+        <div className="text-center mb-6 sm:mb-8">
           <p className="text-xs font-semibold uppercase tracking-widest text-brand">
             Innovate Academy
           </p>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground mb-2">
+          <h1 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             Iniciar sesión
           </h1>
           <p className="text-sm text-muted">
@@ -140,7 +140,7 @@ export default function Login() {
                 strategy="afterInteractive"
                 onLoad={() => setScriptReady(true)}
               />
-              <div className="flex min-h-[44px] items-center justify-center">
+               <div className="flex min-h-[48px] items-center justify-center">
                 <div ref={buttonRef} />
               </div>
               {verifying && (
@@ -150,7 +150,7 @@ export default function Login() {
               )}
             </>
           ) : (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+            <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm sm:text-base text-amber-800">
               <p className="font-semibold">Google Sign-In aún no está configurado.</p>
               <p className="mt-2 text-xs leading-relaxed">
                 Falta pegar el Client ID de Google Cloud Console en

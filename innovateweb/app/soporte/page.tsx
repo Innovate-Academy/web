@@ -61,12 +61,12 @@ export default function Soporte() {
   }
 
   return (
-    <main className="max-w-6xl mx-auto px-6 py-20">
+    <main className="max-w-6xl mx-auto container-mobile py-12 sm:py-20">
       <section className="mb-16">
         <p className="text-xs font-semibold uppercase tracking-widest text-brand">
           Centro de soporte
         </p>
-        <h1 className="mt-5 text-3xl font-bold tracking-tight md:text-4xl">
+        <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
           ¿Necesitas ayuda?
         </h1>
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">
@@ -94,14 +94,14 @@ export default function Soporte() {
             >
               Nombre
             </label>
-            <input
-              id="name"
-              name="name"
-              type="text"
-              placeholder="Juan Pérez"
-              required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm"
-            />
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Juan Pérez"
+                required
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm input-mobile"
+              />
           </div>
           <div>
             <label
@@ -110,14 +110,14 @@ export default function Soporte() {
             >
               Correo electrónico
             </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              placeholder="juan@ejemplo.com"
-              required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm"
-            />
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="juan@ejemplo.com"
+                required
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm input-mobile"
+              />
           </div>
         </div>
         <div className="mb-6">
@@ -133,7 +133,7 @@ export default function Soporte() {
             rows={5}
             placeholder="Cuéntanos cómo podemos ayudarte..."
             required
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm"
+            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-base focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all sm:text-sm input-mobile"
           />
         </div>
         <p className="mb-6 text-[11px] leading-relaxed text-muted">
@@ -150,13 +150,13 @@ export default function Soporte() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:bg-gray-300 disabled:cursor-not-allowed"
+          className="w-full rounded-lg bg-brand py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:bg-gray-300 disabled:cursor-not-allowed touch-target"
         >
           {loading ? "Enviando..." : "Enviar mensaje"}
         </button>
       </form>
 
-      <section className="mt-16 rounded-xl bg-panel p-8">
+      <section className="mt-10 sm:mt-16 rounded-xl bg-panel p-6 sm:p-8">
         <h2 className="text-xl font-bold mb-4">Preguntas frecuentes</h2>
         <dl className="space-y-4">
           <div>
@@ -201,7 +201,7 @@ export default function Soporte() {
         </dl>
       </section>
 
-      <section className="mt-16 max-w-3xl rounded-xl border border-border bg-white p-8">
+      <section className="mt-10 sm:mt-16 max-w-3xl rounded-xl border border-border bg-white p-6 sm:p-8">
         <h2 className="text-xl font-bold">Reclamaciones y quejas</h2>
         <p className="mt-4 text-sm leading-relaxed text-muted">
           Si no estás conforme con el servicio, escríbenos desde este formulario
