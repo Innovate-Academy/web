@@ -219,9 +219,3 @@ export default function Home() {
     </main>
   );
 }
-<script async src="https://www.googletagmanager.com/gtm.js?id=G-9RSQ0L39J7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
