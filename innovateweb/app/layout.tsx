@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Nueve cursos de programación y tres packs en directo por Google Meet. Grupos reducidos, proyecto final y matrícula directa online.",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.site"
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.digital"
   ),
 };
 
