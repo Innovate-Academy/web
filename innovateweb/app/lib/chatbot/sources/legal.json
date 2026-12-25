@@ -1,0 +1,84 @@
+{
+  "version": "2.0",
+  "actualizado": "2026-12-06",
+  "entradas": [
+    {
+      "id": "privacidad",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Qué hacéis con mis datos?",
+        "¿Cómo ejerzo mis derechos de privacidad?"
+      ],
+      "palabrasClave": [
+        "privacidad",
+        "datos personales",
+        "mis datos",
+        "rgpd",
+        "derechos",
+        "acceso",
+        "rectificacion",
+        "supresion",
+        "portabilidad",
+        "borrar mis datos"
+      ],
+      "enlaces": [
+        { "texto": "Política de privacidad", "href": "/privacidad" }
+      ]
+    },
+    {
+      "id": "aviso-legal",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Quién es el titular de la web?",
+        "¿Dónde está el aviso legal?"
+      ],
+      "palabrasClave": [
+        "aviso legal",
+        "titular",
+        "nif",
+        "domicilio",
+        "empresa",
+        "datos legales"
+      ],
+      "enlaces": [
+        { "texto": "Aviso legal", "href": "/aviso-legal" }
+      ]
+    },
+    {
+      "id": "newsletter",
+      "categoria": "Legal",
+      "preguntas": [
+        "¿Enviáis correos con novedades?",
+        "¿Cómo me doy de baja de los correos?"
+      ],
+      "palabrasClave": [
+        "newsletter",
+        "novedades",
+        "correos",
+        "publicidad",
+        "darme de baja",
+        "baja",
+        "spam"
+      ]
+    },
+    {
+      "id": "ubicacion",
+      "categoria": "General",
+      "preguntas": [
+        "¿Dónde estáis ubicados?",
+        "¿Sois de España?"
+      ],
+      "palabrasClave": [
+        "donde estais",
+        "ubicacion",
+        "direccion",
+        "sois de espana",
+        "pais",
+        "domicilio"
+      ],
+      "enlaces": [
+        { "texto": "Aviso legal", "href": "/aviso-legal" }
+      ]
+    }
+  ]
+}
