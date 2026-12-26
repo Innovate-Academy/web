@@ -71,11 +71,7 @@ export default function Navbar() {
   };
 
   return (
-    <header className="relative border-b border-border bg-background">
-      <div
-        aria-hidden="true"
-        className="h-[3px] w-full bg-[linear-gradient(90deg,#c72c3c_0_25%,#f6e7c9_25%_50%,#17836f_50%_75%,#e8a63a_75%_100%)] bg-[length:112px_3px]"
-      />
+    <header className="border-b border-border bg-background">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
           <LogoSanta size={40} priority />

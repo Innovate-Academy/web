@@ -1,11 +1,6 @@
 export { RamaAcebo } from "./RamaAcebo";
 export { BolaNavidad } from "./BolaNavidad";
 export { EstrellaNavidad } from "./EstrellaNavidad";
-export { BastonCaramelo } from "./BastonCaramelo";
-export { GalletaJengibre } from "./GalletaJengibre";
-export { MunecoNieve } from "./MunecoNieve";
-export { CharamicoArbol } from "./CharamicoArbol";
-export { RegaloNavidad } from "./RegaloNavidad";
 export { default as LogoSanta } from "./LogoSanta";
 export { default as DecoracionNavidad } from "./DecoracionNavidad";
 export { NAVIDAD, type TonoBola } from "./paleta";
