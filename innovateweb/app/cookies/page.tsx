@@ -10,7 +10,7 @@ import {
 export const metadata: Metadata = {
   title: "Política de cookies | Innovate Academy",
   description:
-    "Cookies y almacenamiento técnico que utiliza Innovate Academy y cómo puedes gestionarlos.",
+    "Cookies técnicas y de analítica que utiliza Innovate Academy y cómo puedes gestionarlas.",
 };
 
 export default function Cookies() {
@@ -18,7 +18,7 @@ export default function Cookies() {
     <LegalLayout
       title="Política de cookies"
       current="/cookies"
-      intro="Esta Web utiliza únicamente cookies y almacenamiento técnicos o estrictamente necesarios para funcionar. No usamos cookies de analítica, publicidad ni seguimiento."
+      intro="Esta Web utiliza cookies técnicas necesarias para funcionar y cookies de analítica de Google Analytics 4 para medir las visitas. No usamos cookies publicitarias ni píxeles de redes sociales."
     >
       <LegalSection title="1. Qué son las cookies">
         <p>
@@ -26,14 +26,13 @@ export default function Cookies() {
           visitar una web. También puede utilizarse almacenamiento local del
           navegador con finalidades técnicas similares. Algunas cookies son
           necesarias para que la web funcione; otras, como las de analítica o
-          publicidad, requieren tu consentimiento.
+          publicidad, permiten medir el uso del sitio o mostrar anuncios.
         </p>
       </LegalSection>
 
       <LegalSection title="2. Cookies que utilizamos">
         <p>
-          En la fecha de esta política, la Web solo utiliza los siguientes
-          elementos técnicos:
+          En la fecha de esta política, la Web utiliza los siguientes elementos:
         </p>
         <LegalTable
           columns={["Nombre", "Titularidad", "Finalidad", "Duración"]}
@@ -52,18 +51,35 @@ export default function Cookies() {
               "Se generan en el dominio de Google durante el proceso de inicio de sesión con Google. Son necesarias para completar el acceso y se rigen por la política de Google.",
               "Según Google",
             ],
+            [
+              <>
+                <code key="_ga" className="font-mono text-[11px] text-foreground">
+                  _ga
+                </code>
+                {" y "}
+                <code key="_ga_9RSQ0L39J7" className="font-mono text-[11px] text-foreground">
+                  _ga_9RSQ0L39J7
+                </code>
+              </>,
+              "Terceros (Google Analytics 4 mediante Google Tag Manager)",
+              "Medir el número de visitas y el uso agregado de la web (páginas vistas, dispositivo y origen aproximado de la visita).",
+              "Hasta 14 meses",
+            ],
           ]}
         />
         <p>
-          Estas cookies no requieren consentimiento conforme al artículo 22.2 de
-          la LSSI-CE, porque son estrictamente necesarias para prestar el
-          servicio que solicitas. Por eso no mostramos un banner de cookies.
+          La cookie de sesión y las cookies del inicio de sesión con Google son
+          estrictamente necesarias para prestar el servicio que solicitas y no
+          requieren consentimiento conforme al artículo 22.2 de la LSSI-CE. Las
+          cookies de analítica se cargan al iniciar la página mediante Google
+          Tag Manager (ID G-9RSQ0L39J7).
         </p>
         <LegalNote>
-          No utilizamos Google Analytics, píxeles publicitarios ni cookies de
-          redes sociales. Si en el futuro incorporamos cookies de analítica o
-          publicidad, pediremos tu consentimiento antes de instalarlas y
-          actualizaremos esta página.
+          No utilizamos cookies publicitarias ni píxeles de redes sociales.
+          Puedes bloquear o eliminar las cookies de analítica desde tu navegador
+          sin perder el acceso al panel. Si en el futuro incorporamos cookies
+          publicitarias, actualizaremos esta página y pediremos tu consentimiento
+          antes de instalarlas.
         </LegalNote>
       </LegalSection>
 
@@ -96,7 +112,9 @@ export default function Cookies() {
         />
         <p>
           También puedes cerrar sesión desde la Web para eliminar la cookie de
-          sesión y volver a iniciarla cuando quieras.
+          sesión y volver a iniciarla cuando quieras. Para impedir la medición
+          con Google Analytics, puedes instalar el complemento de exclusión de
+          Google Analytics o bloquear las cookies de analítica en tu navegador.
         </p>
       </LegalSection>
 

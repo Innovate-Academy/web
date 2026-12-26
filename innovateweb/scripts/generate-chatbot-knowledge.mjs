@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = join(ROOT, "app", "lib", "chatbot", "data");
 const SOURCES_DIR = join(ROOT, "app", "lib", "chatbot", "sources");
+const SEED_CATALOG_PATH = join(ROOT, "app", "lib", "seed-catalog.json");
 const CHECK_ONLY = process.argv.includes("--check");
 const VERSION = "2.0";
 const HOY = new Date().toISOString().slice(0, 10);
@@ -43,13 +44,6 @@ function cargarEnv(nombre) {
 cargarEnv(".env.local");
 cargarEnv(".env.production");
 cargarEnv(".env");
-
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() ||
-  "https://eorctlkxihvxynooadfg.supabase.co";
-const SUPABASE_KEY =
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() ||
-  "sb_publishable_TDXWsduFZhO_pEFinzozLg_u5_pqbJc";
 
 function fail(mensaje) {
   console.error(`\n[chatbot] ERROR: ${mensaje}\n`);
@@ -130,6 +124,43 @@ function enumerar(items) {
   return `${limpios.slice(0, -1).join(", ")} y ${limpios[limpios.length - 1]}`;
 }
 
+const MESES = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+
+function fechaLarga(isoDate, timeZone = "Europe/Madrid") {
+  const fecha = new Date(isoDate);
+
+  if (Number.isNaN(fecha.getTime())) return isoDate;
+
+  const partes = new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .formatToParts(fecha)
+    .reduce((acc, parte) => {
+      if (parte.type !== "literal") acc[parte.type] = parte.value;
+      return acc;
+    }, {});
+
+  return `${Number(partes.day)} de ${MESES[Number(partes.month) - 1]} de ${
+    partes.year
+  }`;
+}
+
 function validarEntrada(
   entrada,
   origen,
@@ -200,30 +231,59 @@ function validarArchivoConocimiento(archivo, etiqueta, opciones) {
   return archivo;
 }
 
+function canCohortEnroll(cohort, now) {
+  if (!cohort) return { canEnroll: false, reason: "closed" };
+  if (cohort.status === "completa") return { canEnroll: false, reason: "full" };
+
+  if (
+    cohort.status === "en_curso" ||
+    cohort.status === "finalizada" ||
+    new Date(cohort.start_date).getTime() <= now.getTime()
+  ) {
+    return { canEnroll: false, reason: "started" };
+  }
+
+  if (
+    cohort.status !== "abierta" ||
+    (cohort.enrollment_close_at &&
+      new Date(cohort.enrollment_close_at).getTime() <= now.getTime())
+  ) {
+    return { canEnroll: false, reason: "closed" };
+  }
+
+  const plazasLibres = Math.max(
+    0,
+    cohort.max_capacity - cohort.seats_confirmed - cohort.seats_reserved
+  );
+
+  if (plazasLibres <= 0) return { canEnroll: false, reason: "full" };
+
+  return { canEnroll: true, reason: "ok" };
+}
+
 function validarCurso(fila, indice) {
   const id = Number(fila?.id);
   const slug = String(fila?.slug ?? "").trim();
-  const nombre = String(fila?.nombre ?? "").trim();
-  const descripcion = String(fila?.descripcion ?? "").trim();
-  const resultado = String(fila?.resultado ?? "").trim();
-  const duracion = Number(fila?.duracion_meses);
-  const precio = Number(fila?.precio);
-  const orden = Number(fila?.orden ?? indice + 1);
-  const dispo = fila?.dispo === true;
-  const programas = Array.isArray(fila?.programas)
-    ? fila.programas.map((programa) => String(programa).trim()).filter(Boolean)
+  const nombre = String(fila?.title ?? "").trim();
+  const descripcion = String(fila?.short_description ?? "").trim();
+  const duracion = Number(fila?.duration_months);
+  const precioCents = Number(fila?.price_cents);
+  const orden = Number(fila?.sort_order ?? indice + 1);
+  const estado = String(fila?.status ?? "").trim();
+  const herramientas = Array.isArray(fila?.tools)
+    ? fila.tools.map((tool) => String(tool).trim()).filter(Boolean)
     : null;
   const errores = [];
 
   if (!Number.isInteger(id) || id <= 0) errores.push("id");
   if (!/^[a-z0-9-]+$/.test(slug)) errores.push("slug");
-  if (!nombre) errores.push("nombre");
-  if (!descripcion) errores.push("descripcion");
-  if (!resultado) errores.push("resultado");
-  if (!Number.isInteger(duracion) || duracion <= 0) errores.push("duracion_meses");
-  if (!Number.isFinite(precio) || precio < 0) errores.push("precio");
-  if (!Number.isFinite(orden)) errores.push("orden");
-  if (programas === null) errores.push("programas");
+  if (!nombre) errores.push("title");
+  if (!descripcion) errores.push("short_description");
+  if (!Number.isInteger(duracion) || duracion <= 0) errores.push("duration_months");
+  if (!Number.isInteger(precioCents) || precioCents < 0) errores.push("price_cents");
+  if (!Number.isFinite(orden)) errores.push("sort_order");
+  if (!estado) errores.push("status");
+  if (herramientas === null) errores.push("tools");
 
   if (errores.length > 0) {
     fail(
@@ -234,70 +294,39 @@ function validarCurso(fila, indice) {
   }
 
   return {
+    ...fila,
     id,
     slug,
     nombre,
     descripcion,
-    resultado,
     duracion,
-    precio,
+    precioCents,
     orden,
-    dispo,
-    programas,
+    estado,
+    programas: herramientas,
+    is_pack: Boolean(fila.is_pack),
+    pack_course_slugs: Array.isArray(fila.pack_course_slugs)
+      ? fila.pack_course_slugs
+      : [],
   };
 }
 
-async function cargarCursos() {
-  const endpoint = new URL("/rest/v1/cursos", SUPABASE_URL);
+function cargarCursos() {
+  const catalogo = leerJson(SEED_CATALOG_PATH, "app/lib/seed-catalog.json");
 
-  endpoint.searchParams.set(
-    "select",
-    "id,slug,nombre,descripcion,duracion_meses,precio,resultado,programas,orden,profe_id,dispo,estado"
-  );
-  endpoint.searchParams.set("order", "orden.asc");
-
-  let respuesta;
-
-  try {
-    respuesta = await fetch(endpoint, {
-      headers: {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        Accept: "application/json",
-      },
-      signal: AbortSignal.timeout(20_000),
-    });
-  } catch (error) {
-    fail(
-      `No se pudo conectar con Supabase (${endpoint.origin}): ${error.message}`
-    );
+  if (!Array.isArray(catalogo?.courses)) {
+    fail("seed-catalog.json no contiene una lista «courses».");
   }
 
-  if (!respuesta.ok) {
-    const detalle = await respuesta.text().catch(() => "");
-    fail(
-      `Supabase respondió ${respuesta.status} al leer «cursos». ${detalle.slice(
-        0,
-        300
-      )}`
-    );
+  if (!Array.isArray(catalogo?.cohorts)) {
+    fail("seed-catalog.json no contiene una lista «cohorts».");
   }
 
-  const filas = await respuesta.json().catch(() => null);
-
-  if (!Array.isArray(filas)) {
-    fail(
-      "Supabase no devolvió una lista de cursos. Revisa la tabla «cursos» y sus permisos de lectura."
-    );
-  }
-
-  if (filas.length === 0) {
-    console.warn(
-      "[chatbot] AVISO: Supabase no tiene cursos; el catálogo del chatbot aparecerá vacío."
-    );
-  }
-
-  const cursos = filas.map(validarCurso).sort((a, b) => a.orden - b.orden);
+  const now = new Date();
+  const cursos = catalogo.courses
+    .map(validarCurso)
+    .filter((curso) => curso.estado === "publicado")
+    .sort((a, b) => a.orden - b.orden);
 
   for (const campo of ["id", "slug"]) {
     const valores = new Set();
@@ -311,100 +340,89 @@ async function cargarCursos() {
     }
   }
 
-  const nombresVistos = new Set();
+  const slugs = new Set(cursos.map((curso) => curso.slug));
 
   for (const curso of cursos) {
-    if (nombresVistos.has(curso.nombre)) {
-      console.warn(
-        `[chatbot] AVISO: hay más de un curso llamado «${curso.nombre}»; revisa el catálogo.`
-      );
+    if (curso.is_pack) {
+      for (const slugIncluido of curso.pack_course_slugs) {
+        if (!slugs.has(slugIncluido)) {
+          fail(
+            `El pack «${curso.slug}» incluye un curso inexistente: «${slugIncluido}».`
+          );
+        }
+      }
+    }
+  }
+
+  const cohortsByCourse = new Map();
+  const cohortIds = new Set();
+
+  for (const cohort of catalogo.cohorts) {
+    if (!cohort || typeof cohort.id !== "string" || !cohort.id) {
+      fail("Hay una cohorte sin id en seed-catalog.json.");
     }
 
-    nombresVistos.add(curso.nombre);
+    if (cohortIds.has(cohort.id)) {
+      fail(`Hay dos cohortes con el mismo id: ${cohort.id}.`);
+    }
+
+    cohortIds.add(cohort.id);
+
+    const lista = cohortsByCourse.get(cohort.course_id) ?? [];
+    lista.push(cohort);
+    cohortsByCourse.set(cohort.course_id, lista);
   }
 
-  return cursos;
-}
-
-function notaHtmlCss(notas) {
-  const nota = notas?.["html-css"];
-
-  if (!nota) {
-    console.warn(
-      "[chatbot] AVISO: no hay nota de pago de HTML / CSS; se omite esa entrada."
+  const resultado = cursos.map((curso) => {
+    const cohorts = (cohortsByCourse.get(curso.id) ?? []).sort(
+      (a, b) => new Date(a.start_date).getTime() - new Date(b.start_date).getTime()
     );
-    return null;
+    const nextCohort =
+      cohorts.find((cohort) => canCohortEnroll(cohort, now).canEnroll) ??
+      cohorts[0] ??
+      null;
+    const dispo = nextCohort
+      ? canCohortEnroll(nextCohort, now).canEnroll
+      : false;
+    const precioCents = nextCohort?.final_price_cents ?? curso.precioCents;
+
+    return {
+      ...curso,
+      cohorts,
+      nextCohort,
+      dispo,
+      precioCents,
+      precio: precioCents / 100,
+    };
+  });
+
+  if (resultado.length === 0) {
+    fail("seed-catalog.json no tiene cursos publicados.");
   }
 
-  if (
-    !nota.pago ||
-    !Number.isInteger(nota.pago.mensualidades) ||
-    nota.pago.mensualidades <= 0 ||
-    !Number.isFinite(nota.pago.importeMensual) ||
-    nota.pago.importeMensual < 0 ||
-    !Number.isFinite(nota.pago.precioCompleto) ||
-    nota.pago.precioCompleto < 0 ||
-    !Number.isFinite(nota.pago.descuentoPct) ||
-    nota.pago.descuentoPct < 0 ||
-    nota.pago.descuentoPct > 100
-  ) {
-    console.warn(
-      "[chatbot] AVISO: la nota de pago de HTML / CSS está incompleta; se omite esa entrada."
-    );
-    return null;
-  }
-
-  if (
-    !Array.isArray(nota.preguntas) ||
-    nota.preguntas.length === 0 ||
-    !Array.isArray(nota.palabrasClave) ||
-    nota.palabrasClave.length === 0
-  ) {
-    console.warn(
-      "[chatbot] AVISO: la nota de HTML / CSS no tiene preguntas o palabras clave; se omite esa entrada."
-    );
-    return null;
-  }
-
-  return nota;
-}
-
-function validarPagoHtmlCss(curso, nota) {
-  const totalMensual = nota.pago.importeMensual * nota.pago.mensualidades;
-  const precioFinal =
-    nota.pago.precioCompleto * (1 - nota.pago.descuentoPct / 100);
-
-  if (Math.abs(totalMensual - nota.pago.precioCompleto) > 0.01) {
-    console.warn(
-      `[chatbot] AVISO: el plan de HTML / CSS no cuadra (${nota.pago.mensualidades} × ${euro(
-        nota.pago.importeMensual
-      )} no son ${euro(nota.pago.precioCompleto)}); se omite la entrada del plan de pago.`
-    );
-    return false;
-  }
-
-  if (Math.abs(precioFinal - curso.precio) > 0.01) {
-    console.warn(
-      `[chatbot] AVISO: el precio de HTML / CSS en Supabase (${euro(
-        curso.precio
-      )}) no coincide con el plan estático (${euro(
-        precioFinal
-      )}); se omite la entrada del plan de pago.`
-    );
-    return false;
-  }
-
-  return true;
+  return resultado;
 }
 
 function entradaCatalogo(cursos) {
-  const cuantos = cursos.length === 1 ? "1 curso" : `${cursos.length} cursos`;
-  const lineas = cursos.map(
+  const base = cursos.filter((curso) => !curso.is_pack);
+  const packs = cursos.filter((curso) => curso.is_pack);
+  const cuantos = `${base.length} ${base.length === 1 ? "curso" : "cursos"}${
+    packs.length > 0
+      ? ` y ${packs.length} ${packs.length === 1 ? "pack" : "packs"}`
+      : ""
+  }`;
+  const lineas = base.map(
     (curso) =>
       `• ${curso.nombre} (${curso.duracion} meses) — ${
         curso.dispo ? "disponible" : "no disponible ahora"
       }.`
   );
+  const lineaPacks =
+    packs.length > 0
+      ? `\nPacks con un 15 % de ahorro: ${enumerar(
+          packs.map((pack) => pack.nombre)
+        )}.`
+      : "";
 
   return {
     id: "catalogo-cursos",
@@ -414,12 +432,9 @@ function entradaCatalogo(cursos) {
       "¿Cuál es el catálogo de cursos?",
       "¿Qué puedo estudiar?",
     ],
-    respuesta:
-      cursos.length === 0
-        ? "Ahora mismo no hay cursos publicados en el catálogo. Escríbenos a soporte y te avisamos cuando se abran nuevas plazas."
-        : `Tenemos ${cuantos}:\n${lineas.join(
-            "\n"
-          )}\nLa disponibilidad y el precio exacto se muestran en cada ficha de «Cursos».`,
+    respuesta: `Tenemos ${cuantos}:\n${lineas.join(
+      "\n"
+    )}${lineaPacks}\nLa disponibilidad, el próximo inicio y el precio exacto se muestran en cada ficha de «Cursos».`,
     palabrasClave: [
       "que cursos teneis",
       "catalogo",
@@ -434,30 +449,38 @@ function entradaCatalogo(cursos) {
   };
 }
 
-function entradaPreciosGenerales(cursos, nota) {
+function entradaPreciosGenerales(cursos) {
   const disponibles = cursos.filter((curso) => curso.dispo);
-  const lineas = disponibles.map((curso) => {
-    const extra =
-      curso.slug === "html-css" && nota
-        ? `; también en ${nota.pago.mensualidades} mensualidades de ${euro(
-            nota.pago.importeMensual
-          )}`
-        : "";
+  const base = disponibles.filter((curso) => !curso.is_pack);
+  const packs = disponibles.filter((curso) => curso.is_pack);
+  const lineasBase = base.map(
+    (curso) =>
+      `• ${curso.nombre}: ${euro(curso.precio)} (${curso.duracion} meses).`
+  );
+  const lineasPacks = packs.map(
+    (pack) =>
+      `• ${pack.nombre}: ${euro(pack.precio)} (${pack.duracion} meses acumulados).`
+  );
+  const bloques = [];
+  if (lineasBase.length > 0) {
+    bloques.push(lineasBase.join("\n"));
+  }
+  if (lineasPacks.length > 0) {
+    bloques.push(`Packs con un 15 % de ahorro:\n${lineasPacks.join("\n")}`);
+  }
 
-    return `• ${curso.nombre}: ${euro(curso.precio)} (${curso.duracion} meses${extra}).`;
-  });
   const resto =
     disponibles.length === cursos.length
-      ? "Todos los cursos tienen matrícula abierta."
+      ? "Todos los cursos y packs tienen matrícula abierta."
       : disponibles.length === 0
-        ? "Ahora mismo no hay cursos con matrícula abierta."
-        : "Los demás cursos no tienen matrícula abierta en este momento.";
+        ? "Ahora mismo no hay cursos ni packs con matrícula abierta."
+        : "Los demás cursos y packs no tienen matrícula abierta en este momento.";
   const respuesta =
     disponibles.length === 0
-      ? `Cada ficha muestra el precio final con impuestos incluidos. ${resto} Los importes en dólares y pesos mexicanos que aparecen en algunas fichas son orientativos y dependen del cambio.`
-      : `Cada ficha muestra el precio final con impuestos incluidos. Ahora mismo hay matrícula abierta en:\n${lineas.join(
+      ? `Cada ficha muestra el precio final con impuestos incluidos. ${resto} El pago es único por curso completo o pack a través de Stripe Checkout.`
+      : `Precios de curso completo o pack, impuestos incluidos:\n${bloques.join(
           "\n"
-        )}\n${resto} Los importes en dólares y pesos mexicanos que aparecen en algunas fichas son orientativos y dependen del cambio.`;
+        )}\n${resto} El pago es único por curso completo o pack a través de Stripe Checkout.`;
 
   return {
     id: "precios-generales",
@@ -483,94 +506,153 @@ function entradaPreciosGenerales(cursos, nota) {
   };
 }
 
-function entradaPrecioHtmlCss(curso, nota) {
-  const totalMensual = nota.pago.importeMensual * nota.pago.mensualidades;
-  const precioFinal =
-    nota.pago.precioCompleto * (1 - nota.pago.descuentoPct / 100);
+function entradaPrecioHtmlCss(curso) {
+  const disponibilidad = curso.dispo
+    ? "Tiene matrícula abierta."
+    : "Ahora mismo no tiene matrícula abierta; consulta la ficha.";
+  const inicio =
+    curso.nextCohort && curso.nextCohort.start_date
+      ? ` Próximo inicio: ${fechaLarga(
+          curso.nextCohort.start_date,
+          curso.nextCohort.timezone
+        )}.`
+      : "";
 
   return {
     id: "precio-html-css",
     categoria: "Cursos",
-    preguntas: nota.preguntas,
+    preguntas: [
+      "¿Cuánto cuesta HTML / CSS?",
+      "¿Precio del curso de HTML y CSS?",
+    ],
     respuesta: `El curso de ${curso.nombre} dura ${curso.duracion} meses y cuesta ${euro(
       curso.precio
-    )} (impuestos incluidos). Tiene dos opciones:\n• Pago mensual: ${euro(
-      nota.pago.importeMensual
-    )} al mes durante ${nota.pago.mensualidades} meses (${euro(
-      totalMensual
-    )} en total, sin descuento).\n• Pago completo: ${euro(
-      nota.pago.precioCompleto
-    )} con un ${nota.pago.descuentoPct} % de descuento, es decir, ${euro(
-      precioFinal
-    )}.\nLos importes en USD y MXN de la ficha son orientativos. Incluye clases en directo, seguimiento, proyecto final y certificado propio.`,
-    palabrasClave: nota.palabrasClave,
-    enlaces: nota.enlaces ?? [],
+    )} (impuestos incluidos). El pago es único por el curso completo a través de Stripe Checkout.${inicio} ${disponibilidad} Incluye clases en directo por Google Meet, seguimiento, proyecto final y certificado propio (no es un título oficial).`,
+    palabrasClave: [
+      "cuanto cuesta html",
+      "cuanto cuesta css",
+      "cuanto cuesta html css",
+      "precio html",
+      "precio css",
+      "precio html css",
+      "html css precio",
+    ],
+    enlaces: [{ texto: "Ver ficha de HTML / CSS", href: `/curso?c=${curso.slug}` }],
   };
 }
 
-function entradaPreciosPorCurso(cursos, nota) {
+function entradaPreciosPorCurso(cursos) {
   const lineas = cursos.map((curso) => {
-    const precio =
-      curso.slug === "html-css" && nota
-        ? `${euro(curso.precio)} al completo o ${nota.pago.mensualidades} mensualidades de ${euro(
-            nota.pago.importeMensual
-          )}`
-        : euro(curso.precio);
+    const duracion = curso.is_pack
+      ? `${curso.duracion} meses acumulados`
+      : `${curso.duracion} meses`;
 
-    return `• ${curso.nombre}: ${precio} · ${curso.duracion} meses · ${
+    return `• ${curso.nombre}: ${euro(curso.precio)} · ${duracion} · ${
       curso.dispo ? "disponible" : "no disponible"
     }.`;
   });
-  const disponibles = cursos.filter((curso) => curso.dispo).map((curso) => curso.nombre);
+  const disponibles = cursos
+    .filter((curso) => curso.dispo)
+    .map((curso) => curso.nombre);
   const resumen =
-    cursos.length === 0
-      ? "Ahora mismo no hay cursos publicados en el catálogo."
-      : disponibles.length === cursos.length
-        ? "Todos los cursos tienen matrícula abierta ahora mismo."
-        : disponibles.length === 0
-          ? "Ahora mismo no hay matrícula abierta."
-          : `Solo ${enumerar(disponibles)} ${
-              disponibles.length === 1 ? "tiene" : "tienen"
-            } matrícula abierta ahora mismo.`;
+    disponibles.length === cursos.length
+      ? "Todos los cursos y packs tienen matrícula abierta ahora mismo."
+      : disponibles.length === 0
+        ? "Ahora mismo no hay matrícula abierta."
+        : `Solo ${enumerar(disponibles)} ${
+            disponibles.length === 1 ? "tiene" : "tienen"
+          } matrícula abierta ahora mismo.`;
+
+  const preguntas = [
+    "¿Cuánto cuesta cada curso?",
+    ...cursos
+      .filter((curso) => curso.slug !== "html-css")
+      .map((curso) => `¿Precio de ${curso.nombre}?`),
+  ];
+  const palabrasClave = [
+    "precio por curso",
+    "precio de los cursos",
+    "precio de cada curso",
+    ...cursos
+      .filter((curso) => curso.slug !== "html-css")
+      .flatMap((curso) => {
+        const nombre = curso.nombre.toLowerCase();
+        return [`precio ${nombre}`, `cuanto cuesta ${nombre}`];
+      }),
+  ];
 
   return {
     id: "precios-por-curso",
     categoria: "Cursos",
-    preguntas: [
-      "¿Cuánto cuesta cada curso?",
-      "¿Precio de Python?",
-      "¿Precio de Java?",
-      "¿Precio de SQL?",
-      "¿Precio de Lua?",
-      "¿Precio de C++?",
-      "¿Precio de C#?",
-      "¿Precio de Fundamentos de Programación?",
-      "¿Precio de JavaScript?",
-    ],
-    respuesta: `Precios que muestra el catálogo (curso completo, impuestos incluidos):\n${lineas.join(
+    preguntas: [...new Set(preguntas)],
+    respuesta: `Precios que muestra el catálogo (pago único, impuestos incluidos):\n${lineas.join(
       "\n"
     )}\n${resumen}`,
-    palabrasClave: [
-      "precio python",
-      "cuanto cuesta python",
-      "precio java",
-      "cuanto cuesta java",
-      "precio sql",
-      "cuanto cuesta sql",
-      "precio lua",
-      "cuanto cuesta lua",
-      "precio c++",
-      "cuanto cuesta c++",
-      "precio c#",
-      "cuanto cuesta c#",
-      "precio fundamentos",
-      "cuanto cuesta fundamentos",
-      "precio javascript",
-      "cuanto cuesta javascript",
-      "precio por curso",
-      "precio de los cursos",
-    ],
+    palabrasClave: [...new Set(palabrasClave)],
     enlaces: [{ texto: "Ver precios en el catálogo", href: "/cursos" }],
+  };
+}
+
+function entradaPacks(cursos) {
+  const packs = cursos.filter((curso) => curso.is_pack);
+
+  if (packs.length === 0) {
+    return {
+      id: "packs",
+      categoria: "Cursos",
+      preguntas: [
+        "¿Qué packs tenéis?",
+        "¿Hay descuento por varios cursos?",
+        "¿Cómo funcionan los packs?",
+      ],
+      respuesta:
+        "Ahora mismo no hay packs publicados en el catálogo. Puedes consultar los cursos disponibles en «Cursos».",
+      palabrasClave: [
+        "packs",
+        "pack",
+        "descuento por varios cursos",
+        "web starter",
+        "backend starter",
+        "creador de juegos",
+        "ahorro",
+        "varios cursos",
+      ],
+      enlaces: [{ texto: "Ver cursos", href: "/cursos" }],
+    };
+  }
+
+  const descuento = packs[0].pack_discount_pct ?? 15;
+  const lineas = packs.map((pack) => {
+    const incluidos = pack.pack_course_slugs
+      .map((slug) => cursos.find((curso) => curso.slug === slug)?.nombre ?? slug)
+      .join(" + ");
+
+    return `• ${pack.nombre}: ${incluidos} — ${euro(pack.precio)} (${pack.duracion} meses acumulados, ${pack.pack_discount_pct} % de ahorro).`;
+  });
+
+  return {
+    id: "packs",
+    categoria: "Cursos",
+    preguntas: [
+      "¿Qué packs tenéis?",
+      "¿Hay descuento por varios cursos?",
+      "¿Cómo funcionan los packs?",
+    ],
+    respuesta: `Hay ${packs.length} packs con un ${descuento} % de ahorro sobre los cursos incluidos:\n${lineas.join(
+      "\n"
+    )}\nEl pago es único por el pack completo a través de Stripe Checkout. Al matricularte se genera una matrícula independiente por cada curso incluido, con su propia cohorte y su propio acceso en «Mi Curso».`,
+    palabrasClave: [
+      "packs",
+      "pack",
+      "descuento",
+      "descuento por varios cursos",
+      "web starter",
+      "backend starter",
+      "creador de juegos",
+      "ahorro",
+      "varios cursos",
+    ],
+    enlaces: [{ texto: "Ver packs en el catálogo", href: "/cursos" }],
   };
 }
 
@@ -579,23 +661,23 @@ function entradaDuracion(cursos) {
 
   for (const curso of cursos) {
     const nombres = grupos.get(curso.duracion) ?? [];
-    nombres.push(curso.nombre);
+    nombres.push(
+      curso.is_pack ? `${curso.nombre} (pack, acumulados)` : curso.nombre
+    );
     grupos.set(curso.duracion, nombres);
   }
 
   const lineas = [...grupos.entries()]
     .sort(([a], [b]) => a - b)
     .map(([meses, nombres]) => `• ${meses} meses: ${enumerar(nombres)}.`);
-  const detalle =
-    lineas.length > 0
-      ? lineas.join("\n")
-      : "Ahora mismo no hay cursos publicados en el catálogo.";
 
   return {
     id: "duracion-cursos",
     categoria: "Cursos",
     preguntas: ["¿Cuánto duran los cursos?", "¿Cuántos meses son?"],
-    respuesta: `La duración depende del curso:\n${detalle}\nCada curso tiene dos sesiones por semana y termina con un proyecto final.`,
+    respuesta: `La duración depende del curso:\n${lineas.join(
+      "\n"
+    )}\nCada curso tiene dos sesiones por semana y termina con un proyecto final. Los packs acumulan la duración de sus cursos incluidos.`,
     palabrasClave: [
       "cuanto duran",
       "cuanto dura",
@@ -643,22 +725,60 @@ function entradaMaterial(cursos) {
 }
 
 function entradaDisponibilidad(cursos) {
-  const disponibles = cursos.filter((curso) => curso.dispo).map((curso) => curso.nombre);
-  const cerrados = cursos.filter((curso) => !curso.dispo).map((curso) => curso.nombre);
+  const disponibles = cursos.filter((curso) => curso.dispo);
+  const cerrados = cursos.filter((curso) => !curso.dispo);
+  const nombresDisponibles = disponibles.map((curso) => curso.nombre);
+  const nombresCerrados = cerrados.map((curso) => curso.nombre);
+  const cohortes = disponibles
+    .map((curso) => curso.nextCohort)
+    .filter(Boolean);
+  const fechas = [
+    ...new Set(cohortes.map((cohorte) => cohorte.start_date).filter(Boolean)),
+  ].sort((a, b) => new Date(a).getTime() - new Date(b).getTime());
+  const horarios = [
+    ...new Set(
+      cohortes.map((cohorte) => cohorte.schedule_text).filter(Boolean)
+    ),
+  ];
+  const zonas = [
+    ...new Set(cohortes.map((cohorte) => cohorte.timezone).filter(Boolean)),
+  ];
+  const primeraFecha = fechas[0]
+    ? fechaLarga(fechas[0], zonas[0] ?? "Europe/Madrid")
+    : "";
+  const ultimaFecha = fechas.at(-1)
+    ? fechaLarga(fechas.at(-1), zonas[0] ?? "Europe/Madrid")
+    : "";
+  const rangoFechas =
+    fechas.length === 0
+      ? ""
+      : fechas.length === 1
+        ? `Próximo inicio: ${primeraFecha}.`
+        : `Próximos inicios: del ${primeraFecha} al ${ultimaFecha}.`;
+  const detalleHorario =
+    horarios.length > 0
+      ? ` Horario de las cohortes: ${enumerar(horarios)}${
+          zonas.length > 0 ? ` (${enumerar(zonas)})` : ""
+        }.`
+      : "";
 
   let respuesta;
 
   if (disponibles.length === 0) {
     respuesta =
-      "Ahora mismo no hay cursos con matrícula abierta; todos aparecen como «No disponible» hasta que se abra una nueva cohorte. Las fechas de inicio se confirman en la ficha y por correo. Si te interesa un curso cerrado, escríbenos y te avisamos cuando haya plazas.";
+      "Ahora mismo no hay cursos ni packs con matrícula abierta; las fichas muestran «Avísame de la próxima» hasta que se abra una nueva cohorte. Si te interesa un curso cerrado, escríbenos y te avisamos cuando haya plazas.";
   } else if (cerrados.length === 0) {
-    respuesta = `Ahora mismo todos los cursos tienen matrícula abierta: ${enumerar(
-      disponibles
-    )}. Las fechas de inicio se confirman en la ficha y por correo.`;
+    respuesta = `Ahora mismo todos los cursos y packs tienen matrícula abierta: ${enumerar(
+      nombresDisponibles
+    )}. ${rangoFechas}${detalleHorario} La plaza se confirma al instante cuando Stripe verifica el pago.`;
   } else {
-    respuesta = `Ahora mismo aparecen como disponibles ${enumerar(
-      disponibles
-    )}; el resto se muestra como «No disponible» hasta que se abra una nueva cohorte. Las fechas de inicio se confirman en la ficha y por correo. Si te interesa un curso cerrado, escríbenos y te avisamos cuando haya plazas.`;
+    respuesta = `Ahora mismo tienen matrícula abierta ${enumerar(
+      nombresDisponibles
+    )}; ${enumerar(
+      nombresCerrados
+    )} no ${
+      nombresCerrados.length === 1 ? "tiene" : "tienen"
+    } plazas disponibles ahora mismo. ${rangoFechas}${detalleHorario} Si te interesa un curso cerrado, escríbenos y te avisamos cuando haya plazas.`;
   }
 
   return {
@@ -669,7 +789,7 @@ function entradaDisponibilidad(cursos) {
       "¿Hay plazas disponibles?",
       "¿Por qué mi curso no está disponible?",
     ],
-    respuesta,
+    respuesta: respuesta.replace(/\s+/g, " ").trim(),
     palabrasClave: [
       "cuando empieza",
       "proxima cohorte",
@@ -682,7 +802,7 @@ function entradaDisponibilidad(cursos) {
     ],
     enlaces: [
       { texto: "Ver disponibilidad", href: "/cursos" },
-      { texto: "Avisadme", href: "/soporte" },
+      { texto: "Escribir a soporte", href: "/soporte" },
     ],
   };
 }
@@ -761,7 +881,7 @@ function generarLegal(info) {
     { permitirSinRespuesta: true }
   );
   const respuestas = {
-    privacidad: `Usamos tus datos para gestionar la inscripción y el curso, facturación, soporte, candidaturas y, solo si lo autorizas, novedades. Para gestionarlo usamos Google Sheets y Gmail. Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${info.emailPrivacidad}. No hay delegado de protección de datos.`,
+    privacidad: `Usamos tus datos para gestionar la inscripción y el curso, facturación, soporte, candidaturas y, solo si lo autorizas, novedades. Para el acceso, las clases, las comunicaciones y la gestión usamos Google (Google Sign-In, Gmail, Google Meet, Google Sheets/Apps Script, Google Analytics 4 y Google Tag Manager), Supabase y Vercel; el pago con tarjeta se procesa en Stripe Checkout y no almacenamos datos de tarjeta. Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a ${info.emailPrivacidad}. No hay delegado de protección de datos.`,
     "aviso-legal": respuestaAvisoLegal(info),
     newsletter: `Solo enviamos novedades si das tu consentimiento, y puedes retirarlo cuando quieras. Para darte de baja, usa el enlace del propio correo o escríbenos a ${info.emailPrivacidad}.`,
     ubicacion: respuestaUbicacion(info),
@@ -790,6 +910,7 @@ function validarCobertura(cursos, entradas) {
   const catalogo = porId.get("catalogo-cursos");
   const precios = porId.get("precios-generales");
   const preciosPorCurso = porId.get("precios-por-curso");
+  const packs = porId.get("packs");
   const duracion = porId.get("duracion-cursos");
   const disponibilidad = porId.get("disponibilidad-cursos");
   const material = porId.get("material-necesario");
@@ -798,6 +919,7 @@ function validarCobertura(cursos, entradas) {
     catalogo,
     precios,
     preciosPorCurso,
+    packs,
     duracion,
     disponibilidad,
     material,
@@ -831,11 +953,39 @@ function validarCobertura(cursos, entradas) {
     if (curso.dispo && !disponibilidad.respuesta.includes(curso.nombre)) {
       fail(`La disponibilidad no incluye el curso abierto «${curso.nombre}».`);
     }
+
+    if (curso.is_pack) {
+      if (!packs.respuesta.includes(curso.nombre)) {
+        fail(`La entrada de packs no incluye «${curso.nombre}».`);
+      }
+
+      if (!packs.respuesta.includes(euro(curso.precio))) {
+        fail(`La entrada de packs no incluye el importe de «${curso.nombre}».`);
+      }
+    }
   }
 
   for (const herramienta of new Set(cursos.flatMap((curso) => curso.programas))) {
     if (!material.respuesta.includes(herramienta)) {
       fail(`El material necesario no incluye la herramienta «${herramienta}».`);
+    }
+  }
+
+  const htmlCss = cursos.find((curso) => curso.slug === "html-css");
+
+  if (htmlCss) {
+    const entradaHtmlCss = porId.get("precio-html-css");
+
+    if (!entradaHtmlCss) {
+      fail("Falta la entrada de precio de HTML / CSS.");
+    }
+
+    if (!entradaHtmlCss.respuesta.includes(euro(htmlCss.precio))) {
+      fail("La entrada de HTML / CSS no incluye su precio actual.");
+    }
+
+    if (!entradaHtmlCss.respuesta.includes(`${htmlCss.duracion} meses`)) {
+      fail("La entrada de HTML / CSS no incluye su duración actual.");
     }
   }
 }
@@ -856,25 +1006,12 @@ function validarIds(archivos) {
   return vistos.size;
 }
 
-async function main() {
-  const cursos = await cargarCursos();
+function main() {
+  const cursos = cargarCursos();
   const fuentesCursos = leerJson(
     join(SOURCES_DIR, "cursos-estaticos.json"),
     "sources/cursos-estaticos.json"
   );
-  const nota = notaHtmlCss(fuentesCursos.notas);
-  const cursoHtmlCss = cursos.find((curso) => curso.slug === "html-css");
-  const notaValida =
-    cursoHtmlCss && nota && validarPagoHtmlCss(cursoHtmlCss, nota) ? nota : null;
-
-  for (const slug of Object.keys(fuentesCursos.notas ?? {})) {
-    if (!cursos.some((curso) => curso.slug === slug)) {
-      console.warn(
-        `[chatbot] AVISO: la nota de «${slug}» no corresponde a ningún curso de Supabase; se ignora.`
-      );
-    }
-  }
-
   const estaticas = new Map();
 
   for (const entrada of fuentesCursos.entradas ?? []) {
@@ -898,7 +1035,6 @@ async function main() {
   }
 
   const idsEstaticos = [
-    "packs",
     "niveles-requisitos",
     "certificado",
     "grupos-plazas",
@@ -919,14 +1055,13 @@ async function main() {
     }
   }
 
+  const cursoHtmlCss = cursos.find((curso) => curso.slug === "html-css");
   const entradasCursos = [
     entradaCatalogo(cursos),
-    entradaPreciosGenerales(cursos, notaValida),
-    ...(cursoHtmlCss && notaValida
-      ? [entradaPrecioHtmlCss(cursoHtmlCss, notaValida)]
-      : []),
-    entradaPreciosPorCurso(cursos, notaValida),
-    estatica("packs"),
+    entradaPreciosGenerales(cursos),
+    ...(cursoHtmlCss ? [entradaPrecioHtmlCss(cursoHtmlCss)] : []),
+    entradaPreciosPorCurso(cursos),
+    entradaPacks(cursos),
     entradaDuracion(cursos),
     estatica("niveles-requisitos"),
     estatica("certificado"),
@@ -972,7 +1107,7 @@ async function main() {
   escribirJson(join(DATA_DIR, "legal.json"), archivoLegal);
 
   console.log(
-    `[chatbot] ${cursos.length} cursos leídos de Supabase; ${entradasCursos.length} entradas de cursos y ${archivoLegal.entradas.length} legales.`
+    `[chatbot] ${cursos.length} cursos y packs leídos de seed-catalog.json; ${entradasCursos.length} entradas de cursos y ${archivoLegal.entradas.length} legales.`
   );
   console.log(
     `[chatbot] Validación correcta: ${totalEntradas} entradas en total, sin IDs duplicados.`
@@ -984,6 +1119,8 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+try {
+  main();
+} catch (error) {
   fail(error instanceof Error ? error.stack ?? error.message : String(error));
-});
+}

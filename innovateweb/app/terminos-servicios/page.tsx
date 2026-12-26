@@ -18,7 +18,7 @@ export default function TerminosServicios() {
     <LegalLayout
       title="Condiciones generales de contratación y uso"
       current="/terminos-servicios"
-      intro="Estas condiciones regulan la solicitud de inscripción, la contratación y el desarrollo de los cursos de Innovate Academy."
+      intro="Estas condiciones regulan la matriculación, la contratación y el desarrollo de los cursos de Innovate Academy."
     >
       <LegalSection title="1. Prestador">
         <p>
@@ -72,40 +72,41 @@ export default function TerminosServicios() {
 
       <LegalSection title="5. Proceso de contratación">
         <p>
-          El proceso es el siguiente: (1) eliges el curso; (2) accedes con tu
-          cuenta de Google; (3) envías la solicitud de inscripción desde la Web;
-          (4) el equipo confirma por correo la disponibilidad de plaza y el medio
-          de pago; (5) realizas el pago por el medio indicado; y (6) recibes la
-          confirmación y la plaza queda activada.
+          El proceso es el siguiente: (1) eliges el curso o pack; (2) accedes
+          con tu cuenta de Google; (3) completas el formulario de matrícula y
+          aceptas estas condiciones, la Política de privacidad y las demás
+          aceptaciones legales; (4) pulsas «Pedido con obligación de pago», lo
+          que reserva tu plaza durante 30 minutos y te redirige a Stripe
+          Checkout; (5) realizas el pago único por el curso completo o por el
+          pack; y (6) la plaza queda confirmada al instante cuando Stripe
+          verifica el pago.
         </p>
         <LegalNote>
-          El envío del formulario de la Web es una solicitud de inscripción y no
-          genera por sí solo una obligación de pago. La obligación nace cuando el
-          equipo confirma la plaza y el medio de pago, y tú aceptas esas
-          condiciones. Mientras no se confirme el pago, la plaza no está
-          garantizada.
+          Al completar el formulario y pulsar «Pedido con obligación de pago»
+          realizas un pedido con obligación de pago y aceptas la contratación. La
+          reserva temporal dura 30 minutos. Si el pago no se completa en ese
+          plazo, la reserva caduca sin penalización y la plaza vuelve a quedar
+          disponible para otra persona.
         </LegalNote>
         <p>
-          Antes de pagar puedes revisar y corregir tus datos. Recibirás
-          confirmación por correo electrónico. El contrato se formaliza en
-          español y puedes consultar el estado de tu matrícula en tu panel de
-          cursos.
+          Antes de pagar puedes revisar y corregir tus datos. Recibirás la
+          confirmación por correo electrónico y podrás consultar el estado de tu
+          matrícula en Mi Curso. El contrato se formaliza en español.
         </p>
       </LegalSection>
 
       <LegalSection title="6. Precio y pago">
         <p>
           El precio total incluye los impuestos aplicables y se indica en la ficha
-          y en el resumen del pedido, en la moneda mostrada. Salvo que la ficha
-          indique otra cosa, el pago es único por el curso completo. Los medios de
-          pago son los que se indiquen en la ficha y en el correo de confirmación.
-          No almacenamos datos de tarjeta: cuando se habilite una pasarela de pago
-          en línea, será un proveedor de pagos quien procese esos datos.
+          y en el resumen del pedido, en la moneda mostrada. El pago es único por
+          el curso completo o por el pack, sin pagos mensuales ni fraccionamiento.
+          El cobro se procesa mediante Stripe Checkout. No almacenamos datos de
+          tarjeta: Stripe recibe y gestiona los datos de pago.
         </p>
         <p>
-          La plaza se confirma cuando se verifica el pago. Si el pago no se
-          completa en el plazo indicado, la solicitud puede cancelarse sin
-          penalización y la plaza quedar disponible para otra persona.
+          La plaza se confirma al instante cuando Stripe verifica el pago. Si el
+          pago no se completa en el plazo de 30 minutos indicado, la reserva
+          caduca sin penalización y la plaza queda disponible para otra persona.
         </p>
       </LegalSection>
 
@@ -124,9 +125,11 @@ export default function TerminosServicios() {
           Las clases son en directo por Google Meet, normalmente dos sesiones
           semanales de 60 minutos, salvo que la ficha indique otra cosa. Los
           cambios de horario se avisarán con antelación razonable y las sesiones
-          canceladas se reprogramarán. Las sesiones se graban para que puedas
-          repasarlas; el uso de las grabaciones es personal y no puede
-          difundirse.
+          canceladas se reprogramarán. La grabación de las clases no está
+          garantizada con carácter general; si en alguna cohorte se ofrece
+          grabación, se avisará antes y su uso será personal, sin que pueda
+          difundirse. En el caso de menores, la autorización para grabar es
+          opcional y se pide por escrito a su representante legal.
         </p>
         <p>
           El curso incluye un proyecto final. Al terminar con aprovechamiento se

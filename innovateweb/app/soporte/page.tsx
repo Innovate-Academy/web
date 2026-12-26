@@ -164,9 +164,10 @@ export default function Soporte() {
               ¿Cómo me inscribo a un curso?
             </dt>
             <dd className="mt-1 text-sm text-muted">
-              Elige el curso que te interesa, entra con tu cuenta de Google y
-              envía la solicitud. El equipo te confirmará por correo la
-              disponibilidad de plaza y el medio de pago.
+              Elige el curso o pack, entra con tu cuenta de Google, completa el
+              formulario de matrícula y paga el curso completo a través de
+              Stripe Checkout. La plaza se reserva durante 30 minutos y queda
+              confirmada al instante cuando Stripe verifica el pago.
             </dd>
           </div>
           <div>
@@ -177,6 +178,17 @@ export default function Soporte() {
               Escríbenos dentro de los primeros 14 días y valoramos el cambio
               según la disponibilidad de la cohorte. El cambio no genera un
               derecho automático a reembolso.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold text-gray-900">
+              ¿Puedo desistir o pedir un reembolso?
+            </dt>
+            <dd className="mt-1 text-sm text-muted">
+              Tienes 14 días naturales desde la contratación para desistir sin
+              indicar el motivo desde Mi Curso o la página de desistimiento.
+              Antes del inicio de la cohorte se devuelve el 100 %; si el curso ya
+              comenzó, se abona la parte proporcional a las sesiones restantes.
             </dd>
           </div>
           <div>
@@ -193,9 +205,9 @@ export default function Soporte() {
               ¿Qué métodos de pago aceptan?
             </dt>
             <dd className="mt-1 text-sm text-muted">
-              El medio de pago se indica en la ficha del curso y en el correo de
-              confirmación. No almacenamos datos de tarjeta; cuando se habilite
-              una pasarela de pago, será un proveedor de pagos quien los procese.
+              El pago se realiza con tarjeta a través de Stripe Checkout, en un
+              único pago por el curso completo o el pack. La web nunca almacena
+              datos de tarjeta: los procesa Stripe.
             </dd>
           </div>
         </dl>
@@ -207,10 +219,10 @@ export default function Soporte() {
           Si no estás conforme con el servicio, escríbenos desde este formulario
           o a{" "}
           <a
-            href="mailto:innovatesoporte2026@gmail.com"
+            href={`mailto:${LEGAL_INFO.email}`}
             className="font-semibold text-brand hover:text-brand-hover"
           >
-            innovatesoporte2026@gmail.com
+            {LEGAL_INFO.email}
           </a>{" "}
           indicando en el asunto «Reembolso o cancelación» u «Otro tema».
           Responderemos en un plazo máximo de 10 días hábiles.

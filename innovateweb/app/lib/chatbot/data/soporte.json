@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "actualizado": "2026-12-06",
+  "actualizado": "2026-12-26",
   "entradas": [
     {
       "id": "soporte",
@@ -10,7 +10,7 @@
         "Necesito ayuda con mi cuenta",
         "¿Cuánto tardan en responder?"
       ],
-      "respuesta": "Escríbenos desde el formulario de «Soporte» o a nuestros Gmails: innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com y jeanx9022@gmail.com. Incluye tu nombre, el Gmail con el que te registraste y el problema o curso. Respondemos por correo; para reclamaciones formales el plazo máximo es de 10 días hábiles.",
+      "respuesta": "Escríbenos desde el formulario de «Soporte» o a soporte@innovateacademy.site. Incluye tu nombre, el correo con el que te registraste y el problema o curso. Respondemos por correo; para reclamaciones formales el plazo máximo es de 10 días hábiles.",
       "palabrasClave": [
         "soporte",
         "ayuda",
@@ -25,6 +25,10 @@
         {
           "texto": "Centro de soporte",
           "href": "/soporte"
+        },
+        {
+          "texto": "soporte@innovateacademy.site",
+          "href": "mailto:soporte@innovateacademy.site"
         }
       ]
     },
@@ -35,7 +39,7 @@
         "¿Cómo pongo una reclamación?",
         "Quiero presentar una queja"
       ],
-      "respuesta": "Escríbenos desde el formulario o a innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com o jeanx9022@gmail.com con el asunto «Reembolso o cancelación» u «Otro tema», explicando lo ocurrido. Responderemos en un máximo de 10 días hábiles. También puedes solicitar la hoja de reclamaciones de tu comunidad autónoma o acudir a la oficina de consumo.",
+      "respuesta": "Escríbenos desde el formulario de «Soporte» o a soporte@innovateacademy.site con el asunto «Reembolso o cancelación» u «Otro tema», explicando lo ocurrido. Responderemos en un máximo de 10 días hábiles. También puedes solicitar la hoja de reclamaciones de tu comunidad autónoma o acudir a la oficina de consumo.",
       "palabrasClave": [
         "reclamacion",
         "reclamaciones",
@@ -63,12 +67,15 @@
         "¿Usáis cookies?",
         "¿Necesito aceptar cookies?"
       ],
-      "respuesta": "Solo usamos cookies técnicas: la cookie de sesión (30 días, httpOnly, SameSite=Lax) para mantener tu sesión de Google y las cookies propias de Google durante el inicio de sesión. No usamos analítica, publicidad ni píxeles de redes, por eso no hay banner de cookies. Puedes bloquearlas en tu navegador, pero perderás la sesión y el acceso al panel.",
+      "respuesta": "Usamos cookies técnicas necesarias, como la cookie de sesión (30 días, httpOnly, SameSite=Lax) y las cookies de Google durante el inicio de sesión, y cookies de analítica de Google Analytics 4 cargado a través de Google Tag Manager (por ejemplo _ga y _ga_9RSQ0L39J7) para medir las visitas de forma agregada. No usamos cookies publicitarias ni píxeles de redes sociales. Puedes bloquear o borrar las cookies analíticas en tu navegador; si bloqueas la cookie de sesión perderás el acceso al panel.",
       "palabrasClave": [
         "cookies",
         "cookie",
         "banner",
         "analytics",
+        "google analytics",
+        "gtm",
+        "tag manager",
         "seguimiento",
         "aceptar cookies"
       ],
@@ -86,7 +93,7 @@
         "¿Dónde están las condiciones de contratación?",
         "¿Qué acepto al matricularme?"
       ],
-      "respuesta": "Al matricularte aceptas las Condiciones generales de contratación y la Política de privacidad. El contrato se formaliza en español, el precio incluye los impuestos aplicables y la plaza se confirma cuando se verifica el pago. Puedes leerlas completas en los enlaces.",
+      "respuesta": "Al matricularte aceptas las Condiciones generales de contratación y la Política de privacidad. El contrato se formaliza en español, el precio incluye los impuestos aplicables y el pago es único por el curso completo o pack a través de Stripe Checkout. La plaza queda confirmada al instante cuando Stripe verifica el pago.",
       "palabrasClave": [
         "terminos",
         "condiciones",
@@ -116,14 +123,15 @@
         "¿Guardáis los datos de mi tarjeta?",
         "¿Es seguro pagar?"
       ],
-      "respuesta": "No almacenamos números de tarjeta ni datos bancarios. El pago se gestiona por el medio indicado en la ficha y en el correo de confirmación; cuando se use una pasarela, será el proveedor de pagos quien procese esos datos.",
+      "respuesta": "No almacenamos números de tarjeta ni datos bancarios. El pago se procesa íntegramente en Stripe Checkout: Stripe recibe y gestiona los datos de pago, y la web solo conserva el identificador de la sesión de pago, el estado del pago y el importe.",
       "palabrasClave": [
         "datos de tarjeta",
         "tarjeta",
         "datos bancarios",
         "es seguro",
         "seguridad del pago",
-        "pasarela"
+        "pasarela",
+        "stripe"
       ]
     },
     {

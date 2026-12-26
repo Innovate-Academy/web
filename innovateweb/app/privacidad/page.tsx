@@ -43,21 +43,21 @@ export default function Privacidad() {
         <p>
           Tratamos los datos que nos facilitas al matricularte, contactar con
           nosotros o postularte, y los datos técnicos necesarios para que la Web
-          funcione. No almacenamos números de tarjeta: el pago se gestiona por el
-          medio indicado en la ficha del curso y en el correo de confirmación.
+          funcione y para medir sus visitas. No almacenamos números de tarjeta:
+          el pago se procesa en Stripe Checkout.
         </p>
         <LegalTable
           columns={["Finalidad", "Datos", "Base jurídica", "Conservación"]}
           rows={[
             [
               "Gestionar la inscripción y la prestación del curso",
-              "Nombre, correo electrónico, foto de perfil de Google, curso, estado de la matrícula y progreso",
+              "Nombre, correo electrónico, foto de perfil de Google, curso, tramo de edad, representante legal si eres menor, país, estado de la matrícula, pagos y progreso",
               "Ejecución del contrato (art. 6.1.b RGPD)",
               "Mientras dure la relación y los plazos legales posteriores",
             ],
             [
               "Facturación y obligaciones fiscales",
-              "Datos de facturación",
+              "Nombre o razón social, NIF/NIE/VAT, país fiscal, domicilio y datos del pago",
               "Obligación legal (art. 6.1.c RGPD)",
               "Plazos legales aplicables",
             ],
@@ -69,7 +69,7 @@ export default function Privacidad() {
             ],
             [
               "Gestionar candidaturas de colaboradores",
-              "Nombre, correo y área de interés",
+              "Nombre, correo, edad, país y zona horaria, usuario de Discord, experiencia, disponibilidad y, si los aportas, enlaces o archivos de portafolio",
               "Medidas precontractuales y consentimiento",
               "12 meses si no se selecciona",
             ],
@@ -91,13 +91,20 @@ export default function Privacidad() {
               "Ejecución del contrato",
               "Mientras exista tu cuenta en la Web",
             ],
+            [
+              "Medir las visitas y el uso de la Web",
+              "Páginas vistas, dispositivo, origen aproximado de la visita e identificadores de cookies de analítica",
+              "Interés legítimo (art. 6.1.f RGPD); puedes oponerte bloqueando las cookies de analítica",
+              "Hasta 14 meses",
+            ],
           ]}
         />
         <LegalNote>
-          La inscripción en un curso se envía desde la Web y queda registrada con
-          estado «En espera» hasta que el equipo la activa. Para gestionarla
-          usamos Google Sheets y enviamos avisos por Gmail. Puedes consultar el
-          detalle de cookies y almacenamiento en la{" "}
+          La inscripción se crea con una reserva temporal de 30 minutos en estado
+          «Pendiente de pago» y se activa automáticamente cuando Stripe confirma
+          el pago. Para gestionar las matrículas usamos Supabase, enviamos las
+          comunicaciones con Gmail y procesamos los pagos con Stripe. Puedes
+          consultar el detalle de cookies y almacenamiento en la{" "}
           <Link
             href="/cookies"
             className="font-semibold text-brand hover:text-brand-hover"
@@ -110,12 +117,12 @@ export default function Privacidad() {
 
       <LegalSection title="3. Menores de edad">
         <p>
-          Los menores de 14 años solo pueden participar con el consentimiento de
-          su padre, madre o tutor legal, que también ejerce sus derechos. Los
-          mayores de 14 pueden dar su consentimiento para el tratamiento de sus
-          datos, y recomendamos que su representante legal contrate y pague. No
-          publicamos imágenes, nombres ni trabajos de menores sin autorización
-          expresa del representante legal.
+          Los menores de 18 años se matriculan con la intervención de su padre,
+          madre o tutor legal, que contrata, paga y acepta las condiciones. Para
+          los menores de 14 años, el representante legal también consiente el
+          tratamiento de sus datos y ejerce sus derechos. No publicamos
+          imágenes, nombres ni trabajos de menores sin autorización expresa del
+          representante legal.
         </p>
         <p>
           Puedes consultar las condiciones que aplicamos en la página{" "}
@@ -138,13 +145,18 @@ export default function Privacidad() {
           items={[
             <>
               <strong className="text-foreground">Google</strong> (Google
-              Sign-In, Gmail, Google Meet y Google Sheets/Apps Script) para el
-              acceso, las comunicaciones, las clases y la gestión de
-              inscripciones.
+              Sign-In, Gmail, Google Meet, Google Sheets/Apps Script, Google
+              Analytics 4 y Google Tag Manager) para el acceso, las
+              comunicaciones, las clases, la gestión de soporte y la medición
+              agregada de visitas.
+            </>,
+            <>
+              <strong className="text-foreground">Stripe</strong> para procesar
+              los pagos del curso o pack a través de Stripe Checkout.
             </>,
             <>
               <strong className="text-foreground">Supabase</strong> para la base
-              de datos donde se alojan los cursos.
+              de datos donde se alojan los cursos, las matrículas y los pagos.
             </>,
             <>
               <strong className="text-foreground">Vercel</strong> para el
