@@ -243,14 +243,125 @@ function support_(data) {
   return { ok: true };
 }
 
+function limitarPostulacion_(valor, maximo) {
+  const texto = String(valor == null ? "" : valor)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "")
+    .replace(/\r\n?/g, "\n")
+    .trim();
+
+  return texto.slice(0, maximo);
+}
+
+function lineaPostulacion_(valor, maximo) {
+  return limitarPostulacion_(valor, maximo)
+    .replace(/\s*\n+\s*/g, " ")
+    .trim();
+}
+
 function apply_(data) {
-  const nombre = String(data.nombre || "").trim();
-  const email = String(data.email || "").trim();
-  const puesto = String(data.puesto || "").trim();
+  const puestosValidos = [
+    "Administrador",
+    "Marketing",
+    "Profesor",
+    "Staff",
+    "Gestor",
+  ];
+  const nombre = lineaPostulacion_(data.nombre, 120);
+  const email = lineaPostulacion_(data.email, 160).toLowerCase();
+  const puesto = lineaPostulacion_(data.puesto, 60);
 
   if (!nombre || !email || !puesto) {
     return { ok: false, error: "Faltan datos de la postulación." };
   }
+
+  if (puestosValidos.indexOf(puesto) === -1) {
+    return { ok: false, error: "El área de postulación no es válida." };
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "El correo no es válido." };
+  }
+
+  const respuestas = Array.isArray(data.respuestas)
+    ? data.respuestas
+    : [];
+  const archivos = Array.isArray(data.archivos) ? data.archivos : [];
+  const bloquesRespuestas = [];
+  let seccionAbierta = "";
+
+  respuestas.slice(0, 100).forEach(function (item) {
+    if (!item || typeof item !== "object") return;
+
+    const seccion = lineaPostulacion_(item.seccion, 200);
+    const pregunta = lineaPostulacion_(item.pregunta, 500);
+    const respuesta = limitarPostulacion_(item.respuesta, 6000);
+
+    if (!pregunta || !respuesta) return;
+
+    if (seccion && seccion !== seccionAbierta) {
+      if (seccionAbierta) bloquesRespuestas.push("</div>");
+
+      bloquesRespuestas.push(
+        '<h3 style="margin:20px 0 8px;font-size:14px;color:#111">' +
+          escapar_(seccion) +
+          "</h3>" +
+          '<div style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">'
+      );
+      seccionAbierta = seccion;
+    } else if (!seccionAbierta) {
+      bloquesRespuestas.push(
+        '<div style="border:1px solid #e5e7eb;border-radius:8px;overflow:hidden">'
+      );
+      seccionAbierta = "__sin_seccion__";
+    }
+
+    bloquesRespuestas.push(
+      '<div style="padding:10px 12px;border-top:1px solid #e5e7eb">' +
+        '<div style="font-size:12px;color:#6b7280;margin-bottom:4px">' +
+        escapar_(pregunta) +
+        "</div>" +
+        '<div style="font-size:13px;color:#111;white-space:pre-wrap">' +
+        escapar_(respuesta) +
+        "</div>" +
+        "</div>"
+    );
+  });
+
+  if (seccionAbierta) bloquesRespuestas.push("</div>");
+
+  const enlacesArchivos = [];
+
+  archivos.slice(0, 10).forEach(function (archivo) {
+    if (!archivo || typeof archivo !== "object") return;
+
+    const url = lineaPostulacion_(archivo.url, 2000);
+    const nombreArchivo =
+      lineaPostulacion_(archivo.nombre, 255) || "Archivo";
+
+    if (!/^https:\/\/[^\s"'<>]+$/i.test(url)) return;
+
+    enlacesArchivos.push(
+      '<li style="margin:4px 0"><a href="' +
+        escapar_(url) +
+        '">' +
+        escapar_(nombreArchivo) +
+        "</a></li>"
+    );
+  });
+
+  const cuerpo =
+    "<p><strong>" +
+    escapar_(nombre) +
+    "</strong> se postuló a <strong>" +
+    escapar_(puesto) +
+    "</strong>.</p>" +
+    bloquesRespuestas.join("") +
+    (enlacesArchivos.length > 0
+      ? '<h3 style="margin:20px 0 8px;font-size:14px;color:#111">Archivos adjuntos</h3>' +
+        '<ul style="padding-left:18px;margin:0">' +
+        enlacesArchivos.join("") +
+        "</ul>"
+      : "");
 
   MailApp.sendEmail({
     to: ADMIN_EMAILS.join(","),
@@ -264,11 +375,7 @@ function apply_(data) {
         ["Puesto", puesto],
         ["Fecha", formatearFecha_(new Date())],
       ],
-      "<p><strong>" +
-        escapar_(nombre) +
-        "</strong> se postuló a <strong>" +
-        escapar_(puesto) +
-        "</strong>.</p>"
+      cuerpo
     ),
   });
 
@@ -1130,7 +1237,8 @@ function escapar_(valor) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function formatearFecha_(fecha) {

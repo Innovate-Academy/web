@@ -3,10 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node init && next dev",
-    "build": "node init && next build",
-    "start": "node init && next start",
-    "lint": "eslint"
+    "predev": "node scripts/generate-chatbot-knowledge.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/generate-chatbot-knowledge.mjs",
+    "build": "next build",
+    "start": "next start",
+    "prelint": "node scripts/generate-chatbot-knowledge.mjs",
+    "lint": "eslint",
+    "chatbot:build": "node scripts/generate-chatbot-knowledge.mjs",
+    "chatbot:check": "node scripts/generate-chatbot-knowledge.mjs --check"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

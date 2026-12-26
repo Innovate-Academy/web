@@ -128,6 +128,14 @@ También puedes cambiar el estado escribiendo directamente en la columna
 | Postulaciones     | `/postula`         | `apply`               |
 | Panel del alumno  | `/mis-cursos`      | `status`              |
 
+Las postulaciones de **Marketing**, **Profesor** y **Staff** envían todas sus
+respuestas y los enlaces firmados de sus archivos a la acción `apply`. Para que
+el correo incluya esos datos hay que publicar una nueva versión de `Codigo.gs`.
+El portafolio de Marketing (hasta 5 archivos de 10 MB) se guarda en un bucket
+privado de Supabase: ejecuta una vez `supabase-postulaciones.sql` en el SQL
+Editor y configura `SUPABASE_SERVICE_ROLE_KEY` en Vercel. La web solo firma
+subidas y descargas desde el servidor; el bucket nunca es público.
+
 Todos los correos salen de la cuenta que autorizó el script y llegan a las dos
 cuentas de administración.
 
