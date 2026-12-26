@@ -10,7 +10,7 @@ const ARCHIVOS = [general, cursos, matricula, soporte, legal] as ChatKnowledgeFi
 /**
  * Base de conocimiento del chatbot. Las preguntas generales, de matrícula y de
  * soporte viven en `app/lib/chatbot/data`. `cursos.json` y `legal.json` se
- * generan desde Supabase y `app/lib/legal-info.json` con
+ * generan desde `app/lib/seed-catalog.json` y `app/lib/legal-info.json` con
  * `pnpm chatbot:build`; sus fuentes editables están en `sources/`.
  */
 export const CHATBOT_ENTRIES: ChatEntry[] = ARCHIVOS.flatMap(
