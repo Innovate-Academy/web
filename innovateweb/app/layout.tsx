@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Chatbot from "./components/Chatbot";
+import DecoracionNavidad from "./components/navidad/DecoracionNavidad";
 import Script from "next/script";
 import "./globals.css";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <Footer />
         <Chatbot />
+        <DecoracionNavidad />
       </body>
     </html>
   );
