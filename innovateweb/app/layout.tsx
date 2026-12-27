@@ -6,47 +6,76 @@ import DecoracionNavidad from "./components/navidad/DecoracionNavidad";
 import Script from "next/script";
 import "./globals.css";
 
+const SITE_TITLE = "Innovate Academy | Academia de programación en directo";
+const SITE_DESCRIPTION =
+  "Nueve cursos de programación y tres packs en directo por Google Meet. Grupos reducidos, proyecto final y matrícula directa online.";
+const BRAND_VERSION = "3";
+const OG_IMAGE = `/brand/innovate-og-image.png?v=${BRAND_VERSION}`;
+
 export const metadata: Metadata = {
   title: {
-    default: "Innovate Academy | Academia de programación en directo",
+    default: SITE_TITLE,
     template: "%s | Innovate Academy",
   },
-  description:
-    "Nueve cursos de programación y tres packs en directo por Google Meet. Grupos reducidos, proyecto final y matrícula directa online.",
+  description: SITE_DESCRIPTION,
+  applicationName: "Innovate Academy",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.digital"
+    process.env.NEXT_PUBLIC_APP_URL ?? "https://www.innovateacademy.digital"
   ),
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
       {
-        url: "/brand/innovate-icon-32.png?v=20261227",
+        url: `/brand/favicon-innovate-32.png?v=${BRAND_VERSION}`,
         sizes: "32x32",
         type: "image/png",
       },
       {
-        url: "/brand/innovate-icon-192.png?v=20261227",
+        url: `/brand/favicon-innovate-192.png?v=${BRAND_VERSION}`,
         sizes: "192x192",
         type: "image/png",
       },
       {
-        url: "/brand/innovate-icon-512.png?v=20261227",
+        url: `/brand/favicon-innovate-512.png?v=${BRAND_VERSION}`,
         sizes: "512x512",
         type: "image/png",
       },
       {
-        url: "/favicon.ico?v=20261227",
+        url: `/brand/favicon-innovate.ico?v=${BRAND_VERSION}`,
         sizes: "any",
         type: "image/x-icon",
       },
     ],
-    shortcut: "/favicon.ico?v=20261227",
+    shortcut: `/brand/favicon-innovate.ico?v=${BRAND_VERSION}`,
     apple: [
       {
-        url: "/brand/innovate-apple-icon-180.png?v=20261227",
+        url: `/brand/favicon-innovate-apple-180.png?v=${BRAND_VERSION}`,
         sizes: "180x180",
         type: "image/png",
       },
     ],
+  },
+  openGraph: {
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "Innovate Academy",
+    locale: "es_ES",
+    type: "website",
+    images: [
+      {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Innovate Academy",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 
