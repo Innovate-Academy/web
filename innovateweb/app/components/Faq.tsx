@@ -43,25 +43,29 @@ export default function Faq() {
   const [abierta, setAbierta] = useState<number | null>(null);
 
   return (
-    <div className="mt-8 flex max-w-3xl flex-col gap-3">
+    <div className="mt-6 flex max-w-3xl flex-col gap-3 sm:mt-8">
       {FAQS.map((item, index) => {
         const isOpen = abierta === index;
 
         return (
           <div
             key={item.pregunta}
-            className="overflow-hidden rounded-lg border border-border bg-white"
+            className={`overflow-hidden rounded-2xl border bg-white transition-colors ${
+              isOpen
+                ? "border-brand/25 shadow-[0_14px_34px_-26px_rgba(59,130,246,0.75)]"
+                : "border-border"
+            }`}
           >
             <button
               type="button"
               onClick={() => setAbierta(isOpen ? null : index)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-sm font-semibold transition-colors hover:bg-gray-50"
+              className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left text-[13px] font-semibold leading-snug transition-colors hover:bg-gray-50 sm:px-5 sm:text-sm"
             >
               <span>{item.pregunta}</span>
               <span
                 aria-hidden="true"
-                className={`flex h-5 w-5 shrink-0 items-center justify-center text-lg font-normal text-brand transition-transform duration-300 motion-reduce:transition-none ${
+                className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-panel text-base font-medium text-brand transition-transform duration-300 motion-reduce:transition-none ${
                   isOpen ? "rotate-45" : ""
                 }`}
               >
@@ -74,7 +78,7 @@ export default function Faq() {
               }`}
             >
               <div className="overflow-hidden">
-                <p className="px-5 pb-5 text-sm leading-relaxed text-muted">
+                <p className="px-4 pb-4 text-[13px] leading-relaxed text-muted sm:px-5 sm:pb-5 sm:text-sm">
                   {item.respuesta}
                   {"enlace" in item && item.enlace ? (
                     <>

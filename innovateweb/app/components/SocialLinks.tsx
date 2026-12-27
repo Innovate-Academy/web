@@ -37,7 +37,7 @@ export default function SocialLinks({
   }
 
   return (
-    <ul className="mt-4 flex flex-col gap-2 text-xs text-muted">
+    <ul className="mt-3.5 flex flex-col gap-2.5 text-[13px] text-muted sm:gap-2 sm:text-xs">
       {SOCIALS.map((social) => (
         <li key={social.name}>
           <a
@@ -47,7 +47,7 @@ export default function SocialLinks({
             className="group inline-flex flex-wrap items-baseline gap-x-1.5 hover:text-foreground"
           >
             <span className="font-medium">{social.name}</span>
-            <span className="text-[11px]">{social.handle}</span>
+            <span className="text-[11px] sm:text-[11px]">{social.handle}</span>
             <span
               aria-hidden="true"
               className="text-brand opacity-0 transition-opacity group-hover:opacity-100"

@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const BUTTON =
-  "rounded-lg border border-border bg-white px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-brand/30 hover:bg-panel";
+const PRIMARY =
+  "inline-flex w-full items-center justify-center rounded-xl bg-brand px-5 py-3.5 text-sm font-semibold text-white shadow-[0_14px_30px_-14px_rgba(59,130,246,0.9)] transition-colors hover:bg-brand-hover sm:w-auto sm:py-3";
+const SECONDARY =
+  "inline-flex w-full items-center justify-center rounded-xl border border-border bg-white px-5 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-brand/30 hover:bg-panel sm:w-auto sm:py-3";
+const LOGIN =
+  "hidden items-center justify-center rounded-xl border border-border bg-white px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-brand/30 hover:bg-panel md:inline-flex";
 
 export default function HomeActions() {
   const [mostrarLogin, setMostrarLogin] = useState(true);
@@ -27,19 +31,16 @@ export default function HomeActions() {
   }, []);
 
   return (
-    <div className="mt-7 flex flex-wrap items-center gap-3">
-      <Link
-        href="/cursos"
-        className="rounded-lg bg-brand px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
-      >
+    <div className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center">
+      <Link href="/cursos" className={PRIMARY}>
         Ver cursos
       </Link>
       {mostrarLogin ? (
-        <Link href="/login" className={`${BUTTON} hidden md:inline-flex`}>
+        <Link href="/login" className={LOGIN}>
           Iniciar sesión con Google
         </Link>
       ) : null}
-      <Link href="/postula" className={BUTTON}>
+      <Link href="/postula" className={SECONDARY}>
         Únete a nuestro Equipo
       </Link>
     </div>
