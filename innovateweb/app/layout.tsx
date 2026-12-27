@@ -16,6 +16,38 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "https://innovateacademy.digital"
   ),
+  icons: {
+    icon: [
+      {
+        url: "/brand/innovate-icon-32.png?v=20261227",
+        sizes: "32x32",
+        type: "image/png",
+      },
+      {
+        url: "/brand/innovate-icon-192.png?v=20261227",
+        sizes: "192x192",
+        type: "image/png",
+      },
+      {
+        url: "/brand/innovate-icon-512.png?v=20261227",
+        sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        url: "/favicon.ico?v=20261227",
+        sizes: "any",
+        type: "image/x-icon",
+      },
+    ],
+    shortcut: "/favicon.ico?v=20261227",
+    apple: [
+      {
+        url: "/brand/innovate-apple-icon-180.png?v=20261227",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

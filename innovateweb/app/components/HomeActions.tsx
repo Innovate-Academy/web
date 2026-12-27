@@ -35,7 +35,7 @@ export default function HomeActions() {
         Ver cursos
       </Link>
       {mostrarLogin ? (
-        <Link href="/login" className={BUTTON}>
+        <Link href="/login" className={`${BUTTON} hidden md:inline-flex`}>
           Iniciar sesión con Google
         </Link>
       ) : null}
