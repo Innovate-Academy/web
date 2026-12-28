@@ -4,10 +4,10 @@
   "private": true,
   "scripts": {
     "predev": "node scripts/generate-chatbot-knowledge.mjs",
-    "dev": "next dev",
+    "dev": "node init && next dev",
     "prebuild": "node scripts/generate-chatbot-knowledge.mjs",
-    "build": "next build",
-    "start": "next start",
+    "build": "node init && next build",
+    "start": "node init && next start",
     "prelint": "node scripts/generate-chatbot-knowledge.mjs",
     "lint": "eslint",
     "chatbot:build": "node scripts/generate-chatbot-knowledge.mjs",

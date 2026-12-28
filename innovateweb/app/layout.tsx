@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: `/brand/favicon-innovate-32.png?v=${BRAND_VERSION}`,
-        sizes: "32x32",
+        url: `/brand/favicon-innovate-96.png?v=${BRAND_VERSION}`,
+        sizes: "96x96",
         type: "image/png",
       },
       {
@@ -38,6 +38,11 @@ export const metadata: Metadata = {
       {
         url: `/brand/favicon-innovate-512.png?v=${BRAND_VERSION}`,
         sizes: "512x512",
+        type: "image/png",
+      },
+      {
+        url: `/brand/favicon-innovate-32.png?v=${BRAND_VERSION}`,
+        sizes: "32x32",
         type: "image/png",
       },
       {
