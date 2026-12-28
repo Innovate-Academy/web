@@ -309,7 +309,6 @@ export default function SobreNosotros() {
                   una huella positiva en las comunidades con las que trabajamos.
                 </p>
               </div>
-
             </article>
           </div>
         </div>
