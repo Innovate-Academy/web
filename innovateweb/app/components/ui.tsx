@@ -240,7 +240,7 @@ export function CourseCard({
 
   return (
     <article
-      className={`flex flex-col rounded-xl border border-border bg-white p-6 transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-md motion-reduce:transform-none ${
+      className={`flex min-w-0 flex-col rounded-2xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)] motion-reduce:transform-none ${
         course.is_pack ? "bg-panel/60" : ""
       }`}
     >
@@ -254,23 +254,23 @@ export function CourseCard({
       <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">
         {course.title}
       </h3>
-      <p className="mt-2 line-clamp-3 text-sm text-muted">
+      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted">
         {course.short_description}
       </p>
 
       {course.tools.length > 0 && (
-        <p className="mt-3 text-[11px] text-muted">
+        <p className="mt-3 text-xs leading-relaxed text-muted">
           Herramientas: {course.tools.join(", ")}
         </p>
       )}
 
       {nextCohort && (
-        <p className="mt-2 text-[11px] text-muted">
+        <p className="mt-1.5 text-xs text-muted">
           Próximo inicio: {formatLocalizedDate(nextCohort.start_date, nextCohort.timezone)}
         </p>
       )}
 
-      <div className="mt-5 pt-4 border-t border-border">
+      <div className="mt-5 border-t border-border pt-4">
         <p className="text-xl font-bold text-foreground">
           {formatCents(nextCohort?.final_price_cents ?? course.price_cents, course.currency)}
         </p>
@@ -279,16 +279,16 @@ export function CourseCard({
         </p>
       </div>
 
-      <div className="mt-5 flex flex-col gap-2">
+      <div className="mt-auto flex flex-col gap-2.5 pt-5">
         <Link
           href={`/matricula/${course.slug}`}
-          className="w-full rounded-lg bg-brand py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="inline-flex w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_12px_26px_-16px_rgba(59,130,246,0.9)] transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
         >
           {ctaLabel}
         </Link>
         <Link
           href={`/curso?c=${encodeURIComponent(course.slug)}`}
-          className="self-start text-xs font-semibold text-brand transition-colors hover:text-brand-hover"
+          className="self-start rounded-lg text-xs font-semibold text-brand transition-colors hover:text-brand-hover"
         >
           Ver ficha y temario →
         </Link>

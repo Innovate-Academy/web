@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-26",
   "entradas": [
     {
       "id": "que-es-innovate-academy",
@@ -56,7 +56,7 @@
         "¿Dónde son las clases?",
         "¿Cómo se imparten las clases?"
       ],
-      "respuesta": "Las clases son 100 % online y en directo por Google Meet. No hay clases presenciales. Se imparten dos sesiones por semana en grupos de 10 a 15 alumnos, con seguimiento y proyecto final.",
+      "respuesta": "Las clases son 100 % online y en directo por Google Meet. No hay clases presenciales. Se imparten dos sesiones por semana en grupos de 10 a 15 alumnos, con seguimiento académico desde Mi Curso y un canal de mensajería web moderado, además de proyecto final.",
       "palabrasClave": [
         "online",
         "presencial",
@@ -76,7 +76,7 @@
         "¿Cuándo son las clases?",
         "¿Hay clases los fines de semana?"
       ],
-      "respuesta": "El horario habitual es martes y jueves de 18:00 a 19:00 (hora de Madrid), con dos sesiones por semana. El horario exacto depende de tu cohorte y se confirma en la ficha del curso y en el correo de confirmación. No hay clases los fines de semana.",
+      "respuesta": "Las cohortes publicadas tienen horario martes y jueves de 18:00 a 19:00 (hora de Madrid, Europe/Madrid), con dos sesiones por semana. El horario y el próximo inicio exactos aparecen en la ficha de cada curso y cohorte. No hay clases los fines de semana.",
       "palabrasClave": [
         "horario",
         "horarios",
@@ -101,7 +101,7 @@
         "¿Cuál es vuestro correo?",
         "¿Tenéis teléfono o WhatsApp?"
       ],
-      "respuesta": "Puedes escribirnos desde el formulario de «Soporte» o a nuestros Gmails: innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com y jeanx9022@gmail.com. Para temas de privacidad, el correo es soporte@innovateacademy.site. No publicamos teléfono ni atendemos por WhatsApp: el correo y el formulario son los canales oficiales.",
+      "respuesta": "Puedes escribirnos desde el formulario de «Soporte» o a soporte@innovateacademy.site. No publicamos teléfono ni atendemos por WhatsApp: el formulario y el correo son los canales oficiales.",
       "palabrasClave": [
         "contacto",
         "contactar",
@@ -119,6 +119,7 @@
       ],
       "enlaces": [
         { "texto": "Formulario de soporte", "href": "/soporte" },
+        { "texto": "soporte@innovateacademy.site", "href": "mailto:soporte@innovateacademy.site" },
         { "texto": "Política de privacidad", "href": "/privacidad" }
       ]
     },
@@ -155,7 +156,7 @@
         "¿Hay vacantes?",
         "¿Puedo ser profesor?"
       ],
-      "respuesta": "Puedes enviar tu postulación desde la página «Postulaciones». Hay áreas de Administrador, Marketing, Profesor, Staff y Gestor. Solo necesitas tu nombre, correo y el área de interés; el equipo revisa las candidaturas.",
+      "respuesta": "Puedes enviar tu postulación desde la página «Postulaciones». Hay cinco áreas: Administrador, Marketing, Profesor, Staff y Gestor. Administrador y Gestor piden solo nombre y correo; Marketing, Profesor y Staff tienen formularios ampliados con datos personales (edad, país y zona horaria, Discord y correo), experiencia, conocimientos o escenarios de moderación, disponibilidad horaria y reuniones. En Marketing puedes adjuntar hasta 5 archivos de portafolio de 10 MB y un enlace web opcional. En Profesor se exige ser mayor de 18 años y se valoran lenguajes, experiencia enseñando, proyectos, micrófono e internet estable. El equipo revisa tu candidatura y te contacta por correo.",
       "palabrasClave": [
         "trabajar",
         "trabajo",
@@ -173,6 +174,8 @@
         "marketing",
         "administrador",
         "gestor",
+        "discord",
+        "portafolio",
         "cv"
       ],
       "enlaces": [
@@ -187,7 +190,7 @@
         "¿Puedo entrar con otro correo?",
         "¿Usáis Discord?"
       ],
-      "respuesta": "Sí, todo el registro y el acceso al panel se hacen con una cuenta de Google (Gmail). No creamos contraseñas propias y no usamos Discord. Con tu cuenta de Google puedes inscribirte y consultar tus cursos.",
+      "respuesta": "Sí, el registro y el acceso al panel se hacen con una cuenta de Google (Gmail). No creamos contraseñas propias. Para los alumnos no usamos Discord; en las postulaciones de Marketing, Profesor y Staff sí se pide tu usuario de Discord.",
       "palabrasClave": [
         "cuenta de google",
         "cuenta google",
@@ -358,7 +361,7 @@
         "¿Hay atención humana?",
         "Pásame con un agente"
       ],
-      "respuesta": "Sí, puedes hablar con una persona del equipo en el chat en vivo. Pulsa «Abrir chat en vivo», cuéntanos qué necesitas y avisaremos al equipo por correo. También puedes escribirnos a innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com o jeanx9022@gmail.com indicando tu nombre, correo y el problema.",
+      "respuesta": "Sí, puedes hablar con una persona del equipo en el chat en vivo. Pulsa «Abrir chat en vivo», cuéntanos qué necesitas y avisaremos al equipo por correo. También puedes escribirnos desde el formulario de «Soporte» o a soporte@innovateacademy.site indicando tu nombre, correo y el problema.",
       "palabrasClave": [
         "hablar con una persona",
         "atencion humana",
@@ -371,7 +374,8 @@
         "soporte en vivo"
       ],
       "enlaces": [
-        { "texto": "Formulario de soporte", "href": "/soporte" }
+        { "texto": "Formulario de soporte", "href": "/soporte" },
+        { "texto": "soporte@innovateacademy.site", "href": "mailto:soporte@innovateacademy.site" }
       ]
     }
   ]

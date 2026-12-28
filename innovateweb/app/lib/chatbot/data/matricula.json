@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "actualizado": "2026-12-05",
+  "actualizado": "2026-12-26",
   "entradas": [
     {
       "id": "como-inscribirse",
@@ -10,7 +10,7 @@
         "¿Cómo me matriculo?",
         "Quiero apuntarme a un curso"
       ],
-      "respuesta": "El proceso es:\n1. Elige el curso en «Cursos».\n2. Inicia sesión con tu cuenta de Google.\n3. Envía el formulario de inscripción y acepta las condiciones.\n4. El equipo confirma por correo la disponibilidad de plaza y el medio de pago.\n5. Realizas el pago por el medio indicado.\n6. Recibes la confirmación y tu plaza queda activada.\nEnviar el formulario no te obliga a pagar: la plaza se confirma cuando el equipo valida el pago.",
+      "respuesta": "El proceso es:\n1. Elige el curso o pack en «Cursos» y abre su ficha.\n2. Inicia sesión con tu cuenta de Google.\n3. Completa el formulario de matrícula (datos del alumno, tramo de edad, representante legal si es menor, datos de facturación opcionales y aceptaciones legales).\n4. Pulsa «Pedido con obligación de pago»: se reserva tu plaza durante 30 minutos y te redirigimos a Stripe Checkout.\n5. Paga el curso completo (o el pack) a través de Stripe. La web nunca almacena datos de tarjeta.\n6. La plaza queda confirmada al instante cuando Stripe verifica el pago; recibirás el correo de bienvenida y podrás acceder al aula en «Mi Curso».\nSi no completas el pago en 30 minutos, la reserva temporal caduca y la plaza vuelve a quedar libre.",
       "palabrasClave": [
         "como me inscribo",
         "como inscribirse",
@@ -20,7 +20,10 @@
         "inscripcion",
         "inscribirme",
         "solicitud",
-        "quiero apuntarme"
+        "quiero apuntarme",
+        "stripe",
+        "checkout",
+        "reserva"
       ],
       "enlaces": [
         { "texto": "Ver cursos", "href": "/cursos" }
@@ -33,17 +36,23 @@
         "¿Qué significan los estados de mi curso?",
         "¿Qué es «En espera», «Cursando» y «Completado»?"
       ],
-      "respuesta": "Tu inscripción puede estar en tres estados:\n• En espera: recibimos la solicitud y el equipo la está revisando.\n• Cursando: el curso está activo y ya puedes seguir las clases.\n• Completado: has terminado el curso.\nPuedes consultarlo en «Mis cursos» o en tu perfil.",
+      "respuesta": "En «Mi Curso» (matrículas con pago directo) los estados son:\n• Pendiente de pago: tu plaza está reservada durante 30 minutos mientras completas Stripe Checkout.\n• Activa: el pago se confirmó y ya puedes entrar a las clases.\n• Reserva caducada: pasó el tiempo sin completar el pago.\n• Baja (desistimiento): se registró tu derecho de desistimiento.\n• Cancelada: la matrícula quedó cancelada.\nEn el panel «Mis cursos» las inscripciones heredadas mantienen los estados «En espera» → «Cursando» → «Completado».",
       "palabrasClave": [
         "estado",
         "estados",
         "en espera",
         "cursando",
         "completado",
+        "pendiente de pago",
+        "activa",
+        "caducada",
+        "baja",
+        "cancelada",
         "significa",
         "estado de mi curso"
       ],
       "enlaces": [
+        { "texto": "Mi Curso", "href": "/mi-curso" },
         { "texto": "Mis cursos", "href": "/mis-cursos" }
       ]
     },
@@ -54,7 +63,7 @@
         "¿Cómo sé si mi plaza está confirmada?",
         "Mi inscripción sigue en espera"
       ],
-      "respuesta": "La plaza queda confirmada cuando el equipo verifica el pago y recibes el correo de confirmación. En ese momento tu inscripción pasa a «Cursando». Si sigue en «En espera», revisa tu correo (incluida la carpeta de spam) o escríbenos indicando el curso y el Gmail con el que te inscribiste.",
+      "respuesta": "En la matrícula con pago directo, la plaza queda confirmada al instante cuando Stripe verifica el pago: la matrícula pasa a «Activa» en Mi Curso y recibes el correo de bienvenida. Si sigue en «Pendiente de pago», entra en Mi Curso y pulsa «Completar pago» antes de que caduque la reserva de 30 minutos. Si Stripe ya te cobró pero no ves la confirmación, no pagues de nuevo: revisa tu correo (incluida la carpeta de spam) y escríbenos indicando el curso, la referencia y el correo con el que te matriculaste.",
       "palabrasClave": [
         "plaza confirmada",
         "confirmacion",
@@ -62,10 +71,12 @@
         "mi inscripcion",
         "pago realizado",
         "no me confirman",
-        "correo de confirmacion"
+        "correo de confirmacion",
+        "completar pago",
+        "pendiente de pago"
       ],
       "enlaces": [
-        { "texto": "Consultar mis cursos", "href": "/mis-cursos" },
+        { "texto": "Ir a Mi Curso", "href": "/mi-curso" },
         { "texto": "Soporte", "href": "/soporte" }
       ]
     },
@@ -77,17 +88,19 @@
         "¿Cómo entro a mi panel?",
         "¿Dónde consulto mi progreso?"
       ],
-      "respuesta": "Entra con tu cuenta de Google y abre «Mi panel» en el menú, o directamente «Mis cursos». Ahí ves tus inscripciones, el estado de cada una y el acceso al programa del curso. También puedes entrar desde «Tu perfil».",
+      "respuesta": "Entra con tu cuenta de Google y abre «Mi Curso» (/mi-curso), disponible en el pie de página y en los accesos de tu cuenta. Ahí ves tus matrículas, su estado, el calendario, el enlace de Google Meet, el canal de mensajería moderado y los botones para completar el pago o desistir. El enlace «Mi panel» del menú lleva a «Mis cursos» (/mis-cursos), donde consultas las inscripciones heredadas y su estado. También puedes entrar desde «Tu perfil».",
       "palabrasClave": [
         "donde veo mis cursos",
         "mi panel",
         "mis cursos",
+        "mi curso",
         "ver mi curso",
         "progreso",
         "panel del alumno",
         "mi cuenta"
       ],
       "enlaces": [
+        { "texto": "Mi Curso", "href": "/mi-curso" },
         { "texto": "Mis cursos", "href": "/mis-cursos" },
         { "texto": "Mi perfil", "href": "/perfil" }
       ]
@@ -99,7 +112,7 @@
         "¿Cómo elimino un curso de mi panel?",
         "¿Puedo borrar una inscripción?"
       ],
-      "respuesta": "Solo puedes eliminar un curso cuando está «Completado». En «Mis cursos» aparecerá el botón «Eliminar curso»; al confirmarlo se borra la inscripción de tu panel y no se puede deshacer. Si el curso está en espera o cursando, no se puede eliminar: escríbenos y lo revisamos.",
+      "respuesta": "En «Mis cursos» solo puedes eliminar una inscripción cuando está «Completado»; aparecerá el botón «Eliminar curso» y al confirmarlo se borra del panel sin posibilidad de deshacer. Si el curso está en espera o cursando, escríbenos y lo revisamos. Las matrículas con pago directo de «Mi Curso» no se eliminan desde el panel: se gestionan con el derecho de desistimiento o cancelación.",
       "palabrasClave": [
         "eliminar curso",
         "borrar curso",
@@ -109,7 +122,7 @@
         "borrar del panel"
       ],
       "enlaces": [
-        { "texto": "Ir a mis cursos", "href": "/mis-cursos" }
+        { "texto": "Ir a Mis cursos", "href": "/mis-cursos" }
       ]
     },
     {
@@ -119,7 +132,7 @@
         "¿Pueden matricularse menores de edad?",
         "¿Cómo funciona la matrícula de un menor?"
       ],
-      "respuesta": "Sí. Para menores de 18 años, el padre, madre o tutor legal debe completar la matrícula, contratar, pagar y aceptar las condiciones. Para menores de 14 años, el tutor también consiente el tratamiento de sus datos. Antes de empezar hay que enviar por escrito a innovatesoporte2026@gmail.com, alec.alvarez.lobato@gmail.com o jeanx9022@gmail.com las autorizaciones obligatorias; las de grabación y publicación son opcionales. Si falta una autorización obligatoria, no se activa la matrícula.",
+      "respuesta": "Sí. Para menores de 18 años, el padre, madre o tutor legal debe completar la matrícula, contratar, pagar y aceptar las condiciones. Para menores de 14 años, el tutor también consiente el tratamiento de sus datos. En el formulario de matrícula se indica el tramo de edad y se declaran los datos del representante legal y su autorización; antes de empezar el curso, el tutor debe enviar por escrito a soporte@innovateacademy.site las autorizaciones obligatorias (representante legal y tratamiento de datos). Las de grabación y publicación son opcionales. Si falta una autorización obligatoria, no se puede activar la matrícula.",
       "palabrasClave": [
         "menor",
         "menores",
@@ -141,7 +154,8 @@
         "autorizacion"
       ],
       "enlaces": [
-        { "texto": "Información para familias", "href": "/familias" }
+        { "texto": "Información para familias", "href": "/familias" },
+        { "texto": "soporte@innovateacademy.site", "href": "mailto:soporte@innovateacademy.site" }
       ]
     },
     {
@@ -151,7 +165,7 @@
         "¿Puedo desistir o pedir un reembolso?",
         "¿Cómo funciona el derecho de desistimiento?"
       ],
-      "respuesta": "Tienes 14 días naturales desde la contratación para desistir sin dar motivos. Puedes hacerlo desde la página de desistimiento o por correo. Si desistes antes de que empiece el curso, se devuelve el 100 %. Si ya empezó, se devuelve la parte proporcional: importe pagado × sesiones restantes ÷ sesiones totales. El reembolso se hace en un máximo de 14 días por el mismo medio de pago.",
+      "respuesta": "Tienes 14 días naturales desde la contratación (cuando completas el pago y se confirma la matrícula) para desistir sin dar motivos. Puedes hacerlo con sesión iniciada desde «Mi Curso» o desde la página de desistimiento: registras la solicitud, ves el importe estimado y recibes un acuse de recibo inmediato en soporte duradero. También puedes hacerlo por correo a soporte@innovateacademy.site o desde el formulario de soporte. Si desistes antes de que empiece la cohorte se devuelve el 100 %; si ya empezó, la parte proporcional: importe pagado × sesiones restantes ÷ sesiones totales. El reembolso se hace en un máximo de 14 días naturales por el mismo medio de pago.",
       "palabrasClave": [
         "desistir",
         "desistimiento",
@@ -168,7 +182,8 @@
         "arrepentimiento"
       ],
       "enlaces": [
-        { "texto": "Política de desistimiento", "href": "/desistimiento" }
+        { "texto": "Desistimiento y reembolsos", "href": "/desistimiento" },
+        { "texto": "Ir a Mi Curso", "href": "/mi-curso" }
       ]
     },
     {
@@ -233,7 +248,7 @@
         "¿Se puede pagar a plazos?",
         "¿Hay pago mensual?"
       ],
-      "respuesta": "Sí, HTML / CSS permite pagar en 4 mensualidades de 240 € o 912 € al completo con un 5 % de descuento. Para el resto de cursos, el medio y las condiciones de pago se indican en la ficha y en el correo de confirmación.",
+      "respuesta": "No. El pago es único por el curso completo o por el pack, con impuestos incluidos. No hay pago mensual ni fraccionamiento. Los packs aplican ya un 15 % de ahorro sobre los cursos incluidos. El cobro se realiza a través de Stripe Checkout.",
       "palabrasClave": [
         "pagar a plazos",
         "pago a plazos",
@@ -243,7 +258,7 @@
         "fraccionar"
       ],
       "enlaces": [
-        { "texto": "Ficha de HTML / CSS", "href": "/cursos/html-css/programa" }
+        { "texto": "Ver cursos y precios", "href": "/cursos" }
       ]
     },
     {
@@ -253,7 +268,7 @@
         "¿Qué métodos de pago aceptáis?",
         "¿Puedo pagar con tarjeta?"
       ],
-      "respuesta": "El medio de pago se indica en la ficha del curso y en el correo de confirmación. No almacenamos datos de tarjeta: cuando se use una pasarela de pago, será el proveedor quien procese esos datos. Si tienes una preferencia concreta, consúltala con soporte antes de pagar.",
+      "respuesta": "El pago se realiza con tarjeta a través de Stripe Checkout, en un único pago por el curso completo o por el pack. La web nunca almacena ni ve los datos de tarjeta: los procesa Stripe. No tenemos habilitados transferencia, Bizum ni PayPal; si tienes una duda concreta, consúltala con soporte antes de pagar.",
       "palabrasClave": [
         "metodos de pago",
         "como pagar",
@@ -272,7 +287,7 @@
         "¿Puedo pedir factura?",
         "Necesito una factura del curso"
       ],
-      "respuesta": "Sí. Escríbenos desde soporte con el nombre o razón social, NIF/CIF y los datos de facturación, indicando el curso y el correo con el que te matriculaste.",
+      "respuesta": "Sí. En el formulario de matrícula puedes marcar la factura con datos fiscales e indicar nombre o razón social, NIF/NIE/VAT, país fiscal y domicilio. Si necesitas modificarla o pedir una factura posterior, escríbenos desde soporte indicando el curso, la referencia de matrícula y el correo con el que te matriculaste.",
       "palabrasClave": [
         "factura",
         "facturas",
@@ -295,7 +310,7 @@
         "¿Hay becas o descuentos?",
         "¿Tenéis algún cupón?"
       ],
-      "respuesta": "No tenemos becas publicadas. El descuento disponible es el de los packs, un 15 % sobre los cursos incluidos, y el 5 % por pago completo en HTML / CSS. Si quieres consultar un caso concreto, escríbenos.",
+      "respuesta": "No tenemos becas publicadas. El único descuento disponible es el de los packs: un 15 % sobre la suma de los cursos incluidos. No hay cupones adicionales ni descuento por pago completo en HTML / CSS. Si quieres consultar un caso concreto, escríbenos.",
       "palabrasClave": [
         "becas",
         "beca",

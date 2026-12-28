@@ -86,10 +86,10 @@ export default function AvisoLegal() {
       <LegalSection title="2. Objeto">
         <p>
           La Web da información sobre los cursos de Innovate Academy y permite
-          solicitar la inscripción en ellos. El acceso y uso de la Web atribuye
-          la condición de usuario e implica la aceptación de este Aviso Legal,
-          sin perjuicio de las Condiciones de contratación y de la Política de
-          privacidad, que también resultan aplicables.
+          matricularte y pagar la contratación de los mismos. El acceso y uso de
+          la Web atribuye la condición de usuario e implica la aceptación de
+          este Aviso Legal, sin perjuicio de las Condiciones de contratación y
+          de la Política de privacidad, que también resultan aplicables.
         </p>
       </LegalSection>
 
@@ -117,8 +117,9 @@ export default function AvisoLegal() {
         <p>
           La Web utiliza servicios de terceros necesarios para su
           funcionamiento: Google (inicio de sesión con Google, correo
-          electrónico, Google Meet y Google Sheets para la gestión de
-          inscripciones), Supabase (base de datos de cursos) y Vercel
+          electrónico, Google Meet, Google Sheets/Apps Script, Google Analytics 4
+          y Google Tag Manager), Stripe (procesamiento de los pagos del curso o
+          pack), Supabase (base de datos de cursos, matrículas y pagos) y Vercel
           (alojamiento). También puede enlazar a redes sociales u otros sitios.
           Innovate Academy no controla ni responde de los contenidos o políticas
           de esos servicios, que se rigen por sus propias condiciones.

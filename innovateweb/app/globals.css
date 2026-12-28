@@ -40,3 +40,42 @@ button {
 button:disabled {
   cursor: not-allowed;
 }
+
+/* Animaciones suaves de los adornos navideños */
+@keyframes navidad-sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes navidad-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(14deg);
+  }
+}
+
+.navidad-sway {
+  transform-origin: 50% 0%;
+  animation: navidad-sway 4.8s ease-in-out infinite;
+}
+
+.navidad-twinkle {
+  animation: navidad-twinkle 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navidad-sway,
+  .navidad-twinkle {
+    animation: none;
+  }
+}

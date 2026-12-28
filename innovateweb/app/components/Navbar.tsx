@@ -1,13 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+import LogoSanta from "./navidad/LogoSanta";
 
-const LockIcon = () => (
+const LockIcon = ({
+  className = "ml-1 h-4 w-4 text-muted",
+}: {
+  className?: string;
+}) => (
   <svg
-    className="ml-1 h-4 w-4 text-muted"
+    className={className}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -40,7 +44,6 @@ interface GoogleUser {
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [user, setUser] = useState<GoogleUser | null>(null);
   const [loading, setLoading] = useState(true);
@@ -64,25 +67,27 @@ export default function Navbar() {
     fetchSession();
   }, []);
 
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname?.startsWith(`${href}/`);
+
   const handleLogout = async () => {
     setUserMenuOpen(false);
     await fetch("/api/auth/logout", { method: "POST" });
-    window.location.href = "/";
+    window.location.replace("/");
   };
 
   return (
-    <header className="border-b border-border bg-background">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
+    <header className="relative border-b border-border bg-background">
+      <div
+        aria-hidden="true"
+        className="h-[3px] w-full bg-[linear-gradient(90deg,#c72c3c_0_25%,#f6e7c9_25%_50%,#17836f_50%_75%,#e8a63a_75%_100%)] bg-[length:112px_3px]"
+      />
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:h-16 sm:px-6">
         <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/LogoInnovateAcademy.png"
-            alt="Innovate Academy"
-            width={40}
-            height={40}
-            className="rounded-md"
-            priority
-          />
-          <span className="hidden text-lg font-semibold tracking-tight sm:inline">
+          <LogoSanta size={40} priority />
+          <span className="truncate text-base font-semibold tracking-tight sm:text-lg">
             Innovate Academy
           </span>
         </Link>
@@ -104,7 +109,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={
-                    pathname === link.href
+                    isActive(link.href)
                       ? "font-semibold text-brand"
                       : "text-muted hover:text-foreground"
                   }
@@ -118,29 +123,34 @@ export default function Navbar() {
 
         <Link
           href="/comunidad"
-          className="hidden text-sm text-muted hover:text-foreground md:block"
+          className={`hidden text-sm hover:text-foreground md:block ${
+            isActive("/comunidad") ? "font-semibold text-brand" : "text-muted"
+          }`}
         >
           Comunidad
         </Link>
 
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {loading ? (
-            <div className="h-2 w-2 animate-pulse rounded-full bg-brand" />
+            <div className="hidden h-2 w-2 animate-pulse rounded-full bg-brand md:block" />
           ) : user ? (
             <div className="relative">
               <button
                 onClick={() => setUserMenuOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full bg-gray-100 px-2 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-200 sm:px-3"
+                aria-expanded={userMenuOpen}
+                aria-haspopup="menu"
+                aria-label={`Cuenta de ${user.name}`}
+                className="flex items-center gap-2 rounded-full border border-border bg-white px-1.5 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-colors hover:bg-panel sm:px-3"
               >
                 {user.picture ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={user.picture}
-                    alt={user.name}
-                    className="h-6 w-6 rounded-full object-cover"
+                    alt=""
+                    className="h-7 w-7 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-600">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-600">
                     {user.name.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -150,24 +160,24 @@ export default function Navbar() {
               </button>
 
               {userMenuOpen && (
-                <div className="absolute right-0 z-50 mt-2 w-48 rounded-lg border border-border bg-white p-2 shadow-lg">
-                  <a
+                <div className="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-border bg-white p-2 shadow-lg">
+                  <Link
                     href="/dashboard"
                     onClick={() => setUserMenuOpen(false)}
-                    className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-panel"
                   >
                     Mi panel
-                  </a>
-                  <a
+                  </Link>
+                  <Link
                     href="/perfil"
                     onClick={() => setUserMenuOpen(false)}
-                    className="block rounded px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                    className="block rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-panel"
                   >
                     Ver perfil
-                  </a>
+                  </Link>
                   <button
                     onClick={handleLogout}
-                    className="block w-full rounded px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
+                    className="block w-full rounded-lg px-3 py-2 text-left text-sm text-red-600 hover:bg-red-50"
                   >
                     Cerrar sesión
                   </button>
@@ -175,120 +185,75 @@ export default function Navbar() {
               )}
             </div>
           ) : (
-            <a
+            <Link
               href="/login"
-              className="whitespace-nowrap rounded-lg bg-brand px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-brand-hover sm:px-4 sm:py-2.5 sm:text-sm"
+              className="hidden whitespace-nowrap rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover md:inline-flex"
             >
-              <span className="sm:hidden">Entrar</span>
-              <span className="hidden sm:inline">Iniciar sesión</span>
-            </a>
+              Iniciar sesión
+            </Link>
           )}
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((value) => !value)}
-            aria-expanded={menuOpen}
-            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="flex h-11 w-11 items-center justify-center rounded-lg text-brand transition-colors hover:bg-panel md:hidden"
-          >
-            <svg
-              className="h-5 w-5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              {menuOpen ? (
-                <path d="M6 6l12 12M18 6L6 18" />
-              ) : (
-                <path d="M4 7h16M4 12h16M4 17h16" />
-              )}
-            </svg>
-          </button>
         </div>
       </nav>
 
-      {menuOpen && (
-        <ul className="flex flex-col gap-1 border-t border-border px-4 py-3 text-sm md:hidden">
-          {LINKS.map((link) => (
-            <li key={link.href}>
-              {link.requiresAuth && !user && !loading ? (
-                <a
-                  href="/login"
-                  onClick={() => setMenuOpen(false)}
-                  className="flex items-center rounded-lg px-3 py-2.5 text-muted hover:bg-panel hover:text-foreground"
-                >
-                  {link.label}
-                  <LockIcon />
-                </a>
-              ) : (
-                <Link
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`block rounded-lg px-3 py-2.5 ${
-                    pathname === link.href
-                      ? "bg-panel font-semibold text-brand"
-                      : "text-muted hover:bg-panel hover:text-foreground"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              )}
-            </li>
-          ))}
-          <li>
-            <Link
-              href="/comunidad"
-              onClick={() => setMenuOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-muted hover:bg-panel hover:text-foreground"
-            >
-              Comunidad
-            </Link>
-          </li>
-          {loading || !user ? (
-            <li className="border-t border-border pt-2">
-              <a
-                href="/login"
-                onClick={() => setMenuOpen(false)}
-                className="block rounded-lg bg-brand px-3 py-2.5 text-center font-semibold text-white"
+      <div className="border-t border-border/70 bg-white/85 md:hidden">
+        <nav
+          aria-label="Navegación móvil"
+          className="mx-auto max-w-6xl px-3 py-2 sm:px-6"
+        >
+          <ul className="flex flex-wrap items-center gap-1 text-xs font-medium sm:gap-1.5">
+            {LINKS.map((link) => {
+              const active = isActive(link.href);
+
+              return (
+                <li key={link.href}>
+                  {link.requiresAuth && !user && !loading ? (
+                    <Link
+                      href="/login"
+                      className="inline-flex items-center whitespace-nowrap rounded-full px-2 py-1.5 text-muted transition-colors hover:bg-panel hover:text-foreground sm:px-2.5"
+                    >
+                      {link.label}
+                      <LockIcon className="ml-1 h-3.5 w-3.5 text-muted/80" />
+                    </Link>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-1.5 transition-colors sm:px-2.5 ${
+                        active
+                          ? "bg-brand/10 font-semibold text-brand"
+                          : "text-muted hover:bg-panel hover:text-foreground"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
+            <li>
+              <Link
+                href="/comunidad"
+                className={`inline-flex items-center whitespace-nowrap rounded-full px-2 py-1.5 transition-colors sm:px-2.5 ${
+                  isActive("/comunidad")
+                    ? "bg-brand/10 font-semibold text-brand"
+                    : "text-muted hover:bg-panel hover:text-foreground"
+                }`}
               >
-                Iniciar sesión con Google
-              </a>
+                Comunidad
+              </Link>
             </li>
-          ) : (
-            <>
-              <li className="border-t border-border pt-2">
-                <a
-                  href="/dashboard"
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-gray-700 hover:bg-gray-100"
-                >
-                  Mi panel
-                </a>
-              </li>
+            {!loading && !user ? (
               <li>
-                <a
-                  href="/perfil"
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-gray-700 hover:bg-gray-100"
+                <Link
+                  href="/login"
+                  className="inline-flex items-center whitespace-nowrap rounded-full bg-brand px-3 py-1.5 font-semibold text-white shadow-[0_8px_20px_-10px_rgba(59,130,246,0.9)] transition-colors hover:bg-brand-hover sm:px-3.5"
                 >
-                  Ver perfil
-                </a>
+                  Iniciar sesión
+                </Link>
               </li>
-              <li>
-                <button
-                  onClick={handleLogout}
-                  className="block w-full rounded-lg px-3 py-2.5 text-left text-red-600 hover:bg-red-50"
-                >
-                  Cerrar sesión
-                </button>
-              </li>
-            </>
-          )}
-        </ul>
-      )}
+            ) : null}
+          </ul>
+        </nav>
+      </div>
     </header>
   );
 }

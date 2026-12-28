@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { LEGAL_INFO, titularLegal } from "../lib/legal";
 import SocialLinks from "./SocialLinks";
+import LogoSanta from "./navidad/LogoSanta";
 
 const ACADEMIA = [
   { href: "/cursos", label: "Cursos" },
@@ -24,23 +24,17 @@ const LEGAL = [
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-white">
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-6xl px-4 py-9 sm:px-6 sm:py-10">
+        <div className="grid gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <Image
-                src="/LogoInnovateAcademy.png"
-                alt="Innovate Academy"
-                width={36}
-                height={36}
-                className="rounded-md"
-              />
+              <LogoSanta size={36} />
               <span className="text-base font-semibold">Innovate Academy</span>
             </div>
-            <p className="mt-3 text-xs leading-relaxed text-muted">
+            <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-muted sm:text-xs">
               Academia de programación y creación tecnológica en directo por Google Meet.
             </p>
-            <div className="mt-4 space-y-1 text-[11px] text-muted">
+            <div className="mt-4 space-y-1.5 text-xs text-muted sm:text-[11px]">
               <p className="font-semibold text-foreground">{titularLegal}</p>
               {LEGAL_INFO.nif ? <p>NIF/CIF: {LEGAL_INFO.nif}</p> : null}
               {LEGAL_INFO.domicilio ? <p>{LEGAL_INFO.domicilio}</p> : null}
@@ -58,8 +52,10 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider">Academia</h3>
-            <ul className="mt-4 flex flex-col gap-2 text-xs text-muted">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/80">
+              Academia
+            </h3>
+            <ul className="mt-3.5 flex flex-col gap-2.5 text-[13px] text-muted sm:gap-2 sm:text-xs">
               {ACADEMIA.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-foreground">
@@ -71,13 +67,17 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider">Redes</h3>
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/80">
+              Redes
+            </h3>
             <SocialLinks />
           </div>
 
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider">Legal</h3>
-            <ul className="mt-4 flex flex-col gap-2 text-xs text-muted">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground/80">
+              Legal
+            </h3>
+            <ul className="mt-3.5 flex flex-col gap-2.5 text-[13px] text-muted sm:gap-2 sm:text-xs">
               {LEGAL.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="hover:text-foreground">
