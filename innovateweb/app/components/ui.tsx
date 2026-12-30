@@ -201,25 +201,6 @@ export function PriceSummary({
 }
 
 export function CourseStatus({ cohort }: { cohort: CohortRecord | null }) {
-  if (!cohort) {
-    return <StatusBadge tone="neutral">Próxima edición por anunciar</StatusBadge>;
-  }
-  const state = canCohortEnroll(cohort);
-  const free = getCohortFreeSeats(cohort);
-
-  if (state.reason === "ok") {
-    return (
-      <StatusBadge tone="success">
-        Abierta · {free} {free === 1 ? "plaza libre" : "plazas libres"}
-      </StatusBadge>
-    );
-  }
-  if (state.reason === "full") {
-    return <StatusBadge tone="warning">Completa · Lista de espera</StatusBadge>;
-  }
-  if (state.reason === "started") {
-    return <StatusBadge tone="neutral">Cohorte iniciada</StatusBadge>;
-  }
   return <StatusBadge tone="neutral">Cerrada</StatusBadge>;
 }
 

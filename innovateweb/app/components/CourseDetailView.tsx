@@ -22,12 +22,7 @@ export default function CourseDetailView({
     cohorts.find((c) => canCohortEnroll(c).canEnroll) ?? cohorts[0] ?? null;
   const enrollState = nextCohort ? canCohortEnroll(nextCohort).reason : "closed";
 
-  const ctaLabel =
-    enrollState === "ok"
-      ? "Matricularme"
-      : enrollState === "full"
-        ? "Unirme a la lista de espera"
-        : "Avísame de la próxima";
+  const ctaLabel = "Cursos cerrados";
 
   const groupedModules = Array.from(
     new Map(course.syllabus.map((m) => [m.mes, m])).values()
@@ -223,16 +218,9 @@ export default function CourseDetailView({
                 </strong>
               </p>
             )}
-            <Link
-              href={
-                nextCohort
-                  ? `/matricula/${course.slug}?cohort=${encodeURIComponent(nextCohort.id)}`
-                  : `/matricula/${course.slug}`
-              }
-              className="block w-full rounded-lg bg-brand py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-brand-hover"
-            >
+            <span className="block w-full rounded-lg bg-gray-200 py-3 text-center text-sm font-semibold text-gray-500">
               {ctaLabel}
-            </Link>
+            </span>
             <Link
               href="/soporte"
               className="block w-full rounded-lg border border-border bg-white py-2.5 text-center text-xs font-semibold text-foreground hover:bg-gray-50"
