@@ -231,12 +231,7 @@ export function CourseCard({
   nextCohort: CohortRecord | null;
 }) {
   const availability = nextCohort ? canCohortEnroll(nextCohort).reason : "closed";
-  const ctaLabel =
-    availability === "ok"
-      ? "Matricularme"
-      : availability === "full"
-        ? "Lista de espera"
-        : "Avísame de la próxima";
+  const ctaLabel = "Matrículas se abren pronto";
 
   return (
     <article
@@ -280,12 +275,11 @@ export function CourseCard({
       </div>
 
       <div className="mt-auto flex flex-col gap-2.5 pt-5">
-        <Link
-          href={`/matricula/${course.slug}`}
-          className="inline-flex w-full items-center justify-center rounded-xl bg-brand px-4 py-3 text-center text-sm font-semibold text-white shadow-[0_12px_26px_-16px_rgba(59,130,246,0.9)] transition-colors hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+        <span
+          className="inline-flex w-full items-center justify-center rounded-xl bg-gray-200 px-4 py-3 text-center text-sm font-semibold text-gray-500"
         >
           {ctaLabel}
-        </Link>
+        </span>
         <Link
           href={`/curso?c=${encodeURIComponent(course.slug)}`}
           className="self-start rounded-lg text-xs font-semibold text-brand transition-colors hover:text-brand-hover"

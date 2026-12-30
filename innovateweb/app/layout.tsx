@@ -101,6 +101,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           `}
         </Script>
         <Navbar />
+        <div className="w-full bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-white">
+          🚧 Esta página está en desarrollo — Los contenidos y funcionalidades pueden cambiar.
+        </div>
         <div className="flex-1">{children}</div>
         <Footer />
         <Chatbot />
