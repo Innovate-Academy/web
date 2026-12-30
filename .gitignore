@@ -15,3 +15,4 @@ innovateweb/tmp/
 # Caché de TypeScript
 *.tsbuildinfo
 
+innovateweb/.env

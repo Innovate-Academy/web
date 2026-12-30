@@ -231,7 +231,7 @@ export function CourseCard({
   nextCohort: CohortRecord | null;
 }) {
   const availability = nextCohort ? canCohortEnroll(nextCohort).reason : "closed";
-  const ctaLabel = "Matrículas se abren pronto";
+  const ctaLabel = "Cursos cerrados";
 
   return (
     <article
