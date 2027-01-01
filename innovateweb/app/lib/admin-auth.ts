@@ -86,7 +86,7 @@ export async function isAdminAuthenticated(): Promise<boolean> {
  */
 export async function requireAdminPage(): Promise<void> {
   if (!adminPanelConfigured() || !(await isAdminAuthenticated())) {
-    redirect("/panel-gestion-9x7/login");
+    redirect("/admin/login");
   }
 }
 

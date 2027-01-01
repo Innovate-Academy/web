@@ -5,9 +5,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const LINKS = [
-  { href: "/panel-gestion-9x7", label: "Resumen y catálogo", exact: true },
-  { href: "/panel-gestion-9x7#alumnos", label: "Alumnos" },
-  { href: "/panel-gestion-9x7#catalogo", label: "Cursos y packs" },
+  { href: "/admin", label: "Resumen y catálogo", exact: true },
+  { href: "/admin#alumnos", label: "Alumnos" },
+  { href: "/admin#catalogo", label: "Cursos y packs" },
   { href: "/cursos", label: "Ver web" },
 ];
 
@@ -30,7 +30,7 @@ export default function AdminNav() {
     try {
       await fetch("/api/admin/logout", { method: "POST" });
     } finally {
-      router.replace("/panel-gestion-9x7/login");
+      router.replace("/admin/login");
       router.refresh();
     }
   }

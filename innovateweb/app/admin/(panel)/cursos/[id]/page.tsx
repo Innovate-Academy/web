@@ -56,7 +56,7 @@ export default async function EditarCursoPage({
           en Vercel y vuelve a desplegar.
         </p>
         <Link
-          href="/panel-gestion-9x7"
+          href="/admin"
           className="mt-3 inline-block text-sm font-semibold text-brand hover:underline"
         >
           Volver al listado
@@ -89,7 +89,7 @@ export default async function EditarCursoPage({
             Ver ficha pública ↗
           </Link>
           <Link
-            href="/panel-gestion-9x7"
+            href="/admin"
             className="text-sm font-semibold text-brand hover:underline"
           >
             Volver al listado

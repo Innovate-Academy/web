@@ -50,7 +50,7 @@ export default function AdminLoginForm() {
         setVerifying(false);
         return;
       }
-      window.location.href = "/panel-gestion-9x7";
+      window.location.href = "/admin";
     } catch {
       setError("No se pudo conectar. Inténtalo de nuevo.");
       setVerifying(false);

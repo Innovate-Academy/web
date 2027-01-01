@@ -19,7 +19,7 @@ export default async function NuevoCursoPage() {
           </p>
         </div>
         <Link
-          href="/panel-gestion-9x7"
+          href="/admin"
           className="text-sm font-semibold text-brand hover:underline"
         >
           Volver al listado

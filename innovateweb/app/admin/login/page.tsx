@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default async function AdminLoginPage() {
   const configurado = adminPanelConfigured();
-  if (configurado && (await isAdminAuthenticated())) redirect("/panel-gestion-9x7");
+  if (configurado && (await isAdminAuthenticated())) redirect("/admin");
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-12">

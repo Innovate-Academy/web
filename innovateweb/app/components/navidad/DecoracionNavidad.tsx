@@ -9,7 +9,7 @@ import {
 export default function DecoracionNavidad() {
   const pathname = usePathname();
 
-  if (pathname?.startsWith("/panel-gestion-9x7")) return null;
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <div
