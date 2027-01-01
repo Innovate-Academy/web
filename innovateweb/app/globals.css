@@ -1,13 +1,65 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
+  --background: #090d12;
+  --foreground: #f1f5f9;
+  --brand: #60a5fa;
+  --brand-hover: #3b82f6;
+  --muted: #94a3b8;
+  --border: #263244;
+  --panel: #111827;
+  --panel-subtle: #1e293b;
+  --panel-raised: #334155;
+  --input-background: #0f1720;
+  --disabled-background: #475569;
+  --gray-text: #e2e8f0;
+  --gray-muted: #94a3b8;
+  --amber-background: #422006;
+  --amber-border: #713f12;
+  --amber-text: #fcd34d;
+  --emerald-background: #052e16;
+  --emerald-border: #14532d;
+  --emerald-text: #86efac;
+  --red-background: #450a0a;
+  --red-border: #7f1d1d;
+  --red-text: #fca5a5;
+  --blue-background: #172554;
+  --blue-text: #93c5fd;
+  --indigo-background: #1e1b4b;
+  --indigo-text: #c4b5fd;
+  --background-line: rgba(148, 163, 184, 0.04);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
   --background: #fbfbf8;
   --foreground: #171717;
-  --brand: #3b82f6;
-  --brand-hover: #2563eb;
-  --muted: #6b7280;
-  --border: #ecece6;
-  --panel: #eef0fb;
+  --brand: #2563eb;
+  --brand-hover: #1d4ed8;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --panel: #ffffff;
+  --panel-subtle: #f1f5f9;
+  --panel-raised: #e2e8f0;
+  --input-background: #ffffff;
+  --disabled-background: #64748b;
+  --gray-text: #334155;
+  --gray-muted: #64748b;
+  --amber-background: #fffbeb;
+  --amber-border: #fde68a;
+  --amber-text: #92400e;
+  --emerald-background: #ecfdf5;
+  --emerald-border: #a7f3d0;
+  --emerald-text: #047857;
+  --red-background: #fef2f2;
+  --red-border: #fecaca;
+  --red-text: #b91c1c;
+  --blue-background: #eff6ff;
+  --blue-text: #2563eb;
+  --indigo-background: #eef2ff;
+  --indigo-text: #4f46e5;
+  --background-line: rgba(15, 23, 42, 0.035);
 }
 
 @theme inline {
@@ -29,8 +81,165 @@ html {
 
 body {
   background: var(--background);
+  background-image: linear-gradient(
+    to bottom,
+    var(--background-line) 1px,
+    transparent 1px
+  );
+  background-size: 100% 72px;
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+::selection {
+  background: rgba(96, 165, 250, 0.28);
+  color: #ffffff;
+}
+
+/* Keep existing Tailwind surface and status utilities readable in both themes. */
+.bg-white {
+  background-color: var(--panel) !important;
+}
+
+.bg-white\/85,
+.bg-white\/90 {
+  background-color: color-mix(in srgb, var(--panel) 90%, transparent) !important;
+}
+
+.bg-gray-50 {
+  background-color: var(--background) !important;
+}
+
+.bg-gray-100 {
+  background-color: var(--panel-subtle) !important;
+}
+
+.bg-gray-200 {
+  background-color: var(--panel-raised) !important;
+}
+
+.bg-gray-300 {
+  background-color: var(--disabled-background) !important;
+}
+
+.border-gray-100,
+.border-gray-200,
+.border-gray-300 {
+  border-color: var(--border) !important;
+}
+
+.text-gray-900,
+.text-gray-800,
+.text-gray-700,
+.text-gray-600 {
+  color: var(--gray-text) !important;
+}
+
+.text-gray-500 {
+  color: var(--gray-muted) !important;
+}
+
+.hover\:bg-gray-50:hover,
+.hover\:bg-gray-100:hover {
+  background-color: var(--panel-subtle) !important;
+}
+
+.bg-amber-50,
+.bg-amber-50\/50,
+.bg-amber-100 {
+  background-color: var(--amber-background) !important;
+}
+
+.bg-emerald-50,
+.bg-emerald-100,
+.bg-green-100 {
+  background-color: var(--emerald-background) !important;
+}
+
+.bg-red-50,
+.bg-red-100 {
+  background-color: var(--red-background) !important;
+}
+
+.bg-blue-50 {
+  background-color: var(--blue-background) !important;
+}
+
+.bg-indigo-100 {
+  background-color: var(--indigo-background) !important;
+}
+
+.border-amber-200,
+.border-amber-300 {
+  border-color: var(--amber-border) !important;
+}
+
+.border-emerald-200 {
+  border-color: var(--emerald-border) !important;
+}
+
+.border-red-200,
+.border-red-300 {
+  border-color: var(--red-border) !important;
+}
+
+.text-amber-800,
+.text-amber-900,
+.text-amber-700 {
+  color: var(--amber-text) !important;
+}
+
+.text-emerald-700,
+.text-emerald-800,
+.text-emerald-900,
+.text-green-600 {
+  color: var(--emerald-text) !important;
+}
+
+.text-red-700,
+.text-red-800,
+.text-red-900,
+.text-red-600,
+.text-red-500 {
+  color: var(--red-text) !important;
+}
+
+.text-blue-600 {
+  color: var(--blue-text) !important;
+}
+
+.text-indigo-600 {
+  color: var(--indigo-text) !important;
+}
+
+.text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.theme-toggle-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle-moon {
+  display: block;
+}
+
+input,
+textarea,
+select {
+  color: var(--foreground);
+  background-color: var(--input-background);
+  border-color: var(--border);
+  color-scheme: inherit;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
 }
 
 button {

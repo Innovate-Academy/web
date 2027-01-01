@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import AdminLoginForm from "@/app/components/admin/AdminLoginForm";
-import {
-  adminPanelConfigured,
-  isAdminAuthenticated,
-} from "@/app/lib/admin-auth";
+import { adminPanelConfigured, isAdminAuthenticated } from "@/app/lib/admin-auth";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default async function AdminLoginPage() {
-  if (await isAdminAuthenticated()) {
-    redirect("/admin");
-  }
-
   const configurado = adminPanelConfigured();
+  if (configurado && (await isAdminAuthenticated())) redirect("/admin");
 
   return (
     <main className="flex min-h-[70vh] items-center justify-center bg-background px-4 py-12">
@@ -31,7 +25,7 @@ export default async function AdminLoginPage() {
             Back office
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Zona privada para gestionar cursos, precios y programas.
+            Acceso protegido mediante contraseña maestra.
           </p>
         </div>
 
@@ -45,8 +39,7 @@ export default async function AdminLoginPage() {
               <code className="rounded bg-white px-1 py-0.5 text-[11px]">
                 ADMIN_PANEL_PASSWORD
               </code>{" "}
-              en Vercel (Settings → Environment Variables), vuelve a desplegar y
-              esta pantalla pedirá esa contraseña.
+              en el entorno del servidor para habilitar el acceso.
             </p>
           </div>
         )}

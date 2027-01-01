@@ -76,7 +76,8 @@ export default function Login() {
 
       const params = new URLSearchParams(window.location.search);
       const next = params.get("next");
-      window.location.href = next && next.startsWith("/") ? next : "/perfil";
+      window.location.href =
+        next?.startsWith("/") && !next.startsWith("//") ? next : "/perfil";
     } catch (err) {
       setLoginError(
         err instanceof Error ? err.message : "No se pudo iniciar sesión."

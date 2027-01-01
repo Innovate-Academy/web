@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error:
-          "El back office no está configurado. Añade ADMIN_PANEL_PASSWORD en Vercel y vuelve a desplegar.",
+          "El back office no está configurado. Define ADMIN_PANEL_PASSWORD en el entorno del servidor.",
       },
       { status: 503 }
     );

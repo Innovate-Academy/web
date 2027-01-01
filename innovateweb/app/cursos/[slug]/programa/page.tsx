@@ -14,12 +14,12 @@ export default async function CursoProgramaPage({
   if (!detail) {
     notFound();
   }
-
   return (
     <CourseDetailView
       course={detail.course}
       cohorts={detail.cohorts}
       includedCourses={detail.includedCourses}
+      hasLiveCohortData={detail.hasLiveCohortData}
     />
   );
 }

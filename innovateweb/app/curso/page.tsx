@@ -34,12 +34,12 @@ export default async function CursoQueryPage({
   if (!detail) {
     notFound();
   }
-
   return (
     <CourseDetailView
       course={detail.course}
       cohorts={detail.cohorts}
       includedCourses={detail.includedCourses}
+      hasLiveCohortData={detail.hasLiveCohortData}
     />
   );
 }
