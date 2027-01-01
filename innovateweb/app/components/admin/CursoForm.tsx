@@ -82,7 +82,7 @@ export default function CursoForm({
         return;
       }
 
-      router.push(`/admin?ok=${modo === "crear" ? "creado" : "guardado"}`);
+      router.push(`/panel-gestion-9x7?ok=${modo === "crear" ? "creado" : "guardado"}`);
       router.refresh();
     } catch {
       setError("No se pudo conectar. Inténtalo de nuevo.");
@@ -290,7 +290,7 @@ export default function CursoForm({
         </button>
 
         <Link
-          href="/admin"
+          href="/panel-gestion-9x7"
           className="rounded-lg border border-border bg-white px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-panel"
         >
           Cancelar

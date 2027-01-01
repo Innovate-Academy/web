@@ -45,7 +45,7 @@ export default function EliminarCursoButton({
         return;
       }
 
-      router.push("/admin?ok=eliminado");
+      router.push("/panel-gestion-9x7?ok=eliminado");
       router.refresh();
     } catch {
       setError("No se pudo conectar. Inténtalo de nuevo.");

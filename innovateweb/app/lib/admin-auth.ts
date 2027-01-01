@@ -21,7 +21,8 @@ function adminSecret(): string {
  * puede iniciar sesión, ni siquiera con una contraseña vacía.
  */
 export function adminPanelConfigured(): boolean {
-  return Boolean((process.env.ADMIN_PANEL_PASSWORD ?? "").trim());
+  const emails = (process.env.ADMIN_ALLOWED_EMAILS ?? "").trim();
+  return Boolean(emails);
 }
 
 function iguales(a: string, b: string): boolean {
@@ -85,7 +86,7 @@ export async function isAdminAuthenticated(): Promise<boolean> {
  */
 export async function requireAdminPage(): Promise<void> {
   if (!adminPanelConfigured() || !(await isAdminAuthenticated())) {
-    redirect("/admin/login");
+    redirect("/panel-gestion-9x7/login");
   }
 }
 

@@ -38,7 +38,7 @@ const LINKS: {
   { href: "/sobre-nosotros", label: "Sobre nosotros" },
   { href: "/soporte", label: "Soporte" },
   { href: "/postula", label: "Postulaciones" },
-  { href: "/admin", label: "Panel Admin", requiresAdmin: true },
+  { href: "/panel-gestion-9x7", label: "Panel Admin", requiresAdmin: true },
 ];
 
 interface GoogleUser {
@@ -230,7 +230,7 @@ export default function Navbar() {
                 <div className="absolute right-0 z-50 mt-2 w-48 rounded-xl border border-border bg-panel p-2 shadow-lg">
                   {user.adminOnly ? (
                     <Link
-                      href="/admin"
+                      href="/panel-gestion-9x7"
                       onClick={() => setUserMenuOpen(false)}
                       className="block whitespace-nowrap rounded-lg px-3 py-2 text-sm text-foreground hover:bg-panel-subtle"
                     >
