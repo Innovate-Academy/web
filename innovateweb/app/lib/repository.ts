@@ -132,13 +132,16 @@ function loadStore(): StoreData {
 }
 
 function saveStore(store: StoreData): void {
-  memoryStore = store;
   const filePath = getStoreFilePath();
   try {
     fs.writeFileSync(filePath, JSON.stringify(store, null, 2), "utf8");
-  } catch {
-    // ignore read-only fs in restricted runtime
+  } catch (error) {
+    if (process.env.NODE_ENV === "development") throw error;
+    memoryStore = store;
+    console.error("No se pudo persistir el almacén local:", error);
+    return;
   }
+  memoryStore = store;
 }
 
 export async function withStoreLock<T>(fn: (store: StoreData) => Promise<T> | T): Promise<T> {
@@ -209,10 +212,10 @@ export function releaseExpiredHoldsInStore(store: StoreData, now = new Date()): 
         e.status === "PENDIENTE_PAGO" &&
         (!e.hold_until || new Date(e.hold_until).getTime() >= now.getTime())
     ).length;
-    cohort.seats_confirmed = Math.max(
-      cohort.seats_confirmed,
-      store.enrollments.filter((e) => e.cohort_id === cohort.id && e.status === "ACTIVA").length
-    );
+    cohort.seats_confirmed = store.enrollments.filter(
+      (enrollment) =>
+        enrollment.cohort_id === cohort.id && enrollment.status === "ACTIVA"
+    ).length;
   }
 
   return released;
@@ -384,7 +387,9 @@ export async function getCourseBySlug(slug: string): Promise<{
   course: CourseRecord;
   cohorts: CohortRecord[];
   includedCourses: CourseRecord[];
+  hasLiveCohortData: boolean;
 } | null> {
+  const hasLiveCohortData = await hasSupabaseV3Tables();
   const { courses } = await getCatalogWithCohorts();
   const found = courses.find((c) => c.slug === slug);
   if (!found) return null;
@@ -397,29 +402,93 @@ export async function getCourseBySlug(slug: string): Promise<{
     course: found,
     cohorts: found.cohorts,
     includedCourses,
+    hasLiveCohortData,
   };
 }
 
 export async function getCohortAvailability(cohortId: string): Promise<{
   cohort: CohortRecord;
   course: CourseRecord;
+  occupiedSeats: number;
   freeSeats: number;
   enrollmentState: "ok" | "full" | "started" | "closed";
 } | null> {
+  if (await hasSupabaseV3Tables()) {
+    const sb = getSupabaseAdmin();
+    if (!sb) throw new Error("No se pudo crear el cliente de Supabase.");
+
+    const now = new Date().toISOString();
+    const [cohortResult, activeResult, pendingResult] = await Promise.all([
+      sb.from("cohorts").select("*").eq("id", cohortId).maybeSingle(),
+      sb
+        .from("enrollments")
+        .select("id", { count: "exact", head: true })
+        .eq("cohort_id", cohortId)
+        .eq("status", "ACTIVA"),
+      sb
+        .from("enrollments")
+        .select("id", { count: "exact", head: true })
+        .eq("cohort_id", cohortId)
+        .eq("status", "PENDIENTE_PAGO")
+        .gt("hold_until", now),
+    ]);
+    if (cohortResult.error) throw new Error(cohortResult.error.message);
+    if (activeResult.error) throw new Error(activeResult.error.message);
+    if (pendingResult.error) throw new Error(pendingResult.error.message);
+    if (!cohortResult.data) return null;
+
+    const cohort = cohortResult.data as CohortRecord;
+    const { data: courseData, error: courseError } = await sb
+      .from("courses")
+      .select("*")
+      .eq("id", cohort.course_id)
+      .maybeSingle();
+    if (courseError) throw new Error(courseError.message);
+    if (!courseData) return null;
+
+    const occupiedSeats =
+      (activeResult.count ?? 0) + (pendingResult.count ?? 0);
+    const actualCohort = {
+      ...cohort,
+      seats_confirmed: occupiedSeats,
+      seats_reserved: 0,
+    };
+    const state = canCohortEnroll(actualCohort);
+    return {
+      cohort: actualCohort,
+      course: courseData as CourseRecord,
+      occupiedSeats,
+      freeSeats: Math.max(0, cohort.max_capacity - occupiedSeats),
+      enrollmentState: state.reason,
+    };
+  }
+
   return withStoreLock((store) => {
     releaseExpiredHoldsInStore(store);
     const cohort = store.cohorts.find((c) => c.id === cohortId);
     if (!cohort) return null;
     const course = store.courses.find((c) => c.id === cohort.course_id);
     if (!course) return null;
-    const state = canCohortEnroll(cohort);
+    const occupiedSeats = store.enrollments.filter(
+      (enrollment) =>
+        enrollment.cohort_id === cohort.id &&
+        (enrollment.status === "ACTIVA" ||
+          enrollment.status === "PENDIENTE_PAGO")
+    ).length;
+    const actualCohort = {
+      ...cohort,
+      seats_confirmed: occupiedSeats,
+      seats_reserved: 0,
+    };
+    const state = canCohortEnroll(actualCohort);
     const freeSeats = Math.max(
       0,
-      cohort.max_capacity - cohort.seats_confirmed - cohort.seats_reserved
+      cohort.max_capacity - occupiedSeats
     );
     return {
-      cohort: { ...cohort },
+      cohort: actualCohort,
       course: { ...course },
+      occupiedSeats,
       freeSeats,
       enrollmentState: state.reason,
     };

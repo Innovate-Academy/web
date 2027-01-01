@@ -23,19 +23,17 @@ export default function CursosClient({
     return Array.from(set).sort((a, b) => a.localeCompare(b));
   }, [courses]);
 
-  const visibles = useMemo(
+  const cursosVisibles = useMemo(
     () =>
       area === "todas"
-        ? courses
-        : courses.filter((course) => course.is_pack || course.area === area),
+        ? courses.filter((course) => !course.is_pack)
+        : courses.filter((course) => !course.is_pack && course.area === area),
     [area, courses]
   );
+  const packs = courses.filter((course) => course.is_pack);
 
   return (
     <main>
-      <div className="w-full bg-amber-500 px-4 py-2 text-center text-sm font-semibold text-white">
-        🚧 Esta página está en desarrollo — Los contenidos y funcionalidades pueden cambiar.
-      </div>
       <section className="mx-auto max-w-6xl px-4 pb-8 pt-7 sm:px-6 sm:pb-10 sm:pt-12">
         <p className="inline-flex items-center gap-2 rounded-full border border-brand/15 bg-brand/5 px-3 py-1 text-[11px] font-semibold text-brand sm:text-xs">
           <span
@@ -59,10 +57,11 @@ export default function CursosClient({
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="text-[1.45rem] font-bold tracking-tight sm:text-2xl">
-              Todos los cursos
+              Cursos Individuales
             </h2>
             <span className="mt-1 block text-xs text-muted">
-              {visibles.length} {visibles.length === 1 ? "curso" : "cursos"}
+              {cursosVisibles.length}{" "}
+              {cursosVisibles.length === 1 ? "curso" : "cursos"}
             </span>
           </div>
 
@@ -85,13 +84,13 @@ export default function CursosClient({
           )}
         </div>
 
-        {visibles.length === 0 ? (
+        {cursosVisibles.length === 0 ? (
           <p className="mt-10 text-sm text-muted">
             No hay cursos disponibles en este momento.
           </p>
         ) : (
           <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {visibles.map((course) => (
+            {cursosVisibles.map((course) => (
               <CourseCard
                 key={course.id}
                 course={course}
@@ -99,6 +98,26 @@ export default function CursosClient({
               />
             ))}
           </div>
+        )}
+
+        {packs.length > 0 && (
+          <section className="mt-12 border-t border-border pt-8 sm:mt-16 sm:pt-10">
+            <h2 className="text-[1.45rem] font-bold tracking-tight sm:text-2xl">
+              Packs de Ahorro
+            </h2>
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {packs.map((pack) => (
+                <CourseCard
+                  key={pack.id}
+                  course={pack}
+                  nextCohort={pack.nextCohort}
+                  includedCourses={courses.filter((course) =>
+                    pack.pack_course_slugs.includes(course.slug)
+                  )}
+                />
+              ))}
+            </div>
+          </section>
         )}
       </section>
     </main>

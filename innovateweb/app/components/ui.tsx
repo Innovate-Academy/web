@@ -3,11 +3,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import {
-  canCohortEnroll,
   extractTaxFromGrossCents,
   formatCents,
   formatLocalizedDate,
-  getCohortFreeSeats,
   type CohortRecord,
   type CourseRecord,
 } from "../lib/domain";
@@ -140,10 +138,10 @@ export function PriceSummary({
   taxRateBps,
 }: {
   courseTitle: string;
-  cohortName: string;
-  startDate: string;
-  timezone: string;
-  scheduleText: string;
+  cohortName?: string;
+  startDate?: string;
+  timezone?: string;
+  scheduleText?: string;
   amountCents: number;
   currency: string;
   taxRateBps: number;
@@ -153,9 +151,17 @@ export function PriceSummary({
     taxRateBps
   );
   const taxPct = Math.round(taxRateBps / 100);
+  const cohortDetails =
+    cohortName &&
+      startDate &&
+      timezone &&
+      scheduleText &&
+      !Number.isNaN(new Date(startDate).getTime())
+      ? { cohortName, startDate, timezone, scheduleText }
+    : null;
 
   return (
-    <div className="rounded-xl border border-border bg-white p-5">
+    <div className="rounded-xl border border-border bg-panel p-5">
       <p className="text-[11px] font-semibold uppercase tracking-widest text-brand">
         Resumen del pedido
       </p>
@@ -164,22 +170,31 @@ export function PriceSummary({
           <dt className="text-muted">Curso</dt>
           <dd className="text-right font-semibold text-foreground">{courseTitle}</dd>
         </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-muted">Cohorte</dt>
-          <dd className="text-right font-medium text-foreground">{cohortName}</dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-muted">Inicio</dt>
-          <dd className="text-right text-foreground">
-            {formatLocalizedDate(startDate, timezone)}
-          </dd>
-        </div>
-        <div className="flex justify-between gap-4">
-          <dt className="text-muted">Horario</dt>
-          <dd className="text-right text-foreground">
-            {scheduleText} ({timezone})
-          </dd>
-        </div>
+        {cohortDetails ? (
+          <>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Cohorte</dt>
+              <dd className="text-right font-medium text-foreground">
+                {cohortDetails.cohortName}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Inicio</dt>
+              <dd className="text-right text-foreground">
+                {formatLocalizedDate(
+                  cohortDetails.startDate,
+                  cohortDetails.timezone
+                )}
+              </dd>
+            </div>
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">Horario</dt>
+              <dd className="text-right text-foreground">
+                {cohortDetails.scheduleText} ({cohortDetails.timezone})
+              </dd>
+            </div>
+          </>
+        ) : null}
         <div className="border-t border-border pt-2.5 flex justify-between gap-4">
           <dt className="text-muted">Base imponible</dt>
           <dd className="text-right text-foreground">{formatCents(netCents, currency)}</dd>
@@ -200,31 +215,32 @@ export function PriceSummary({
   );
 }
 
-export function CourseStatus({ cohort }: { cohort: CohortRecord | null }) {
-  return <StatusBadge tone="neutral">Cerrada</StatusBadge>;
+export function CourseStatus() {
+  return <StatusBadge tone="info">Próximamente</StatusBadge>;
 }
 
 export function CourseCard({
   course,
   nextCohort,
+  includedCourses = [],
 }: {
   course: CourseRecord;
   nextCohort: CohortRecord | null;
+  includedCourses?: CourseRecord[];
 }) {
-  const availability = nextCohort ? canCohortEnroll(nextCohort).reason : "closed";
-  const ctaLabel = "Cursos cerrados";
+  const ctaLabel = "Próximamente";
 
   return (
     <article
-      className={`flex min-w-0 flex-col rounded-2xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)] motion-reduce:transform-none ${
-        course.is_pack ? "bg-panel/60" : ""
-      }`}
+      className="flex min-w-0 flex-col rounded-2xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[0_18px_40px_-24px_rgba(15,23,42,0.35)] motion-reduce:transform-none"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-xs font-semibold text-brand">
-          {course.is_pack ? `PACK · ${course.pack_discount_pct}% ahorro` : `${course.area} · ${course.duration_label}`}
+          {course.is_pack
+            ? "PACK"
+            : `${course.area} · ${course.duration_label}`}
         </span>
-        <CourseStatus cohort={nextCohort} />
+        <CourseStatus />
       </div>
 
       <h3 className="mt-3 text-lg font-bold leading-snug text-foreground">
@@ -240,11 +256,21 @@ export function CourseCard({
         </p>
       )}
 
-      {nextCohort && (
-        <p className="mt-1.5 text-xs text-muted">
-          Próximo inicio: {formatLocalizedDate(nextCohort.start_date, nextCohort.timezone)}
-        </p>
-      )}
+      {course.is_pack && includedCourses.length > 0 ? (
+        <div className="mt-4">
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+            Cursos incluidos
+          </p>
+          <ul className="mt-1.5 space-y-1 text-xs text-muted">
+            {includedCourses.map((includedCourse) => (
+              <li key={includedCourse.id} className="flex items-start gap-2">
+                <span className="text-brand" aria-hidden="true">✓</span>
+                <span>{includedCourse.title}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
 
       <div className="mt-5 border-t border-border pt-4">
         <p className="text-xl font-bold text-foreground">

@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 export const ADMIN_COOKIE = "admin_session";
 export const ADMIN_MAX_AGE = 60 * 60 * 12;
 
-const ADMIN_MESSAGE = "innovate-admin-v1";
+const ADMIN_MESSAGE = "innovate-admin-password-v2";
 
 function adminSecret(): string {
   const dedicado = (process.env.ADMIN_PANEL_SECRET ?? "").trim();
@@ -61,49 +61,48 @@ export function adminSessionCookieOptions() {
   };
 }
 
-export async function isAdminAuthenticated(): Promise<boolean> {
-  if (!adminPanelConfigured()) return false;
-
-  const store = await cookies();
-  const cookie = store.get(ADMIN_COOKIE);
-
-  if (!cookie?.value) return false;
-
-  const [emitido, firma] = cookie.value.split(".");
-
+function isValidAdminCookie(value: string | undefined): boolean {
+  if (!value) return false;
+  const [emitido, firma] = value.split(".");
   if (!emitido || !firma) return false;
 
   const esperada = firmaSesion(emitido);
-
   if (!iguales(firma, esperada)) return false;
-
   const segundos = Number.parseInt(emitido, 36);
-
   if (!Number.isFinite(segundos)) return false;
-
   const edad = Math.floor(Date.now() / 1000) - segundos;
-
   return edad >= 0 && edad <= ADMIN_MAX_AGE;
+}
+
+export async function isAdminAuthenticated(): Promise<boolean> {
+  if (!adminPanelConfigured()) return false;
+  const store = await cookies();
+  return isValidAdminCookie(store.get(ADMIN_COOKIE)?.value);
 }
 
 /**
  * Para páginas del panel. Redirige al login si no hay sesión de administrador.
  */
 export async function requireAdminPage(): Promise<void> {
-  if (!(await isAdminAuthenticated())) {
+  if (!adminPanelConfigured() || !(await isAdminAuthenticated())) {
     redirect("/admin/login");
   }
 }
 
 /**
- * Para rutas de API. Devuelve una respuesta 401 si no hay sesión válida.
+ * Para rutas de API. Comprueba la contraseña maestra mediante la cookie firmada.
  */
 export async function requireAdminApi(): Promise<Response | null> {
-  if (!(await isAdminAuthenticated())) {
+  if (!adminPanelConfigured()) {
     return Response.json(
-      { error: "No autorizado. Inicia sesión en el back office." },
-      { status: 401 }
+      { error: "El panel de administración no está configurado." },
+      { status: 503 }
     );
+  }
+
+  const store = await cookies();
+  if (!isValidAdminCookie(store.get(ADMIN_COOKIE)?.value)) {
+    return Response.json({ error: "Inicia sesión en el panel de administración." }, { status: 401 });
   }
 
   return null;

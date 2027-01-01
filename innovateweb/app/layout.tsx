@@ -9,7 +9,7 @@ import "./globals.css";
 const SITE_TITLE = "Innovate Academy | Academia de programación en directo";
 const SITE_DESCRIPTION =
   "Nueve cursos de programación y tres packs en directo por Google Meet. Grupos reducidos, proyecto final y matrícula directa online.";
-const BRAND_VERSION = "3";
+const BRAND_VERSION = "4";
 const OG_IMAGE = `/brand/innovate-og-image.png?v=${BRAND_VERSION}`;
 
 export const metadata: Metadata = {
@@ -86,8 +86,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es">
+    <html lang="es" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-background text-foreground">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`
+            try {
+              if (localStorage.getItem("innovate-academy-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
+              } else {
+                document.documentElement.dataset.theme = "dark";
+              }
+            } catch {
+              document.documentElement.dataset.theme = "dark";
+            }
+          `}
+        </Script>
         <Script
           id="gtm-external"
           src="https://www.googletagmanager.com/gtm.js?id=G-9RSQ0L39J7"
@@ -101,6 +114,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           `}
         </Script>
         <Navbar />
+        <div
+          role="note"
+          className="w-full border-b border-amber-200 bg-amber-100 px-4 py-2.5 text-center text-xs font-semibold text-amber-900 sm:text-sm"
+        >
+          Esta página está en desarrollo — Los contenidos y funcionalidades
+          pueden cambiar.
+        </div>
         <div className="flex-1">{children}</div>
         <Footer />
         <Chatbot />

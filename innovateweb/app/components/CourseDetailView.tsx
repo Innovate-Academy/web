@@ -3,7 +3,6 @@ import {
   canCohortEnroll,
   formatCents,
   formatLocalizedDate,
-  getCohortFreeSeats,
   type CohortRecord,
   type CourseRecord,
 } from "../lib/domain";
@@ -13,16 +12,25 @@ export default function CourseDetailView({
   course,
   cohorts,
   includedCourses,
+  hasLiveCohortData,
 }: {
   course: CourseRecord;
   cohorts: CohortRecord[];
   includedCourses: CourseRecord[];
+  hasLiveCohortData: boolean;
 }) {
   const nextCohort =
     cohorts.find((c) => canCohortEnroll(c).canEnroll) ?? cohorts[0] ?? null;
-  const enrollState = nextCohort ? canCohortEnroll(nextCohort).reason : "closed";
+  const showCohortDetails = Boolean(
+    hasLiveCohortData &&
+      nextCohort &&
+      nextCohort.status !== "programada" &&
+      nextCohort.status !== "borrador" &&
+      nextCohort.start_date &&
+      !Number.isNaN(new Date(nextCohort.start_date).getTime())
+  );
 
-  const ctaLabel = "Cursos cerrados";
+  const ctaLabel = "Próximamente";
 
   const groupedModules = Array.from(
     new Map(course.syllabus.map((m) => [m.mes, m])).values()
@@ -43,10 +51,10 @@ export default function CourseDetailView({
             <span className="rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand">
               {course.area} · {course.level}
             </span>
-            <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-medium text-foreground">
+            <span className="rounded-full bg-panel-subtle px-3 py-1 text-xs font-medium text-foreground">
               {course.duration_label}
             </span>
-            <CourseStatus cohort={nextCohort} />
+            <CourseStatus />
           </div>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
@@ -59,7 +67,7 @@ export default function CourseDetailView({
           {includedCourses.length > 0 && (
             <section className="mt-8 rounded-xl border border-border bg-panel/60 p-6">
               <h2 className="text-base font-bold text-foreground">
-                Cursos incluidos en este pack (15 % de ahorro)
+                Cursos incluidos en este pack ({course.pack_discount_pct} % de ahorro)
               </h2>
               <ul className="mt-3 space-y-2 text-sm">
                 {includedCourses.map((inc) => (
@@ -83,7 +91,7 @@ export default function CourseDetailView({
           )}
 
           <section className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-white p-5">
+            <div className="rounded-xl border border-border bg-panel p-5">
               <h2 className="text-sm font-bold text-foreground">Objetivos y a quién va dirigido</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 {course.objectives || course.short_description}
@@ -93,7 +101,7 @@ export default function CourseDetailView({
               </p>
             </div>
 
-            <div className="rounded-xl border border-border bg-white p-5">
+            <div className="rounded-xl border border-border bg-panel p-5">
               <h2 className="text-sm font-bold text-foreground">Requisitos y herramientas</h2>
               <p className="mt-2 text-xs leading-relaxed text-muted">
                 {course.requirements}
@@ -105,7 +113,7 @@ export default function CourseDetailView({
             </div>
           </section>
 
-          <section className="mt-8 rounded-xl border border-border bg-white p-6">
+          <section className="mt-8 rounded-xl border border-border bg-panel p-6">
             <h2 className="text-lg font-bold text-foreground">Modalidad, calendario y entregables</h2>
             <dl className="mt-4 grid gap-4 text-xs sm:grid-cols-2">
               <div>
@@ -115,10 +123,12 @@ export default function CourseDetailView({
               <div>
                 <dt className="font-semibold text-foreground">Profesor responsable</dt>
                 <dd className="mt-1 text-muted">
-                  {nextCohort?.teacher_name ?? "Equipo docente Innovate Academy"}
+                  {showCohortDetails && nextCohort?.teacher_name
+                    ? nextCohort.teacher_name
+                    : "Equipo docente Innovate Academy"}
                 </dd>
               </div>
-              {nextCohort && (
+              {showCohortDetails && nextCohort ? (
                 <>
                   <div>
                     <dt className="font-semibold text-foreground">Próxima cohorte</dt>
@@ -134,7 +144,7 @@ export default function CourseDetailView({
                     </dd>
                   </div>
                 </>
-              )}
+              ) : null}
             </dl>
             <div className="mt-5 border-t border-border pt-4">
               <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
@@ -148,7 +158,7 @@ export default function CourseDetailView({
             </div>
           </section>
 
-          <section className="mt-8 rounded-xl border border-border bg-white overflow-hidden">
+          <section className="mt-8 overflow-hidden rounded-xl border border-border bg-panel">
             <div className="border-b border-border px-6 py-4">
               <h2 className="text-lg font-bold text-foreground">Temario por módulos</h2>
             </div>
@@ -189,41 +199,28 @@ export default function CourseDetailView({
         </div>
 
         <aside className="lg:sticky lg:top-8 lg:self-start space-y-4">
-          {nextCohort ? (
-            <PriceSummary
-              courseTitle={course.title}
-              cohortName={nextCohort.internal_name}
-              startDate={nextCohort.start_date}
-              timezone={nextCohort.timezone}
-              scheduleText={nextCohort.schedule_text}
-              amountCents={nextCohort.final_price_cents || course.price_cents}
-              currency={course.currency}
-              taxRateBps={course.tax_rate_bps}
-            />
-          ) : (
-            <div className="rounded-xl border border-border bg-white p-5">
-              <p className="text-xl font-bold text-foreground">
-                {formatCents(course.price_cents, course.currency)}
-              </p>
-              <p className="mt-1 text-xs text-muted">Pago único · IVA incluido</p>
-            </div>
-          )}
+          <PriceSummary
+            courseTitle={course.title}
+            cohortName={showCohortDetails ? nextCohort?.internal_name : undefined}
+            startDate={showCohortDetails ? nextCohort?.start_date : undefined}
+            timezone={showCohortDetails ? nextCohort?.timezone : undefined}
+            scheduleText={showCohortDetails ? nextCohort?.schedule_text : undefined}
+            amountCents={
+              showCohortDetails && nextCohort
+                ? nextCohort.final_price_cents || course.price_cents
+                : course.price_cents
+            }
+            currency={course.currency}
+            taxRateBps={course.tax_rate_bps}
+          />
 
-          <div className="rounded-xl border border-border bg-white p-5 space-y-3">
-            {nextCohort && (
-              <p className="text-xs text-muted">
-                Plazas disponibles:{" "}
-                <strong className="text-foreground">
-                  {getCohortFreeSeats(nextCohort)} de {nextCohort.max_capacity}
-                </strong>
-              </p>
-            )}
-            <span className="block w-full rounded-lg bg-gray-200 py-3 text-center text-sm font-semibold text-gray-500">
+          <div className="space-y-3 rounded-xl border border-border bg-panel p-5">
+            <span className="block w-full rounded-lg bg-panel-subtle py-3 text-center text-sm font-semibold text-muted">
               {ctaLabel}
             </span>
             <Link
               href="/soporte"
-              className="block w-full rounded-lg border border-border bg-white py-2.5 text-center text-xs font-semibold text-foreground hover:bg-gray-50"
+              className="block w-full rounded-lg border border-border bg-panel py-2.5 text-center text-xs font-semibold text-foreground hover:bg-panel-subtle"
             >
               Resolver dudas con Soporte
             </Link>

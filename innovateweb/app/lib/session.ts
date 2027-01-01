@@ -15,12 +15,30 @@ interface SessionPayload extends SessionUser {
 export const SESSION_COOKIE = "session";
 export const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 
-const SECRET =
-  process.env.SESSION_SECRET ??
-  "1438e89c17a4a0d5760c0e23651179e06b209a7d4bd37e3f0ae1c46bc75474f2";
+function sessionSecret(): string {
+  const configured = (process.env.SESSION_SECRET ?? "").trim();
+  if (configured.length >= 32) return configured;
+  if (process.env.NODE_ENV === "development") {
+    return (process.env.ADMIN_PANEL_PASSWORD ?? "").trim();
+  }
+  return configured;
+}
+
+export function isSessionConfigured(): boolean {
+  const secret = sessionSecret();
+  return process.env.NODE_ENV === "development"
+    ? secret.length > 0
+    : secret.length >= 32;
+}
 
 function sign(payload: string): string {
-  return createHmac("sha256", SECRET).update(payload).digest("base64url");
+  const secret = sessionSecret();
+
+  if (!isSessionConfigured()) {
+    throw new Error("Falta configurar un secreto válido para la sesión.");
+  }
+
+  return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
 export function serializeSession(user: SessionUser): string {
@@ -33,6 +51,8 @@ export function serializeSession(user: SessionUser): string {
 }
 
 export function parseSession(value: string): SessionUser | null {
+  if (!isSessionConfigured()) return null;
+
   const [encoded, signature] = value.split(".");
 
   if (!encoded || !signature) return null;
@@ -48,7 +68,18 @@ export function parseSession(value: string): SessionUser | null {
       Buffer.from(encoded, "base64url").toString("utf8")
     ) as SessionPayload;
 
-    if (!payload.id || !payload.email || !payload.name) return null;
+    const now = Math.floor(Date.now() / 1000);
+    if (
+      !payload.id ||
+      !payload.email ||
+      !payload.name ||
+      payload.id === "local-development-admin" ||
+      !Number.isInteger(payload.iat) ||
+      payload.iat > now ||
+      now - payload.iat > SESSION_MAX_AGE
+    ) {
+      return null;
+    }
 
     return {
       id: payload.id,

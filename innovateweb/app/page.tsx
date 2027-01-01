@@ -78,7 +78,7 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-white px-3.5 py-2.5 shadow-[0_8px_20px_-16px_rgba(15,23,42,0.5)]">
+            <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-border bg-panel px-3.5 py-2.5 shadow-[0_8px_20px_-16px_rgba(0,0,0,0.7)]">
               <span className="text-[11px] text-muted">Patrocinado por</span>
               <span className="flex items-center gap-1.5">
                 <Image
@@ -156,7 +156,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 pb-12 sm:px-6 sm:pb-16">
         <div className="border-t border-border pt-9 sm:pt-12">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
             <span
               className="h-1.5 w-1.5 rounded-full bg-amber-400"
               aria-hidden="true"
@@ -172,10 +172,10 @@ export default function Home() {
             {CURSOS_RECOMENDADOS.map((curso) => (
               <article
                 key={curso.slug}
-                className={`group flex min-w-0 flex-col rounded-2xl border border-border bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] ${CARD_HOVER}`}
+                className={`group flex min-w-0 flex-col rounded-2xl border border-border bg-panel p-5 shadow-[0_1px_2px_rgba(0,0,0,0.24)] ${CARD_HOVER}`}
               >
                 <div className="flex items-start justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-50 to-indigo-100 text-xs font-bold text-brand ring-1 ring-brand/10">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand/15 bg-brand/10 text-xs font-bold text-brand">
                     {curso.icono}
                   </span>
                   <Link
@@ -230,7 +230,7 @@ export default function Home() {
 
       <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
         <div className="border-t border-border pt-9 sm:pt-12">
-          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-panel px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">
             <span
               className="h-1.5 w-1.5 rounded-full bg-amber-400"
               aria-hidden="true"

@@ -28,8 +28,8 @@ export default async function AdminPanelLayout({
               Gestión de cursos
             </h1>
             <p className="mt-1 text-sm text-muted">
-              Los cambios se guardan en Supabase y el catálogo se actualiza al
-              momento.
+              Los cambios se guardan en Supabase o, en desarrollo sin credenciales,
+              en el catálogo local.
             </p>
           </div>
         </header>

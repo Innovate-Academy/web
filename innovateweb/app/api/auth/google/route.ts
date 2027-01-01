@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { verifyGoogleCredential } from "@/app/lib/google-auth";
 import {
+  isSessionConfigured,
   SESSION_COOKIE,
   serializeSession,
   sessionCookieOptions,
@@ -25,6 +26,13 @@ export async function POST(request: Request) {
     return Response.json(
       { error: "No se pudo verificar la cuenta de Google." },
       { status: 401 }
+    );
+  }
+
+  if (!isSessionConfigured()) {
+    return Response.json(
+      { error: "El inicio de sesión no está configurado en el servidor." },
+      { status: 503 }
     );
   }
 

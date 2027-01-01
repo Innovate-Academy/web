@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BRAND_VERSION = "3";
+const BRAND_VERSION = "4";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
